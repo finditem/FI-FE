@@ -1,7 +1,8 @@
 name: linked-core-pr
 
-# GITHUB_TOKEN은 쓰지 않으므로 권한을 하나도 주지 않는다.
-permissions: {}
+# FI-FE-CORE는 공개 리포라서 기본 GITHUB_TOKEN으로 PR을 읽을 수 있다. 쓰기 권한은 주지 않는다.
+permissions:
+  pull-requests: read
 
 on:
   pull_request:
@@ -12,7 +13,7 @@ jobs:
   linked-core-pr:
     runs-on: ubuntu-latest
     steps:
-      # 본문에 FI-FE-CORE PR 링크가 없으면 토큰을 만들지 않고 통과시킨다. 일반 PR과 Dependabot PR이 여기에 해당한다.
+      # 본문에 FI-FE-CORE PR 링크가 없으면 조회하지 않고 통과시킨다. 일반 PR과 Dependabot PR이 여기에 해당한다.
       - name: 연결된 core PR 링크 찾기
         id: find
         env:
@@ -23,22 +24,10 @@ jobs:
           echo "url=$url" >> "$GITHUB_OUTPUT"
           if [ -z "$url" ]; then echo "연결된 core PR이 없어 검사를 통과시킵니다."; fi
 
-      # finditem-bot이 아니라 FI-FE-CORE의 PR 읽기 권한만 가진 앱의 토큰을 쓴다.
-      - name: core PR 읽기 토큰 만들기
-        if: steps.find.outputs.url != ''
-        id: app-token
-        uses: actions/create-github-app-token@v3
-        with:
-          app-id: ${{ vars.CORE_READER_APP_ID }}
-          private-key: ${{ secrets.CORE_READER_PRIVATE_KEY }}
-          owner: finditem
-          repositories: FI-FE-CORE
-          permission-pull-requests: read
-
       - name: 연결된 core PR이 머지됐는지 확인
         if: steps.find.outputs.url != ''
         env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_TOKEN: ${{ github.token }}
           URL: ${{ steps.find.outputs.url }}
         run: |
           merged=$(gh pr view "$URL" --json mergedAt --jq '.mergedAt // ""')
