@@ -39,5 +39,5 @@ jobs:
       - name: Secret scan
         uses: trufflesecurity/trufflehog@v3.100.1
         with:
-          version: 3.99.2
+          version: 3.100.1
           extra_args: --results=verified
