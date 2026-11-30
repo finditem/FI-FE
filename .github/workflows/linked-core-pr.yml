@@ -1,0 +1,49 @@
+name: linked-core-pr
+
+# GITHUB_TOKEN은 쓰지 않으므로 권한을 하나도 주지 않는다.
+permissions: {}
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+
+jobs:
+  # ruleset에서 필수 검사로 지정하는 이름은 이 job 이름이다. 바꾸면 ruleset도 함께 바꿔야 한다.
+  linked-core-pr:
+    runs-on: ubuntu-latest
+    steps:
+      # 본문에 FI-FE-CORE PR 링크가 없으면 토큰을 만들지 않고 통과시킨다. 일반 PR과 Dependabot PR이 여기에 해당한다.
+      - name: 연결된 core PR 링크 찾기
+        id: find
+        env:
+          # 본문을 env로 넘겨 스크립트 주입을 막는다.
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          url=$(printf '%s' "$BODY" | grep -oE 'https://github.com/finditem/FI-FE-CORE/pull/[0-9]+' | head -1 || true)
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          if [ -z "$url" ]; then echo "연결된 core PR이 없어 검사를 통과시킵니다."; fi
+
+      # finditem-bot이 아니라 FI-FE-CORE의 PR 읽기 권한만 가진 앱의 토큰을 쓴다.
+      - name: core PR 읽기 토큰 만들기
+        if: steps.find.outputs.url != ''
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ vars.CORE_READER_APP_ID }}
+          private-key: ${{ secrets.CORE_READER_PRIVATE_KEY }}
+          owner: finditem
+          repositories: FI-FE-CORE
+          permission-pull-requests: read
+
+      - name: 연결된 core PR이 머지됐는지 확인
+        if: steps.find.outputs.url != ''
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          URL: ${{ steps.find.outputs.url }}
+        run: |
+          merged=$(gh pr view "$URL" --json mergedAt --jq '.mergedAt // ""')
+          if [ -z "$merged" ]; then
+            echo "연결된 core PR이 아직 머지되지 않았습니다: $URL"
+            exit 1
+          fi
+          echo "연결된 core PR이 머지되었습니다: $URL"
