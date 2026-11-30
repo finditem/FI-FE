@@ -11,7 +11,7 @@ name: Secret Scan
 # 수동 전체 스캔: gh workflow run trufflehog.yml
 on:
   pull_request:
-    branches: [develop, main, "refactor/core-migration-*"]
+    branches: [develop, main, refactor/core-migration]
   schedule:
     - cron: "0 0 * * 1" # 매주 월요일 09:00 KST
   workflow_dispatch:

@@ -15,7 +15,7 @@ name: Dependency Scan
 # 주간 스캔과 수동 실행은 기본 브랜치(develop)에 이 파일이 있어야 동작한다(GitHub 규칙).
 on:
   pull_request:
-    branches: [develop, main, "refactor/core-migration-*"]
+    branches: [develop, main, refactor/core-migration]
   schedule:
     - cron: "0 0 * * 1" # 매주 월요일 09:00 KST
   workflow_dispatch:
