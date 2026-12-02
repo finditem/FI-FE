@@ -2,7 +2,7 @@ name: CI - Jest
 
 on:
   pull_request:
-    branches: [develop]
+    branches: [develop, refactor/core-migration]
 
 permissions:
   contents: read

@@ -11,7 +11,7 @@ name: Secret Scan
 # 수동 전체 스캔: gh workflow run trufflehog.yml
 on:
   pull_request:
-    branches: [develop, main]
+    branches: [develop, main, refactor/core-migration]
   schedule:
     - cron: "0 0 * * 1" # 매주 월요일 09:00 KST
   workflow_dispatch:
@@ -39,5 +39,5 @@ jobs:
       - name: Secret scan
         uses: trufflesecurity/trufflehog@v3.100.1
         with:
-          version: 3.99.2
+          version: 3.100.1
           extra_args: --results=verified
