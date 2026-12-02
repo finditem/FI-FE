@@ -11,7 +11,7 @@ name: Secret Scan
 # 수동 전체 스캔: gh workflow run trufflehog.yml
 on:
   pull_request:
-    branches: [develop, main]
+    branches: [develop, main, refactor/core-migration]
   schedule:
     - cron: "0 0 * * 1" # 매주 월요일 09:00 KST
   workflow_dispatch:
@@ -37,7 +37,7 @@ jobs:
       # 업스트림 새 이미지가 스캔 동작을 몰래 바꾸지 않도록 이미지도 같은 버전으로 고정한다.
       # Dependabot은 액션 태그만 올리므로 태그를 올릴 때 version도 함께 맞춘다.
       - name: Secret scan
-        uses: trufflesecurity/trufflehog@v3.100.0
+        uses: trufflesecurity/trufflehog@v3.100.1
         with:
-          version: 3.99.2
+          version: 3.100.1
           extra_args: --results=verified
