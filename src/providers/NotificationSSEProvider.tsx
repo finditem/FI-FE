@@ -35,6 +35,7 @@ const NOTIFICATION_BATCH_DEBOUNCE_MS = 500;
  * - 조회 결과에 마지막으로 토스트에 보여 준 시각보다 새 알림이 있으면 미확인 알림 요약 토스트를 띄웁니다. 새로고침·새 탭에서는 같은 알림으로 반복하지 않습니다.
  * - 로그인·회원가입 경로(`isAuthRoutePath`)에서는 스낵바 배치를 건너뜁니다.
  * - 채팅방에 있을 때 채팅 계열 알림이면 스낵바를 띄우지 않습니다. 지금 보고 있는 채팅방(`/chat/{referenceId}`)의 알림이면 점도 켜지 않습니다.
+ * - 채팅 계열 알림을 받으면 채팅 목록(`chatList`)을 다시 불러와 방별 안 읽은 수를 맞춥니다.
  * - 그 외에는 이벤트를 버퍼에 쌓고 파일 상수(ms)만큼 `debounce`한 뒤 `notificationList` 무효화와 스낵바(단건 제목 vs N건 요약)를 한 번에 처리합니다.
  * - 인증 경로에서 벗어날 때·`AUTH_LOGIN_SUCCESS_EVENT`·보류 플래그가 있을 때 `connect`로 재연결을 시도합니다.
  * - 언마운트 시 디바운스 `cancel`로 예약된 플러시를 막습니다.
@@ -175,6 +176,15 @@ export const NotificationSSEProvider = ({ children }: PropsWithChildren) => {
         addUnreadNotificationType(type);
       }
 
+      const isChatNotification =
+        type === NOTIFICATION_TYPE.CHAT ||
+        type === NOTIFICATION_TYPE.CHAT_REMINDER ||
+        referenceType === REFERENCE_TYPE.CHAT;
+      // 채팅 목록 갱신이 채팅 소켓의 목록 메시지에만 기대지 않도록, 방별 안 읽은 수를 다시 불러온다.
+      if (isChatNotification) {
+        queryClient.invalidateQueries({ queryKey: ["chatList"] });
+      }
+
       if (isSyncingUnreadRef.current) {
         hasEventDuringSyncRef.current = true;
         return;
@@ -199,10 +209,6 @@ export const NotificationSSEProvider = ({ children }: PropsWithChildren) => {
       }
 
       const isChatPage = pathname.startsWith("/chat");
-      const isChatNotification =
-        type === NOTIFICATION_TYPE.CHAT ||
-        type === NOTIFICATION_TYPE.CHAT_REMINDER ||
-        referenceType === REFERENCE_TYPE.CHAT;
 
       if (isChatPage && isChatNotification) {
         return;
