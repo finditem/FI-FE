@@ -1,5 +1,4 @@
 export { cn } from "./cn/cn";
-export { formatCappedNumber } from "./formatCappedNumber/formatCappedNumber";
 export { default as formatDate } from "./formatDate/formatDate/formatDate";
 export { default as formatChatTime } from "./formatDate/formatChatTime/formatChatTime";
 export { formatKoreanDate, getDateKey } from "./formatDate/formatKoreanDate/formatKoreanDate";
@@ -11,7 +10,6 @@ export { getNaverAddress } from "./getNaverAddress/getNaverAddress";
 export type { NaverAddress } from "./getNaverAddress/getNaverAddress";
 export { normalizeEnumValue } from "./normalizeEnumValue/normalizeEnumValue";
 export { getRegionSearchResults } from "./getRegionSearchResults/getRegionSearchResults";
-export { formatViewCount } from "./formatViewCount/formatViewCount";
 export { formatPlaceSchedule } from "./formatPlaceSchedule/formatPlaceSchedule";
 export { getDistanceMeters } from "./getDistanceMeters/getDistanceMeters";
 export { resizeImage } from "./resizeImage/resizeImage";
@@ -24,7 +22,6 @@ export { parseYmd } from "./parseYmd/parseYmd";
 export { formatYmd } from "./formatYmd/formatYmd";
 export { getDateRangeLabel } from "./getDateRangeLabel/getDateRangeLabel";
 export { applyFiltersToUrl } from "./applyFiltersToUrl/applyFiltersToUrl";
-export { parseNumber } from "./parseNumber/parseNumber";
 export {
   normalizedFilterValues,
   filterSelectionState,

@@ -1,7 +1,8 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Button, ProfileAvatar } from "@/components";
-import { cn, formatCappedNumber } from "@/utils";
+import { formatCappedNumber } from "@finditem/core/utils";
+import { cn } from "@/utils";
 import { ImageResponse, userInformation } from "@/api/fetch/post";
 import { ImageSection } from "../_internal";
 
