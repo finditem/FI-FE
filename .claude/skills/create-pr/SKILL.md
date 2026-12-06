@@ -17,7 +17,12 @@ description: 사용자가 PR(풀 리퀘스트) 생성을 요청했을 때 이 �
    - **작업 내용**: 커밋 히스토리와 diff를 근거로 실제 변경된 내용을 온전한 문장으로 요약한다.
    - **참고 사항**: 리뷰어가 알아야 할 맥락(브레이킹 체인지, 후속 작업 필요 여부, 임시 조치 등)이 있으면 적고 없으면 생략한다.
    - **체크리스트**: 템플릿 항목을 그대로 유지한다 (실제 확인 여부는 사람이 체크).
-5. 작성한 제목/본문을 사용자에게 보여주고 확인을 받은 뒤 `gh pr create --title "<title>" --body "<body>"` 형태로 실행한다. `gh pr create` 실행 자체는 원격 저장소에 영향을 주는 작업이므로 사용자 확인 없이 먼저 실행하지 않는다.
+5. `git diff <base>...HEAD -- package.json`에서 `@finditem/core` 버전이 바뀌었으면 core 연결 절차를 거친다.
+   - base를 `refactor/core-migration`으로 정한다 (전환 기간 동안).
+   - 새 버전에 들어간 FI-FE-CORE PR을 찾는다 (`gh pr list -R finditem/FI-FE-CORE --state merged --search "<버전>"`, 못 찾으면 CORE 리포의 `CHANGELOG.md`로 확인한다). 배포용 PR(`chore(release): version packages`)이 아니라 실제 변경 PR을 고른다. 찾지 못하면 추측하지 않고 사용자에게 묻는다.
+   - 찾은 PR 링크(`https://github.com/finditem/FI-FE-CORE/pull/<번호>`)를 **참고 사항**에 넣는다. `linked-core-pr` 검사가 이 링크로 core PR 머지 여부를 확인하므로, 아직 머지되지 않은 core PR이면 사용자에게 알린다.
+   - FI-FE PR을 만든 뒤 core PR에 FI-FE PR 링크를 코멘트로 남길지 사용자에게 묻는다 (원격에 쓰는 작업이라 확인이 필요하다).
+6. 작성한 제목/본문을 사용자에게 보여주고 확인을 받은 뒤 `gh pr create --title "<title>" --body "<body>"` 형태로 실행한다. `gh pr create` 실행 자체는 원격 저장소에 영향을 주는 작업이므로 사용자 확인 없이 먼저 실행하지 않는다.
 
 ## 주의
 
