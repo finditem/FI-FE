@@ -1,4 +1,4 @@
-import { formatYmd } from "@/utils";
+import { formatYmd } from "@finditem/core/utils";
 
 /**
  * `Date`를 폼과 서버에 쓰는 `YYYY-MM-DD` 문자열로 만드는 유틸 함수입니다.

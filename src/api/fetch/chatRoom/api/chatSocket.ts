@@ -1,7 +1,7 @@
 import { AUTH_TOKEN_REFRESHED_EVENT } from "@/constants/AUTH_EVENTS";
 import { Client, type IMessage, type StompSubscription } from "@stomp/stompjs";
 import { isSessionTerminal, refreshSession } from "@/api/_base/auth/authSession";
-import { retryBackoffController } from "@/utils";
+import { retryBackoffController } from "@finditem/core/utils";
 
 export type MessageHandler<T = any> = (message: T) => void;
 

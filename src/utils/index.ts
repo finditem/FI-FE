@@ -8,25 +8,19 @@ export { getMapZoomByRadius } from "./getMapZoomByRadius/getMapZoomByRadius";
 export { getServerMapLevel } from "./getServerMapLevel/getServerMapLevel";
 export { getNaverAddress } from "./getNaverAddress/getNaverAddress";
 export type { NaverAddress } from "./getNaverAddress/getNaverAddress";
-export { normalizeEnumValue } from "./normalizeEnumValue/normalizeEnumValue";
 export { getRegionSearchResults } from "./getRegionSearchResults/getRegionSearchResults";
 export { formatPlaceSchedule } from "./formatPlaceSchedule/formatPlaceSchedule";
-export { getDistanceMeters } from "./getDistanceMeters/getDistanceMeters";
 export { resizeImage } from "./resizeImage/resizeImage";
 export { textareaAutoResize } from "./textareaAutoResize/textareaAutoResize";
 export { fileInputHandler } from "./fileInputHandler/fileInputHandler";
 export { textareaSubmitKeyHandler } from "./textareaSubmitKeyHandler/textareaSubmitKeyHandler";
 export { highlightText } from "./highlightText/highlightText";
-export { formatYmdLabel } from "./formatYmdLabel/formatYmdLabel";
-export { parseYmd } from "./parseYmd/parseYmd";
-export { formatYmd } from "./formatYmd/formatYmd";
 export { getDateRangeLabel } from "./getDateRangeLabel/getDateRangeLabel";
 export { applyFiltersToUrl } from "./applyFiltersToUrl/applyFiltersToUrl";
 export {
   normalizedFilterValues,
   filterSelectionState,
 } from "./deriveFilterParams/deriveFilterParams";
-export { retryBackoffController } from "./retryBackoffController/retryBackoffController";
 export { formatMetadataKeyword } from "./formatMetadataKeyword/formatMetadataKeyword";
 export { formatMetadataAddress } from "./formatMetadataAddress/formatMetadataAddress";
 export { isValidCallbackUrl } from "./isValidCallbackUrl/isValidCallbackUrl";

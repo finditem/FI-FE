@@ -1,5 +1,5 @@
 import { parseDateString } from "@/utils/formatDate/parseDateString/parseDateString";
-import { formatYmdLabel } from "@/utils";
+import { formatYmdLabel } from "@finditem/core/utils";
 
 /**
  * 후기 상세의 ISO 날짜 문자열을 화면 표기용 `YYYY.MM.DD` 라벨로 바꿉니다.

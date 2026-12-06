@@ -3,7 +3,8 @@
 import { useFilterParams, useFilterSync } from "@/hooks";
 import { useState } from "react";
 import { INQUIRIES_KEBAB_OPTIONS, INQUIRIES_LABEL_MAP } from "../../_constants/INQUIRY_LABEL";
-import { filterSelectionState, normalizedFilterValues, normalizeEnumValue } from "@/utils";
+import { normalizeEnumValue } from "@finditem/core/utils";
+import { filterSelectionState, normalizedFilterValues } from "@/utils";
 import {
   InquiryStatusFilterState,
   InquiryStatusFilterValue,
