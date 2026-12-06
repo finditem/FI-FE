@@ -3,7 +3,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Icon } from "@/components";
 import GuestLoginModal from "@/components/domain/GuestLoginModal/GuestLoginModal";
 import { PostDetailData } from "@/api/fetch/post";
-import { formatViewCount } from "@/utils";
+import { formatViewCount } from "@finditem/core/utils";
 import PostChipSection from "../PostChipSection/PostChipSection";
 import { useToggleFavorite } from "../../../_hooks/useToggleFavorite/useToggleFavorite";
 import { useFormatPostDate } from "../../../_hooks/useFormatPostDate/useFormatPostDate";

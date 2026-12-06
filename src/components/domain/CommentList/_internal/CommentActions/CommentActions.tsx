@@ -1,7 +1,8 @@
 import type { Dispatch, SetStateAction } from "react";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components/common";
-import { cn, formatCappedNumber } from "@/utils";
+import { formatCappedNumber } from "@finditem/core/utils";
+import { cn } from "@/utils";
 
 /**
  * 답글 작성 및 답글 보기 버튼
