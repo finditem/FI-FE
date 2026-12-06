@@ -9,10 +9,14 @@ jest.mock("@/hooks", () => ({
   useFilterSync: () => ({ updateFilters: mockUpdateFilters }),
 }));
 
+jest.mock("@finditem/core/utils", () => ({
+  ...jest.requireActual("@finditem/core/utils"),
+  normalizeEnumValue: (v: unknown) => v,
+}));
+
 jest.mock("@/utils", () => ({
   filterSelectionState: () => ({ isReportStatusSelected: false }),
   normalizedFilterValues: () => ({ normalizedReportStatus: undefined }),
-  normalizeEnumValue: (v: unknown) => v,
 }));
 
 jest.mock("@/components/common", () => ({
