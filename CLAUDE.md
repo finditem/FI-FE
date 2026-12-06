@@ -82,7 +82,7 @@ CI(`jest.yml`: PR→develop, `playwright.yml`: PR→main/develop)가 PR 시점�
 FI-FE와 FI-FE-PC가 똑같이 쓰는 로직은 공유 패키지 `@finditem/core`(FI-FE-CORE 리포)로 옮기는 중이다. core 쪽 작업 방법은 FI-FE-CORE 리포의 `docs/guide.md`에 있다.
 
 - `@finditem/core`에서 가져온 코드의 동작을 바꿔야 하면 FI-FE에서 복사하거나 감싸서 우회하지 않는다. FI-FE-CORE 리포에서 PR로 고친다.
-- 새 공용 로직은 FI-FE에 먼저 두고, PC 앱에서도 똑같이 필요해지면 core로 옮긴다. 화면, 문구(next-intl), 라우트에 기대는 코드는 core로 옮기지 않는다.
+- 새로 만드는 로직이 두 앱에서 똑같이 동작하고 화면에 기대지 않으면(API 훅과 타입, 인증, 공용 저장소, 순수 함수, 범용 훅) 처음부터 core에 만든다. 화면, 문구(next-intl), 라우트, 화면 반응(토스트, 화면 이동)에 기대는 코드는 앱에 둔다. core에는 next-intl과 FI-FE 내부 경로(`@/...`)가 없어서 이런 코드를 옮기면 빌드가 깨진다.
 - core와 FI-FE를 함께 고칠 때는 core PR을 먼저 머지하고, 배포된 버전을 FI-FE에서 정확한 버전으로 설치(`npm i -E @finditem/core@<버전>`)한 뒤 FI-FE PR을 올린다. FI-FE PR 본문에는 core PR 링크를 넣는다. `linked-core-pr` 검사가 그 core PR이 머지됐는지 확인한다.
 - 로컬에서 두 리포를 함께 확인할 때는 yalc로 연결하고, PR을 올리기 전에 `npx yalc remove @finditem/core`로 되돌린다.
 - 전환 기간에는 core로 옮기는 FI-FE PR의 base가 develop이 아니라 `refactor/core-migration`이다.
