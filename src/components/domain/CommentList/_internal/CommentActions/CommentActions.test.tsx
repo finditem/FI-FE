@@ -9,6 +9,9 @@ jest.mock("@/components/common", () => ({
 
 jest.mock("@/utils", () => ({
   cn: (...args: any[]) => args.filter(Boolean).join(" "),
+}));
+
+jest.mock("@finditem/core/utils", () => ({
   formatCappedNumber: (n: number, cap: number) => (n > cap ? `${cap}+` : String(n)),
 }));
 
