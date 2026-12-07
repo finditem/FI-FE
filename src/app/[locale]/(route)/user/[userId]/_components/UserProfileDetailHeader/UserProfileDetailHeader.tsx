@@ -5,7 +5,7 @@ import { useParams } from "next/navigation";
 import { ReportModal, DetailHeader, HeaderMenu } from "@/components";
 import { cn } from "@finditem/core/utils";
 import { useGetUsersMe } from "@/api/fetch/user";
-import { usePopoverOutsideClose } from "@/hooks";
+import { usePopoverOutsideClose } from "@finditem/core/react";
 import { useTranslations } from "next-intl";
 
 const UserProfileDetailHeader = () => {

@@ -3,7 +3,8 @@
 import { ReportItemType, useGetUserReports } from "@/api/fetch/report";
 import { Chip, MypageEmptyUI, LoadingState } from "@/components";
 import { useToast } from "@/context/ToastContext";
-import { useFormatDate, useInfiniteScroll } from "@/hooks";
+import { useInfiniteScroll } from "@finditem/core/react";
+import { useFormatDate } from "@/hooks";
 import { useFilterParams } from "@/hooks";
 import { highlightText } from "@/utils";
 import { Link } from "@/i18n/navigation";

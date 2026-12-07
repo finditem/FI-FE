@@ -12,7 +12,7 @@ import { useProfileFormSubmit } from "../../_hooks/useProfileFormSubmit";
 import { usePreventLeave } from "../../_hooks/usePreventLeave";
 import { useChangeImg } from "../../_hooks/useChangeImg";
 import MypageProfileModal from "../ProfileEditLeaveConfirmModal/ProfileEditLeaveConfirmModal";
-import { useClickOutside } from "@/hooks";
+import { useClickOutside } from "@finditem/core/react";
 
 interface ProfileFormProps {
   user?: UsersMeType;

@@ -7,7 +7,7 @@ import { useSearchParams } from "next/navigation";
 import FilterDropdown from "../FilterDropdown/FilterDropdown";
 import useChatFilterOptions from "../../_hooks/useChatFilterOptions/useChatFilterOptions";
 import { useChatList } from "@/api/fetch/chatRoom";
-import { useInfiniteScroll } from "@/hooks/useInfiniteScroll/useInfiniteScroll";
+import { useInfiniteScroll } from "@finditem/core/react";
 
 interface DefaultChatListProps {
   searchUpdateQuery: (key: string, value?: string) => void;

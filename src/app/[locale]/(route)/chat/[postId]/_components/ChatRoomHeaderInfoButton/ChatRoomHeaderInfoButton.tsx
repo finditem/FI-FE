@@ -12,7 +12,7 @@ import { useState } from "react";
 import { InfoButtonOptionValue } from "../../_types/InfoButtonOptionValue";
 import useLeaveChatRoom from "@/api/fetch/chatRoom/api/useLeaveChatRoom";
 import { useGetDetailPost } from "@/api/fetch/post";
-import { useClickOutside } from "@/hooks";
+import { useClickOutside } from "@finditem/core/react";
 import ChatLeaveModal from "./_internal/ChatLeaveModal";
 import useInfoOptions from "../../_hooks/useInfoOptions/useInfoOptions";
 import { useTranslations } from "next-intl";

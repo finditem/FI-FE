@@ -20,7 +20,7 @@ jest.mock("next/navigation", () => ({
   }),
 }));
 
-jest.mock("@/hooks", () => ({
+jest.mock("@finditem/core/react", () => ({
   useClickOutside: jest.fn(() => ({ current: null })),
 }));
 

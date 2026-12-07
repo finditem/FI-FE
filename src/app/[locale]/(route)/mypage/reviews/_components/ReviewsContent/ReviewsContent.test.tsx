@@ -7,7 +7,7 @@ jest.mock("@/api/fetch/review", () => ({ useGetMyReviews: jest.fn() }));
 jest.mock("@/context/ToastContext", () => ({
   useToast: () => ({ addToast: jest.fn() }),
 }));
-jest.mock("@/hooks", () => ({
+jest.mock("@finditem/core/react", () => ({
   useInfiniteScroll: () => ({ ref: jest.fn() }),
 }));
 jest.mock("@/components", () => ({

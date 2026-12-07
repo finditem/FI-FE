@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useGeolocationPermissionGranted } from "@/hooks";
+import { useGeolocationPermissionGranted } from "@finditem/core/react";
 import { useMainNaverMapStore } from "@/store";
 import { getDistanceMeters } from "@finditem/core/utils";
 

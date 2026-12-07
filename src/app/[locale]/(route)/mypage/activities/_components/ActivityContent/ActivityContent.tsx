@@ -8,7 +8,7 @@ import formatHHMM from "../../_utils/formatHHMM";
 import { ActivityEachItemType, ActivityGroupItemType, useGetUserActivity } from "@/api/fetch/user";
 import { useToast } from "@/context/ToastContext";
 import { useFilterParams } from "@/hooks";
-import { useInfiniteScroll } from "@/hooks";
+import { useInfiniteScroll } from "@finditem/core/react";
 import { useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";

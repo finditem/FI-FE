@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useHideReview } from "@/api/fetch/review";
 import { Button, Chip, KebabMenuButton, ProfileAvatar } from "@/components";
 import useFormatDate from "@/hooks/useFormatDate/useFormatDate";
-import { useClickOutside } from "@/hooks";
+import { useClickOutside } from "@finditem/core/react";
 import type { ReviewCardData } from "@/types";
 
 interface ReviewCardProps {

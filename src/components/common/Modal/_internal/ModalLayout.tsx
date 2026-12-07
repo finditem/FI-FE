@@ -3,7 +3,7 @@
 import { ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@finditem/core/utils";
-import { useModalBackdrop, useModalLockAndEsc } from "@/hooks";
+import { useModalBackdrop, useModalLockAndEsc } from "@finditem/core/react";
 
 /**
  * 모달의 공통 레이아웃 컴포넌트입니다.

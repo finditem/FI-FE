@@ -6,7 +6,7 @@ import { cn } from "@finditem/core/utils";
 import { fileInputHandler } from "@/utils";
 import Image from "next/image";
 import { handleClick, getImageButtonState } from "./_utils";
-import { useObjectURLs } from "@/hooks";
+import { useObjectURLs } from "@finditem/core/react";
 import { Icon } from "@/components/common";
 import { SelectedImage } from "@/types/SelectedImage";
 
