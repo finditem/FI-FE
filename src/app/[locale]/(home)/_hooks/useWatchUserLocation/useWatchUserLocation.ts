@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useGeolocationPermissionGranted } from "@/hooks";
 import { useMainNaverMapStore } from "@/store";
-import { getDistanceMeters } from "@/utils";
+import { getDistanceMeters } from "@finditem/core/utils";
 
 /** 좌표를 다시 반영할 최소 이동 거리. 이보다 작은 변화는 GPS 흔들림으로 보고 버린다. */
 const MIN_MOVE_METERS = 10;

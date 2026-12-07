@@ -26,8 +26,7 @@
  * ```
  */
 
-import { formatYmdLabel } from "../formatYmdLabel/formatYmdLabel";
-import { parseYmd } from "../parseYmd/parseYmd";
+import { formatYmdLabel, parseYmd } from "@finditem/core/utils";
 
 export const getDateRangeLabel = (
   startDate?: string | null,

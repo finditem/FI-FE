@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { normalizeEnumValue } from "@/utils";
+import { normalizeEnumValue } from "@finditem/core/utils";
 import { Filter } from "@/components/common";
 import FilterBottomSheet from "../FilterBottomSheet/FilterBottomSheet";
 import { useFilterLabelMaps } from "../_constants/LABELS";

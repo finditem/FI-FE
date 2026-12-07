@@ -2,7 +2,7 @@
 
 import { AUTH_TOKEN_REFRESHED_EVENT } from "@/constants/AUTH_EVENTS";
 
-import { retryBackoffController } from "@/utils/retryBackoffController/retryBackoffController";
+import { retryBackoffController } from "@finditem/core/utils";
 import type { NotificationEventData } from "../types/notificationSSETypes";
 
 const ACCESS_TOKEN_API_PATH = "/api/auth/access-token";

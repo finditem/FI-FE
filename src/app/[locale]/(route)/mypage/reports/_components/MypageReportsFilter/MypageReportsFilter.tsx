@@ -2,7 +2,8 @@
 
 import { Filter, KebabMenu } from "@/components";
 import { useFilterParams, useFilterSync } from "@/hooks";
-import { filterSelectionState, normalizedFilterValues, normalizeEnumValue } from "@/utils";
+import { normalizeEnumValue } from "@finditem/core/utils";
+import { filterSelectionState, normalizedFilterValues } from "@/utils";
 import { useState } from "react";
 import {
   ReportStatusFilterState,
