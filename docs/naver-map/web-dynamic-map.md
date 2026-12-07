@@ -65,7 +65,7 @@ Next.js App Router에서는 `"use client"`가 필요하다. 지도 컴포넌트�
 
 ### 서버 지도 API의 레벨
 
-백엔드 지도 API는 지금도 카카오 레벨 체계(작을수록 확대)로 `level`을 받는다. 프론트는 네이버 `zoom`으로 지도를 다루고, 서버로 보내기 직전에만 `getServerMapLevel`(`src/utils/getServerMapLevel/`)로 레벨을 되돌린다. 변환은 이 함수 한 곳에만 둔다.
+백엔드 지도 API는 지금도 카카오 레벨 체계(작을수록 확대)로 `level`을 받는다. 프론트는 네이버 `zoom`으로 지도를 다루고, 서버로 보내기 직전에만 `getServerMapLevel`(`@finditem/core/utils`, FI-FE-CORE 리포)로 레벨을 되돌린다. 변환은 이 함수 한 곳에만 둔다.
 
 #### 변환 공식
 

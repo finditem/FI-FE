@@ -8,7 +8,7 @@ import { useSearchParams } from "next/navigation";
 import { MapPostSummaryPageParam, mapPostTypeQueryToApiParam } from "./useMapPostSummary";
 import { MapPostSummaryPostItem, MapPostSummaryResponse } from "../types/MapPostSummaryType";
 import { useMainNaverMapStore } from "@/store";
-import { getServerMapLevel } from "@/utils";
+import { getServerMapLevel } from "@finditem/core/utils";
 
 const SEARCH_LOCATION_PAGE_SIZE = 10;
 
