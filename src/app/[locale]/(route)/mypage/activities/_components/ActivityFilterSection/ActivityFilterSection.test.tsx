@@ -7,8 +7,12 @@ jest.mock("../../_hooks/useActivityFilter", () => ({
   useActivityFilter: () => mockUseActivityFilter(),
 }));
 
-jest.mock("@/utils", () => ({
+jest.mock("@finditem/core/utils", () => ({
+  ...jest.requireActual("@finditem/core/utils"),
   cn: (...args: string[]) => args.filter(Boolean).join(" "),
+}));
+
+jest.mock("@/utils", () => ({
   getDateRangeLabel: () => "기간",
 }));
 
