@@ -4,7 +4,7 @@
 import Icon from "../Icon/Icon";
 import { InputHTMLAttributes } from "react";
 import { useTranslations } from "next-intl";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 interface CheckBoxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "id"> {
   id: string;

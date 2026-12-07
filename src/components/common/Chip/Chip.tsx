@@ -1,4 +1,4 @@
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { ChipProps, ChipType } from "./ChipTypes";
 
 /**

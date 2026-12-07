@@ -2,7 +2,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components";
 import { Link } from "@/i18n/navigation";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 const CTASection = () => {
   const t = useTranslations("HelloPage.cta");

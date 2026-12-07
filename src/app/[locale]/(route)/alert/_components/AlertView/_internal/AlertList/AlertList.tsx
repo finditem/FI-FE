@@ -10,7 +10,7 @@ import { getAlertTitleSegments } from "@/app/[locale]/(route)/alert/_utils/alert
 import { getAlertIconBackgroundColor } from "@/app/[locale]/(route)/alert/_utils/alertViewMappers";
 import { CheckBox, Icon, IconName, EmptyState } from "@/components";
 import { useFormatDate, useInfiniteScroll } from "@/hooks";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { useRouter } from "@/i18n/navigation";
 import type { Dispatch, SetStateAction } from "react";
 

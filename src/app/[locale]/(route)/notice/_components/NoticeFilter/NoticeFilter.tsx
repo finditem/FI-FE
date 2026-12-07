@@ -2,7 +2,7 @@
 
 import { Filter } from "@/components";
 import { useClickOutside } from "@/hooks";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { useSearchParams } from "next/navigation";
 import { useRef, useState } from "react";
 import { NoticeSortType } from "@/types";

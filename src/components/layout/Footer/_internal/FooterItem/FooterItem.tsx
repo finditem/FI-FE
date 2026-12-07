@@ -1,7 +1,7 @@
 "use client";
 
 import { NOTIFICATION_TYPE } from "@/api/fetch/notification";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { FOOTER_ITEM_BASE_STYLE } from "../../_constants/CONST_FOOTER";
 import { Icon } from "@/components/common";
 import LoginRequiredNotice from "../LoginRequiredNotice/LoginRequiredNotice";

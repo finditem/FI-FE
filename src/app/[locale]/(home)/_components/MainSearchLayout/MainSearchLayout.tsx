@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 interface MainSearchLayoutProps {
   focused: boolean;

@@ -4,7 +4,8 @@ import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { z } from "zod";
 import { Icon, BaseNaverMap } from "@/components";
-import { cn, getMapZoomByRadius } from "@/utils";
+import { cn } from "@finditem/core/utils";
+import { getMapZoomByRadius } from "@/utils";
 
 const DEFAULT_MAP_QUERY = {
   address: "서울특별시 중구 세종대로 110 서울특별시청",

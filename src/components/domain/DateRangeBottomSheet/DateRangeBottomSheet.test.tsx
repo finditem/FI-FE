@@ -65,12 +65,9 @@ jest.mock("../../../utils/applyFiltersToUrl/applyFiltersToUrl", () => ({
 }));
 
 jest.mock("@finditem/core/utils", () => ({
+  cn: (...args: any[]) => args.filter(Boolean).join(" "),
   ...jest.requireActual("@finditem/core/utils"),
   parseYmd: jest.fn(() => null),
-}));
-
-jest.mock("@/utils", () => ({
-  cn: (...args: any[]) => args.filter(Boolean).join(" "),
 }));
 
 const baseUseMakeDateReturn = {

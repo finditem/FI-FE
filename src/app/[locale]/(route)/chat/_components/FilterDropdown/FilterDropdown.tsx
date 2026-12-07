@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useState, useRef } from "react";
 import { createPortal } from "react-dom";
 import useSelectedFilterText from "../../_hooks/useSelectedFilterText/useSelectedFilterText";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { usePopoverOutsideClose, usePopoverPosition } from "@/hooks";
 
 interface FilterOption {

@@ -2,7 +2,7 @@
 
 import { ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { useModalBackdrop, useModalLockAndEsc } from "@/hooks";
 
 /**

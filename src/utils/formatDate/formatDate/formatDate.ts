@@ -1,4 +1,4 @@
-import { parseDateString } from "../parseDateString/parseDateString";
+import { parseDateString } from "@finditem/core/utils";
 
 const MS_IN_MINUTE = 60 * 1000;
 const MS_IN_HOUR = 60 * MS_IN_MINUTE;

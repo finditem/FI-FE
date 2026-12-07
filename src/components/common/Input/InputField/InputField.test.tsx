@@ -4,7 +4,8 @@ import { FormProvider, useForm, UseFormProps } from "react-hook-form";
 import InputField from "./InputField";
 import "@testing-library/jest-dom";
 
-jest.mock("@/utils", () => ({
+jest.mock("@finditem/core/utils", () => ({
+  ...jest.requireActual("@finditem/core/utils"),
   cn: (...args: any[]) => args.filter(Boolean).join(" "),
 }));
 

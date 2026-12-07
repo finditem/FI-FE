@@ -1,7 +1,7 @@
 import { ButtonHTMLAttributes } from "react";
 import { useTranslations } from "next-intl";
 import Icon from "../../Icon/Icon";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 /**
  * 댓글·답글 목록에서 남은 개수를 펼치기 위한 더보기 트리거입니다.

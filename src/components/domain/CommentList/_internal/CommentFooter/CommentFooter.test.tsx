@@ -7,11 +7,8 @@ jest.mock("@/components/common", () => ({
   Icon: ({ name }: any) => <svg data-testid={`icon-${name}`} />,
 }));
 
-jest.mock("@/utils", () => ({
-  cn: (...args: any[]) => args.filter(Boolean).join(" "),
-}));
-
 jest.mock("@finditem/core/utils", () => ({
+  cn: (...args: any[]) => args.filter(Boolean).join(" "),
   formatCappedNumber: (n: number, cap: number) => (n > cap ? `${cap}+` : String(n)),
 }));
 

@@ -1,6 +1,6 @@
 import { useLocale, useTranslations } from "next-intl";
 import { formatKoreanDate } from "@/utils/formatDate/formatKoreanDate/formatKoreanDate";
-import { parseDateString } from "@/utils/formatDate/parseDateString/parseDateString";
+import { parseDateString } from "@finditem/core/utils";
 
 const useFormatKoreanDate = () => {
   const locale = useLocale();

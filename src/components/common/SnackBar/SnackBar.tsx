@@ -1,4 +1,4 @@
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 /**
  * 화면 하단에 표시되는 스낵바 컴포넌트입니다.

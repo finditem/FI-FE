@@ -1,4 +1,4 @@
-import { parseDateString } from "../parseDateString/parseDateString";
+import { parseDateString } from "@finditem/core/utils";
 
 /**
  * ISO 등 문자열을 로컬(실행 환경 타임존)의 연·월·일·요일로 풀어옵니다. (`formatKoreanDate` / `getDateKey` 내부용)

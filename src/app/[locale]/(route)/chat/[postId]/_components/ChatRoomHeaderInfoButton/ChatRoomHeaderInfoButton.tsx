@@ -7,7 +7,7 @@ import {
   BlockUserModal as UserBlockModal,
   PostFoundConfirmModal,
 } from "@/components";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { useState } from "react";
 import { InfoButtonOptionValue } from "../../_types/InfoButtonOptionValue";
 import useLeaveChatRoom from "@/api/fetch/chatRoom/api/useLeaveChatRoom";

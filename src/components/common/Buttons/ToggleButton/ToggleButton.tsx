@@ -1,4 +1,4 @@
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { ButtonHTMLAttributes } from "react";
 import { useTranslations } from "next-intl";
 

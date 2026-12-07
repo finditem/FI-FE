@@ -8,7 +8,7 @@ import { reloadWithLocale, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { usePopoverOutsideClose, usePopoverPosition } from "@/hooks";
 import { Icon } from "@/components";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 const LanguageDropdown = () => {
   const [isOpen, setIsOpen] = useState(false);

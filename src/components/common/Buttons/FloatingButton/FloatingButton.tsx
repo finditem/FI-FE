@@ -1,7 +1,7 @@
 import { ButtonHTMLAttributes } from "react";
 import { useTranslations } from "next-intl";
 import Icon from "../../Icon/Icon";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 /**
  * 화면 우측 하단 등에 두고 쓰는 플로팅 액션 버튼(FAB)입니다.

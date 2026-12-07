@@ -10,7 +10,7 @@ import { ACTIVITY_LABEL_KEY_MAP } from "../../_constants/ACTIVITY_LABEL";
 import { useActivityFilter } from "../../_hooks/useActivityFilter";
 import { useActivityOptions } from "../../_hooks/useActivityOptions/useActivityOptions";
 import ActivityBottomSheet from "../ActivityBottomSheet/ActivityBottomSheet";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { getDateRangeLabel } from "@/utils/getDateRangeLabel/getDateRangeLabel";
 import { useTranslations } from "next-intl";
 

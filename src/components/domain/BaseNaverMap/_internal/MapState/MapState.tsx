@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components/common";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 /**
  * 지도 상태(로딩/에러) 화면의 공통 레이아웃 컴포넌트입니다.
