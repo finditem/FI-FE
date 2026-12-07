@@ -14,7 +14,7 @@ import { focusSearchDropdownBoundary } from "../../_utils/searchDropdownListKeyb
 import MainSearchLayout from "../MainSearchLayout/MainSearchLayout";
 import { MAIN_SEARCH_HEADER_ID } from "../HOME_CONST";
 import { DEFAULT_ADDRESS } from "@/constants";
-import { useGeolocationPermissionGranted } from "@/hooks";
+import { useGeolocationPermissionGranted } from "@finditem/core/react";
 import { useMainNaverMapStore, useMainRecentSearch } from "@/store";
 import { trackClickSearchBar, trackSearch } from "@/utils/analytics/analytics";
 

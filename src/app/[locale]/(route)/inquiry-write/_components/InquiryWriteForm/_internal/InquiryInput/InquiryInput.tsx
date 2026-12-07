@@ -1,5 +1,5 @@
 import { RequiredText, DeleteButton } from "@/components";
-import { useHorizontalDragScroll } from "@/hooks";
+import { useHorizontalDragScroll } from "@finditem/core/react";
 import { cn } from "@finditem/core/utils";
 import { InputHTMLAttributes } from "react";
 import { FieldValues, useFormContext, UseFormSetValue, useWatch } from "react-hook-form";

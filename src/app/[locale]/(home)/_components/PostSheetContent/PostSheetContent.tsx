@@ -6,7 +6,8 @@ import { PostListItem } from "@/components";
 import MainSearchEmpty from "../MainSearchEmpty/MainSearchEmpty";
 import HomeFilterSection from "../HomeFilterSection/HomeFilterSection";
 import SearchLoading from "../SearchLoading/SearchLoading";
-import { useInfiniteScroll, useVWorldAddressSearch } from "@/hooks";
+import { useInfiniteScroll } from "@finditem/core/react";
+import { useVWorldAddressSearch } from "@/hooks";
 
 const PostSheetContent = () => {
   const searchParams = useSearchParams();

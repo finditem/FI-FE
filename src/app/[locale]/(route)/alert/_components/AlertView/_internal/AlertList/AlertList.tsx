@@ -9,7 +9,8 @@ import { alertRouteUrl } from "@/app/[locale]/(route)/alert/_utils/alertRouteUrl
 import { getAlertTitleSegments } from "@/app/[locale]/(route)/alert/_utils/alertTitleSegments";
 import { getAlertIconBackgroundColor } from "@/app/[locale]/(route)/alert/_utils/alertViewMappers";
 import { CheckBox, Icon, IconName, EmptyState } from "@/components";
-import { useFormatDate, useInfiniteScroll } from "@/hooks";
+import { useInfiniteScroll } from "@finditem/core/react";
+import { useFormatDate } from "@/hooks";
 import { cn } from "@finditem/core/utils";
 import { useRouter } from "@/i18n/navigation";
 import type { Dispatch, SetStateAction } from "react";

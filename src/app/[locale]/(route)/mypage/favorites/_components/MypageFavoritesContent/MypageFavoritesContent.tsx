@@ -2,7 +2,7 @@ import { useGetUserMeFavorites } from "@/api/fetch/user";
 import { StatusFilterValue, LoadingState, MypageEmptyUI, PostListItem } from "@/components";
 import { useFilterParams } from "@/hooks";
 import { useToast } from "@/context/ToastContext";
-import { useInfiniteScroll } from "@/hooks";
+import { useInfiniteScroll } from "@finditem/core/react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 

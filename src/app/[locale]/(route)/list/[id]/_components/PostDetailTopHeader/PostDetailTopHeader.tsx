@@ -7,7 +7,7 @@ import GuestLoginModal from "@/components/domain/GuestLoginModal/GuestLoginModal
 import PostActionMenu from "../PostActionMenu/PostActionMenu";
 import { PostActionData } from "../../_types/PostActionType";
 import { useToggleFavorite } from "../../_hooks/useToggleFavorite/useToggleFavorite";
-import { useClickOutside } from "@/hooks";
+import { useClickOutside } from "@finditem/core/react";
 import { useGetMetaData } from "@/api/fetch/post";
 
 interface PostDetailTopHeaderProps {

@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@finditem/core/utils";
-import { useModalBackdrop, useModalLockAndEsc } from "@/hooks";
+import { useModalBackdrop, useModalLockAndEsc } from "@finditem/core/react";
 import { createPortal } from "react-dom";
 import { motion, useDragControls } from "framer-motion";
 

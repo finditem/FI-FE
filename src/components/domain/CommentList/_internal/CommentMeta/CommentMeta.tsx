@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { Icon, KebabMenuButton, ProfileAvatar } from "@/components/common";
 import { cn } from "@finditem/core/utils";
 import { formatDate } from "@/utils";
-import { useClickOutside } from "@/hooks";
+import { useClickOutside } from "@finditem/core/react";
 import { DeleteCommentVariables } from "@/api/fetch/comment";
 import { QueryKey } from "@tanstack/react-query";
 import { IconName } from "@/components/common/Icon/Icon";

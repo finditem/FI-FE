@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Filter, PlaceCardSkeleton } from "@/components";
 import { PLACE_FILTER_OPTIONS } from "@/constants";
 import { ErrorBoundary } from "@/app/ErrorBoundary";
-import { useHorizontalDragScroll } from "@/hooks";
+import { useHorizontalDragScroll } from "@finditem/core/react";
 import { NeighborhoodPlaceFilter } from "../../../../_types/NeighborhoodPlace";
 import NeighborhoodPlaceList from "../../../NeighborhoodPlaceList/NeighborhoodPlaceList";
 

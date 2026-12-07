@@ -6,7 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { useParams } from "next/navigation";
 import { FindWarningModal, FloatingButton, Icon, ScrollToTopButton } from "@/components";
 import { cn } from "@finditem/core/utils";
-import { useClickOutside } from "@/hooks";
+import { useClickOutside } from "@finditem/core/react";
 import { WRITE_MENU_STYLES } from "../LIST_CONST";
 import { trackClickWriteButton } from "@/utils/analytics/analytics";
 
