@@ -109,8 +109,8 @@ jest.mock("@/components/layout", () => ({
   ),
 }));
 
-jest.mock("@/hooks", () => ({
-  ...jest.requireActual("@/hooks"),
+jest.mock("@finditem/core/react", () => ({
+  ...jest.requireActual("@finditem/core/react"),
   useModalBackdrop: () => () => {},
   useModalLockAndEsc: () => {},
 }));

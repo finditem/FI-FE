@@ -11,8 +11,8 @@ jest.mock("next/image", () => ({
 
 const mockUseObjectURLs = jest.fn((_files: File[]) => [] as string[]);
 
-jest.mock("@/hooks", () => ({
-  ...jest.requireActual("@/hooks"),
+jest.mock("@finditem/core/react", () => ({
+  ...jest.requireActual("@finditem/core/react"),
   useObjectURLs: (files: File[]) => mockUseObjectURLs(files),
 }));
 
