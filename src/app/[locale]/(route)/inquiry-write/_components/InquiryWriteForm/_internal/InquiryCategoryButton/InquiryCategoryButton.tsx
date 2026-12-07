@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
 import { InquiryTargetType } from "@/types";
 import { Icon, RequiredText, CategoryPopup } from "@/components";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { useTranslations } from "next-intl";
 import useInquiryCategoryOptions from "../../../../_hooks/useInquiryCategoryOptions/useInquiryCategoryOptions";
 

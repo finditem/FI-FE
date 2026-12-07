@@ -13,7 +13,7 @@ import {
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Button, Icon } from "@/components/common";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 /**
  * 답글에 대한 답글 전송 폼

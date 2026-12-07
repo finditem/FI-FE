@@ -1,7 +1,7 @@
 "use client";
 
 import { Link } from "@/i18n/navigation";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { Icon } from "@/components";
 import useManualData from "../../_hooks/useManualData/useManualData";
 import type { ManualItemType, ManualKey } from "../../_types/ManualType";

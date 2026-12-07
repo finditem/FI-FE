@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { ModalLayout } from "@/components";
 
 interface AlertDeleteModalProps {

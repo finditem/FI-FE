@@ -1,6 +1,6 @@
 import { RequiredText, DeleteButton } from "@/components";
 import { useHorizontalDragScroll } from "@/hooks";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { InputHTMLAttributes } from "react";
 import { FieldValues, useFormContext, UseFormSetValue, useWatch } from "react-hook-form";
 import { EMAIL_AUTO_COMPLETE_LIST } from "../../../INQUIRY_WRITE_CONST";

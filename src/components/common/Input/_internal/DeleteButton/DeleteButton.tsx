@@ -1,6 +1,6 @@
 import { ButtonHTMLAttributes } from "react";
 import { useTranslations } from "next-intl";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import Icon from "@/components/common/Icon/Icon";
 
 interface DeleteButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

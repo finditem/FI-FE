@@ -1,4 +1,4 @@
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { RequiredText } from "@/components";
 import { Controller, useFormContext } from "react-hook-form";
 import { useTranslations } from "next-intl";

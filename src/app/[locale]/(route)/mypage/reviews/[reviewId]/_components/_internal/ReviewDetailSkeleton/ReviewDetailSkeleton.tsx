@@ -1,4 +1,4 @@
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 // 카드(흰 배경) 위 스켈레톤은 앱 공통 컨벤션(회색 + shimmer)을 따른다.
 const CARD_SKELETON = "bg-labelsVibrant-quaternary skeleton-animation";

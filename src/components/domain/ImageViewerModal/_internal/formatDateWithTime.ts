@@ -1,4 +1,5 @@
-import { formatKoreanDate, formatChatTime } from "@/utils";
+import { formatChatTime } from "@finditem/core/utils";
+import { formatKoreanDate } from "@/utils";
 
 const formatDateWithTime = (isoString: string, weekdays?: string[]): string => {
   const datePart = formatKoreanDate(isoString, weekdays).replace(" ", ". ");

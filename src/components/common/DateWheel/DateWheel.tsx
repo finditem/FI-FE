@@ -4,7 +4,7 @@ import { ReactNode, useEffect, useState } from "react";
 import { Swiper as SwiperType } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Mousewheel } from "swiper/modules";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 /**
  * 세로로 굴려서 값을 고르는 휠 피커입니다.

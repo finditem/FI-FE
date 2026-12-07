@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { cn, formatChatTime } from "@/utils";
+import { cn, formatChatTime } from "@finditem/core/utils";
 import { CHAT_SENDER_STYLE } from "../../../CHATROOM_CONST";
 import ChatImageBox from "../ChatImageBox/ChatImageBox";
 import { ChatMessage } from "@/api/fetch/chatMessage/types/ChatMessageResponse";

@@ -5,7 +5,8 @@ import { Link } from "@/i18n/navigation";
 import { useSearchParams } from "next/navigation";
 import { Chip, ListItemImage } from "@/components";
 import { PublicDataItem } from "@/types";
-import { cn, formatDate } from "@/utils";
+import { cn } from "@finditem/core/utils";
+import { formatDate } from "@/utils";
 
 interface PublicDataItemCardProps {
   item: PublicDataItem;

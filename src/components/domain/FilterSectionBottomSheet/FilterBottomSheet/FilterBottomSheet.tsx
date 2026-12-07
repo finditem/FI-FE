@@ -6,7 +6,8 @@ import { useTranslations } from "next-intl";
 import { Button, Icon } from "@/components/common";
 import { useVWorldAddressSearch } from "@/hooks";
 import { VWorldAddressItem } from "@/types";
-import { applyFiltersToUrl, cn, highlightText } from "@/utils";
+import { cn } from "@finditem/core/utils";
+import { applyFiltersToUrl, highlightText } from "@/utils";
 import {
   CategoryFilterValue,
   FilterTab,

@@ -2,7 +2,8 @@
 
 import { ChangeEvent, TextareaHTMLAttributes, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { cn, textareaAutoResize, fileInputHandler, textareaSubmitKeyHandler } from "@/utils";
+import { cn } from "@finditem/core/utils";
+import { textareaAutoResize, fileInputHandler, textareaSubmitKeyHandler } from "@/utils";
 import { Controller, RegisterOptions, useFormContext } from "react-hook-form";
 import { Icon } from "@/components";
 import InputChatImageSection from "./_internal/InputChatImageSection";

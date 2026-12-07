@@ -7,7 +7,7 @@ import {
   TranslationUsageBadge,
 } from "./_internal";
 import { useRef } from "react";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { useGetUsersMe } from "@/api/fetch/user";
 import { enrichMessages } from "../../_utils/enrichMessages/enrichMessages";
 import { ChatMessage } from "@/api/fetch/chatMessage/types/ChatMessageResponse";

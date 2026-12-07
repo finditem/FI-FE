@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import Icon, { Props as IconProps } from "../Icon/Icon";
 import { sizeMap, style } from "./CONST_MODAL";
 import ModalLayout from "./_internal/ModalLayout";

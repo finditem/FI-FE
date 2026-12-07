@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import Icon from "../../Icon/Icon";
 import { Props } from "@/components/common/Icon/Icon";
 

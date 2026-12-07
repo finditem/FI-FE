@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { Filter } from "@/components";
 import { CATEGORY_OPTIONS } from "@/constants";
 import { CATEGORY_FILTER_DROPDOWN_MIN_WIDTH_PX } from "../../../HOME_CONST";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { usePopoverOutsideClose, usePopoverPosition } from "@/hooks";
 
 interface CategoryFilterProps {

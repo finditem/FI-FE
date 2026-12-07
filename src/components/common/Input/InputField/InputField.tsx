@@ -2,7 +2,7 @@
 "use no memo";
 
 import { ReactNode, TextareaHTMLAttributes } from "react";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { RegisterOptions, useFormContext, useWatch } from "react-hook-form";
 import DeleteButton from "../_internal/DeleteButton/DeleteButton";
 import Label from "../_internal/Label/Label";

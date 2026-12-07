@@ -27,7 +27,7 @@ import PostTypeSheetContent from "../PostTypeSheetContent/PostTypeSheetContent";
 import { DefaultSheetContentHeights } from "../../_utils/heightUtils";
 import PermissionSheet from "../PermissionBottomSheet/PermissionBottomSheet";
 import { usePermissionStore } from "@/store";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 const BottomSheetContent = () => {
   const t = useTranslations("BottomSheet");

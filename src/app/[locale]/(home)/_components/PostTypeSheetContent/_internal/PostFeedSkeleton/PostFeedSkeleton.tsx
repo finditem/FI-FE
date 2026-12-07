@@ -1,4 +1,4 @@
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 const BLOCK = "bg-labelsVibrant-quaternary skeleton-animation";
 

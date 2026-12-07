@@ -1,4 +1,4 @@
-import { parseDateString } from "@/utils/formatDate/parseDateString/parseDateString";
+import { parseDateString } from "@finditem/core/utils";
 import { formatYmdLabel } from "@finditem/core/utils";
 
 /**
