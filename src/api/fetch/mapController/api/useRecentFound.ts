@@ -3,7 +3,7 @@
 import useAppQuery from "@/api/_base/query/useAppQuery";
 import { RecentFoundResponse } from "../types/RecentFoundType";
 import { useMainNaverMapStore } from "@/store";
-import { getServerMapLevel } from "@/utils";
+import { getServerMapLevel } from "@finditem/core/utils";
 import { debounce } from "es-toolkit/compat";
 import { useEffect, useRef, useState } from "react";
 import { keepPreviousData } from "@tanstack/react-query";

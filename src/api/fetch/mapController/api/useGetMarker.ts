@@ -1,7 +1,7 @@
 import useAppQuery from "@/api/_base/query/useAppQuery";
 import { GetMarkerResponse } from "../types/GetMarkerType";
 import { useMainNaverMapStore } from "@/store";
-import { getServerMapLevel } from "@/utils";
+import { getServerMapLevel } from "@finditem/core/utils";
 import { keepPreviousData } from "@tanstack/react-query";
 import { isMapZoomFetchDisabled } from "./isMapZoomFetchDisabled";
 
