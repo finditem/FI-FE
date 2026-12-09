@@ -21,8 +21,8 @@ jest.mock("@/api/fetch/user", () => ({
   usePatchKakaoTerms: () => ({ mutate: jest.fn(), isPending: false }),
 }));
 
-jest.mock("@/utils", () => ({
-  ...jest.requireActual("@/utils"),
+jest.mock("@finditem/core/utils", () => ({
+  ...jest.requireActual("@finditem/core/utils"),
   verifyOAuthState: () => true,
 }));
 

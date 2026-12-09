@@ -1,4 +1,4 @@
-import { isValidCallbackUrl } from "./isValidCallbackUrl";
+import { isValidCallbackUrl } from "@finditem/core/utils";
 import {
   MOCK_AUTH_CALLBACK_VALID_URLS,
   MOCK_AUTH_CALLBACK_NON_STRING_VALUES,

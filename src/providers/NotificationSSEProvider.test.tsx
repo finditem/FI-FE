@@ -2,7 +2,7 @@ import { act, render } from "@testing-library/react";
 import { NotificationSSEProvider } from "./NotificationSSEProvider";
 import { useNotificationSSE, useNotificationUnreadList } from "@/api/fetch/notification";
 import { MOCK_ALERT_NOTIFICATION_REVIEW_ITEM } from "@/mock/data";
-import { saveNotificationToastSeenAt } from "@/utils";
+import { saveNotificationToastSeenAt } from "@finditem/core/utils";
 
 const mockPush = jest.fn();
 const mockInvalidateQueries = jest.fn();
