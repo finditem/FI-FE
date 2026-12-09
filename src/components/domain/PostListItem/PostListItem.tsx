@@ -2,8 +2,7 @@ import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { PostItem } from "@/api/fetch/post";
 import { Badge, Chip, Icon, ListItemImage } from "@/components/common";
-import { cn } from "@finditem/core/utils";
-import { highlightText } from "@/utils";
+import { cn, highlightText } from "@finditem/core/utils";
 import useFormatDate from "@/hooks/useFormatDate/useFormatDate";
 import { trackClickItemCard, toItemTypeLabel } from "@/utils/analytics/analytics";
 

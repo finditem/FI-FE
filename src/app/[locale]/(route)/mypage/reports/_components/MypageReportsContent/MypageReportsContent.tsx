@@ -6,7 +6,7 @@ import { useToast } from "@/context/ToastContext";
 import { useInfiniteScroll } from "@finditem/core/react";
 import { useFormatDate } from "@/hooks";
 import { useFilterParams } from "@/hooks";
-import { highlightText } from "@/utils";
+import { highlightText } from "@finditem/core/utils";
 import { Link } from "@/i18n/navigation";
 import { useEffect } from "react";
 import { REPORT_STATUS_CHIP } from "../../_constants/REPORT_STATUS_CHIP";

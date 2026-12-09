@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { cn } from "@finditem/core/utils";
-import { getImageLayout, getSpecialLayoutGroups } from "@/utils/getImageLayout/getImageLayout";
+import { cn, getImageLayout, getSpecialLayoutGroups } from "@finditem/core/utils";
 import ChatImageButton from "../ChatImageButton/ChatImageButton";
 import { ImageViewerModal } from "@/components";
 
