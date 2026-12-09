@@ -29,6 +29,8 @@ const useChatList = (options: useChatListOptions = {}) => {
     `/users/me/chats?size=${size}&type=${typeQuery}&address=${QUERY_PARAMS.address.transform(address)}&sort=${QUERY_PARAMS.sort.transform(sort)}`,
     {
       enabled,
+      // 목록 밖에 있는 동안은 목록 소켓 구독이 없고 알림도 늦게 올 수 있어, 들어올 때마다 안 읽은 수를 다시 불러온다.
+      refetchOnMount: "always",
       select: (data) => data.pages.flatMap((page) => page.result.chatRooms),
     }
   );
