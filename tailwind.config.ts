@@ -47,7 +47,7 @@ const {
 
 const config: Config = {
   mode: "jit",
-  content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
+  content: ["./src/**/*.{js,ts,jsx,tsx,mdx}", "./node_modules/@finditem/core/dist/**/*.js"],
   darkMode: "class",
   theme: {
     screens: {

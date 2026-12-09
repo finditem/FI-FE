@@ -5,11 +5,6 @@ export { getNaverAddress } from "./getNaverAddress/getNaverAddress";
 export type { NaverAddress } from "./getNaverAddress/getNaverAddress";
 export { getRegionSearchResults } from "./getRegionSearchResults/getRegionSearchResults";
 export { formatPlaceSchedule } from "./formatPlaceSchedule/formatPlaceSchedule";
-export { resizeImage } from "./resizeImage/resizeImage";
-export { textareaAutoResize } from "./textareaAutoResize/textareaAutoResize";
-export { fileInputHandler } from "./fileInputHandler/fileInputHandler";
-export { textareaSubmitKeyHandler } from "./textareaSubmitKeyHandler/textareaSubmitKeyHandler";
-export { highlightText } from "./highlightText/highlightText";
 export { getDateRangeLabel } from "./getDateRangeLabel/getDateRangeLabel";
 export { applyFiltersToUrl } from "./applyFiltersToUrl/applyFiltersToUrl";
 export {

@@ -3,7 +3,7 @@
 import { usePathname, useSearchParams, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useVWorldAddressSearch } from "@/hooks";
-import { highlightText } from "@/utils";
+import { highlightText } from "@finditem/core/utils";
 import { VWorldAddressItem } from "@/types";
 
 interface RegionSearchViewProps {

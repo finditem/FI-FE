@@ -1,8 +1,8 @@
 import { CommentItem } from "@/api/fetch/user";
 import { useTranslations } from "next-intl";
 import { Icon, ListItemImage } from "@/components/common";
-import { cn } from "@finditem/core/utils";
-import { formatDate, highlightText } from "@/utils";
+import { cn, highlightText } from "@finditem/core/utils";
+import { formatDate } from "@/utils";
 import { Link } from "@/i18n/navigation";
 
 /**

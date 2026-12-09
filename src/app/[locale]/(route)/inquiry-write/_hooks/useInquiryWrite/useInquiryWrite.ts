@@ -1,4 +1,4 @@
-import { resizeImage } from "@/utils";
+import { resizeImage } from "@finditem/core/utils";
 import { InquiryWriteFormValues } from "../../_types/InquiryWriteFormValues";
 import { useGetUsersMe } from "@/api/fetch/user";
 import { usePostInquiry } from "@/api/fetch/inquiry";
