@@ -6,7 +6,7 @@ import { reloadWithLocale, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { useAgreeStore } from "@/store";
 import { usePatchKakaoTerms } from "@/api/fetch/user";
-import { isValidCallbackUrl, verifyOAuthState } from "@/utils";
+import { isValidCallbackUrl, verifyOAuthState } from "@finditem/core/utils";
 
 type OAuthProvider = "kakao" | "apple";
 

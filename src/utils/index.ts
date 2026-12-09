@@ -18,9 +18,6 @@ export {
 } from "./deriveFilterParams/deriveFilterParams";
 export { formatMetadataKeyword } from "./formatMetadataKeyword/formatMetadataKeyword";
 export { formatMetadataAddress } from "./formatMetadataAddress/formatMetadataAddress";
-export { isValidCallbackUrl } from "./isValidCallbackUrl/isValidCallbackUrl";
-export { getLoginRedirectPath } from "./getLoginRedirectPath/getLoginRedirectPath";
-export { createOAuthState, verifyOAuthState } from "./oauthState/oauthState";
 export { isWebPushSupported } from "./webPush/isWebPushSupported/isWebPushSupported";
 export { registerWebPushServiceWorker } from "./webPush/registerWebPushServiceWorker/registerWebPushServiceWorker";
 export { syncWebPushSubscription } from "./webPush/syncWebPushSubscription/syncWebPushSubscription";
@@ -28,8 +25,3 @@ export { unsubscribeWebPushFromServer } from "./webPush/unsubscribeWebPushFromSe
 export { trackingEvent } from "./trackingEvent/trackingEvent";
 export { buildErrorMap } from "./buildErrorMap/buildErrorMap";
 export { getAdminUrl } from "./getAdminUrl/getAdminUrl";
-export {
-  getNotificationToastSeenAt,
-  saveNotificationToastSeenAt,
-  clearNotificationToastSeenAt,
-} from "./notificationToastSeenAt/notificationToastSeenAt";
