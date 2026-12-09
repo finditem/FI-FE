@@ -7,9 +7,6 @@ import "@testing-library/jest-dom";
 jest.mock("@finditem/core/utils", () => ({
   ...jest.requireActual("@finditem/core/utils"),
   cn: (...args: unknown[]) => args.filter(Boolean).join(" "),
-}));
-
-jest.mock("@/utils", () => ({
   textareaAutoResize: jest.fn(),
   fileInputHandler: jest.fn(),
   textareaSubmitKeyHandler: jest.fn(),

@@ -1,7 +1,7 @@
 import { Dispatch, SetStateAction } from "react";
 import { useTranslations } from "next-intl";
 import { useToast } from "@/context/ToastContext";
-import { resizeImage } from "@/utils";
+import { resizeImage } from "@finditem/core/utils";
 import { SelectedImage } from "@/types/SelectedImage";
 
 export const useHandleSendImage = () => {

@@ -5,8 +5,12 @@ import { ChangeEvent, Dispatch, SetStateAction, useRef } from "react";
 import { useTranslations } from "next-intl";
 import InputCommentImageSection from "./_internal/InputCommentImageSection";
 import { Icon } from "@/components/common";
-import { cn } from "@finditem/core/utils";
-import { fileInputHandler, textareaAutoResize, textareaSubmitKeyHandler } from "@/utils";
+import {
+  cn,
+  fileInputHandler,
+  textareaAutoResize,
+  textareaSubmitKeyHandler,
+} from "@finditem/core/utils";
 
 interface InputCommentFieldProps {
   name: string;
