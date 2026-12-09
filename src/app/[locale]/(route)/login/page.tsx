@@ -7,7 +7,7 @@ import { Button, Icon } from "@/components";
 import useSessionNotification from "./_hooks/useSessionNotification";
 import { LogoLink, LanguageDropdown } from "./_components";
 import { useSearchParams } from "next/navigation";
-import { createOAuthState } from "@/utils";
+import { createOAuthState } from "@finditem/core/utils";
 import {
   trackClickAppleLogin,
   trackClickSignupStart,

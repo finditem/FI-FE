@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import useAppMutation from "@/api/_base/query/useAppMutation";
 import type { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
 import { useToast } from "@/context/ToastContext";
-import { getLoginRedirectPath } from "@/utils";
+import { getLoginRedirectPath } from "@finditem/core/utils";
 import type { PlaceSummary } from "../types/SearchLocationPlacesType";
 
 /** `result.places` 배열을 가진 장소 목록 캐시들의 쿼리 키 접두사 */

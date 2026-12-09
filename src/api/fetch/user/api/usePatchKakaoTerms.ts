@@ -2,7 +2,7 @@ import useAppMutation from "@/api/_base/query/useAppMutation";
 import { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
 import { useAgreeStore } from "@/store";
 import { useRouter } from "@/i18n/navigation";
-import { isValidCallbackUrl } from "@/utils";
+import { isValidCallbackUrl } from "@finditem/core/utils";
 
 export interface KakaoTermType {
   privacyPolicyAgreed?: boolean;

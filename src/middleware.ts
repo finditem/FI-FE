@@ -3,7 +3,7 @@ import createIntlMiddleware from "next-intl/middleware";
 import { hasLocale } from "next-intl";
 import { routing } from "@/i18n/routing";
 import { getAdminUrl } from "@/utils/getAdminUrl/getAdminUrl";
-import { clearAuthCookies } from "@/utils/clearAuthCookies/clearAuthCookies";
+import { clearAuthCookies } from "@finditem/core/utils";
 import { isProtectedRoute } from "@/utils/isProtectedRoute/isProtectedRoute";
 
 const intlMiddleware = createIntlMiddleware(routing);

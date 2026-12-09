@@ -13,7 +13,7 @@ import {
   useNotificationUnreadList,
 } from "@/api/fetch/notification";
 import { useFaviconNotification } from "@/hooks";
-import { getNotificationToastSeenAt, saveNotificationToastSeenAt } from "@/utils";
+import { getNotificationToastSeenAt, saveNotificationToastSeenAt } from "@finditem/core/utils";
 import { useSnackBar } from "@/context/SnackBarContext";
 import { useAuthStore, useNotificationStore } from "@/store";
 import { AUTH_LOGIN_SUCCESS_EVENT } from "@/constants";
