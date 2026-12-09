@@ -2,7 +2,7 @@ import { act, renderHook } from "@testing-library/react";
 import useInquiryWrite from "./useInquiryWrite";
 import { useGetUsersMe } from "@/api/fetch/user";
 import { usePostInquiry } from "@/api/fetch/inquiry";
-import { resizeImage } from "@/utils";
+import { resizeImage } from "@finditem/core/utils";
 
 jest.mock("@/api/fetch/user", () => ({
   useGetUsersMe: jest.fn(),
@@ -12,7 +12,7 @@ jest.mock("@/api/fetch/inquiry", () => ({
   usePostInquiry: jest.fn(),
 }));
 
-jest.mock("@/utils", () => ({
+jest.mock("@finditem/core/utils", () => ({
   resizeImage: jest.fn(),
 }));
 

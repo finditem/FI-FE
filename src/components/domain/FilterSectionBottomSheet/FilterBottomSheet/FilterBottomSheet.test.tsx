@@ -21,11 +21,11 @@ jest.mock("@/hooks", () => ({
 jest.mock("@finditem/core/utils", () => ({
   ...jest.requireActual("@finditem/core/utils"),
   cn: (...args: any[]) => args.filter(Boolean).join(" "),
+  highlightText: (text: string) => text,
 }));
 
 jest.mock("@/utils", () => ({
   applyFiltersToUrl: (...args: any[]) => mockApplyFiltersToUrl.apply(null, args),
-  highlightText: (text: string) => text,
 }));
 
 jest.mock("@/components/common", () => ({
