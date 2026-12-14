@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { Chip, ListItemImage } from "@/components";
 import { PublicDataItem } from "@/types";
 import { cn } from "@finditem/core/utils";
-import { formatDate } from "@/utils";
+import { formatDate } from "@finditem/core/utils";
 
 interface PublicDataItemCardProps {
   item: PublicDataItem;

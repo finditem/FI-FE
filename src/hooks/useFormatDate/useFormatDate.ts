@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import formatDate from "@/utils/formatDate/formatDate/formatDate";
+import { formatDate } from "@finditem/core/utils";
 
 const useFormatDate = () => {
   const t = useTranslations("useFormatDate");

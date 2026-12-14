@@ -6,7 +6,7 @@ import { Icon, ImageViewerModal } from "@/components";
 import GuestLoginModal from "@/components/domain/GuestLoginModal/GuestLoginModal";
 import { formatViewCount } from "@finditem/core/utils";
 import { cn } from "@finditem/core/utils";
-import { formatDate } from "@/utils";
+import { formatDate } from "@finditem/core/utils";
 import Image from "next/image";
 import { useToggleLike } from "../../../../_hooks/useToggleLike/useToggleLike";
 import { useLocale, useTranslations } from "next-intl";

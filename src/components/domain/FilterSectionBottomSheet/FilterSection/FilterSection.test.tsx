@@ -39,9 +39,6 @@ jest.mock("../../../../utils/deriveFilterParams/deriveFilterParams", () => ({
 
 jest.mock("@finditem/core/utils", () => ({
   normalizeEnumValue: jest.fn((val: any) => val),
-}));
-
-jest.mock("@/utils/getDateRangeLabel/getDateRangeLabel", () => ({
   getDateRangeLabel: jest.fn(() => "기간 선택"),
 }));
 
