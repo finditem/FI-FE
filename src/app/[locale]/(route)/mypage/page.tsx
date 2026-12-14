@@ -1,4 +1,4 @@
-import { hasValidToken } from "@/utils/hasValidToken/hasValidToken";
+import { hasValidToken } from "@finditem/core/next";
 import { MyPageContainer } from "./_components";
 
 const page = async () => {

@@ -1,7 +1,7 @@
 import type { GetNoticeCommentsResponse } from "@/api/fetch/noticeComment/types/GetNoticeComments";
 import type { NoticeDetail, NoticeDetailResponse } from "@/api/fetch/notice/types/NoticeDetailType";
 import { GetNoticesResponse, NoticeItem } from "@/api/fetch/notice/types/NoticesType";
-import type { GetUsersMeResponse } from "@/api/fetch/user/types/UserMeType";
+import type { GetUsersMeResponse } from "@finditem/core/api";
 
 export const MOCK_NOTICE_ITEM: NoticeItem = {
   noticeId: 1,

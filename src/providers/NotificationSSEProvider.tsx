@@ -15,8 +15,8 @@ import {
 import { useFaviconNotification } from "@/hooks";
 import { getNotificationToastSeenAt, saveNotificationToastSeenAt } from "@finditem/core/utils";
 import { useSnackBar } from "@/context/SnackBarContext";
-import { useAuthStore, useNotificationStore } from "@/store";
-import { AUTH_LOGIN_SUCCESS_EVENT } from "@/constants";
+import { useAuthStore, useNotificationStore } from "@finditem/core/store";
+import { AUTH_LOGIN_SUCCESS_EVENT } from "@finditem/core/api";
 import { usePathname, useRouter } from "@/i18n/navigation";
 
 const isAuthRoutePath = (pathname: string) =>

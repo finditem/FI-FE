@@ -1,7 +1,6 @@
 "use client";
 
-import { AUTH_TOKEN_REFRESHED_EVENT } from "@/constants/AUTH_EVENTS";
-import { getCoreConfig } from "@/api/_base/config/configureCore";
+import { AUTH_TOKEN_REFRESHED_EVENT, getCoreConfig } from "@finditem/core/api";
 
 import { retryBackoffController } from "@finditem/core/utils";
 import type { NotificationEventData } from "../types/notificationSSETypes";

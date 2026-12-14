@@ -1,9 +1,9 @@
-import authApi from "@/api/_base/axios/authApi";
+import { authApi } from "@finditem/core/api";
 import { unsubscribeWebPushFromServer } from "./unsubscribeWebPushFromServer";
 
-jest.mock("@/api/_base/axios/authApi", () => ({
-  __esModule: true,
-  default: {
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
+  authApi: {
     delete: jest.fn().mockResolvedValue({}),
   },
 }));

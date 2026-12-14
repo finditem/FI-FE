@@ -26,7 +26,7 @@ import PlaceDetailSheetContent from "../PlaceDetailSheetContent/PlaceDetailSheet
 import PostTypeSheetContent from "../PostTypeSheetContent/PostTypeSheetContent";
 import { DefaultSheetContentHeights } from "../../_utils/heightUtils";
 import PermissionSheet from "../PermissionBottomSheet/PermissionBottomSheet";
-import { usePermissionStore } from "@/store";
+import { usePermissionStore } from "@finditem/core/store";
 import { cn } from "@finditem/core/utils";
 
 const BottomSheetContent = () => {

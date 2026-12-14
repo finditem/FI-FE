@@ -1,4 +1,4 @@
-import { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
+import { ApiBaseResponseType } from "@finditem/core/api";
 import { InquiryStatus } from "@/types";
 
 export interface GetByIdInquiryResponseType extends ApiBaseResponseType<MypageInquiriesType> {}

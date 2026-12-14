@@ -1,7 +1,6 @@
-import { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
+import { ApiBaseResponseType, useAxios } from "@finditem/core/api";
 import { ChatRoomResponse } from "../types/ChatRoomResponse";
 import { useQuery, UseQueryOptions } from "@tanstack/react-query";
-import useAxios from "@/api/_base/axios/useAxios";
 
 const useChatRoom = ({ postId, enabled = true }: { postId: number; enabled?: boolean }) => {
   const axios = useAxios("auth");

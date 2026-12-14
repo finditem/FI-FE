@@ -1,5 +1,4 @@
-import publicApi from "@/api/_base/axios/publicApi";
-import authApi from "@/api/_base/axios/authApi";
+import { publicApi, authApi } from "@finditem/core/api";
 import type {
   GetPushVapidKeyResponse,
   PostPushSubscribeRequest,

@@ -4,7 +4,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useFormContext } from "react-hook-form";
-import { UsersMeType } from "@/api/fetch/user/types/UserMeType";
+import { UsersMeType } from "@finditem/core/api";
 import { Icon, InputText, KebabMenu, ProfileAvatar } from "@/components/common";
 import { FooterButton } from "@/components/domain";
 import { useNicknameCheck } from "@/hooks";

@@ -1,4 +1,4 @@
-import { getCoreConfig } from "@/api/_base/config/configureCore";
+import { getCoreConfig } from "@finditem/core/api";
 
 /**
  * MSW 등으로 API를 모킹하는 로컬 환경에서는 서비스 워커 등록을 건너뛸지 결정합니다.

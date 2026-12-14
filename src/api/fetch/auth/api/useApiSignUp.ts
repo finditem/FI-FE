@@ -1,7 +1,6 @@
-import useAppMutation from "@/api/_base/query/useAppMutation";
+import { useAppMutation, ApiBaseResponseType } from "@finditem/core/api";
 import { ApiSignUpType } from "@/api/fetch/auth/types/ApiSingUpType";
 import { SignUpResponseType } from "../types/SignUpResponseType";
-import { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
 import { AxiosError } from "axios";
 
 export const useApiSignUp = () => {

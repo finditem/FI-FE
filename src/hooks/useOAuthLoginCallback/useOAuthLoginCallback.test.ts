@@ -13,7 +13,8 @@ jest.mock("@/i18n/navigation", () => ({
   reloadWithLocale: (...args: unknown[]) => mockReloadWithLocale(...args),
 }));
 
-jest.mock("@/store", () => ({
+jest.mock("@finditem/core/store", () => ({
+  ...jest.requireActual("@finditem/core/store"),
   useAgreeStore: () => ({ termsAgreed: false, isLoggedIn: false, login: jest.fn() }),
 }));
 

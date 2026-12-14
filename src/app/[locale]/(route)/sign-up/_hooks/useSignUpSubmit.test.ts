@@ -25,7 +25,8 @@ jest.mock("@/api/fetch/auth", () => ({
   useApiSignUp: () => mockUseApiSignUp(),
 }));
 
-jest.mock("@/store", () => ({
+jest.mock("@finditem/core/store", () => ({
+  ...jest.requireActual("@finditem/core/store"),
   usePermissionStore: () => ({ setFirstSignUp: mockSetFirstSignUp }),
 }));
 

@@ -2,14 +2,14 @@ import { act, renderHook } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AxiosHeaders, type InternalAxiosRequestConfig } from "axios";
 import { useApiSignUp } from "./useApiSignUp";
-import publicApi from "@/api/_base/axios/publicApi";
-import authApi from "@/api/_base/axios/authApi";
 import {
+  publicApi,
+  authApi,
   isSessionTerminal,
   resetClientSession,
   sessionTransport,
   startClientSession,
-} from "@/api/_base/auth/authSession";
+} from "@finditem/core/api";
 import { MOCK_AUTH_SIGN_UP_REQUEST, MOCK_AUTH_SIGN_UP_RESPONSE } from "@/mock/data";
 
 it("게스트 홈 방문으로 세션이 종료되어도 회원가입 요청을 전송한다", async () => {

@@ -9,7 +9,7 @@ import LoginRequiredNotice from "../LoginRequiredNotice/LoginRequiredNotice";
 // eslint-disable-next-line no-restricted-imports
 import Link from "next/link";
 import type useFooterNav from "../../_hooks/useFooterNav";
-import { useNotificationStore } from "@/store";
+import { useNotificationStore } from "@finditem/core/store";
 
 interface FooterItemProps {
   item: ReturnType<typeof useFooterNav>["items"][number];
