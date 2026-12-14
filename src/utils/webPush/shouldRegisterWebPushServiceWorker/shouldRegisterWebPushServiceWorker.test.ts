@@ -1,19 +1,20 @@
+import { configureCore, getCoreConfig } from "@/api/_base/config/configureCore";
 import { shouldRegisterWebPushServiceWorker } from "./shouldRegisterWebPushServiceWorker";
 
 describe("shouldRegisterWebPushServiceWorker", () => {
-  const original = process.env.NEXT_PUBLIC_API_MOCKING;
+  const original = getCoreConfig();
 
   afterEach(() => {
-    process.env.NEXT_PUBLIC_API_MOCKING = original;
+    configureCore(original);
   });
 
-  it("NEXT_PUBLIC_API_MOCKING이 enabled이면 false다", () => {
-    process.env.NEXT_PUBLIC_API_MOCKING = "enabled";
+  it("configureCore의 isMocking이 true이면 false다", () => {
+    configureCore({ ...original, isMocking: true });
     expect(shouldRegisterWebPushServiceWorker()).toBe(false);
   });
 
   it("모킹이 아니면 true다", () => {
-    process.env.NEXT_PUBLIC_API_MOCKING = "disabled";
+    configureCore({ ...original, isMocking: false });
     expect(shouldRegisterWebPushServiceWorker()).toBe(true);
   });
 });
