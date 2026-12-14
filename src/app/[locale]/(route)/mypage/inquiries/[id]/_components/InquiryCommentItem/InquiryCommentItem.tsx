@@ -3,7 +3,7 @@
 import { InquiriesCommentType } from "@/api/fetch/inquiry";
 import { Chip, ProfileAvatar, ImageViewerModal } from "@/components";
 import { cn } from "@finditem/core/utils";
-import { formatDate } from "@/utils";
+import { formatDate } from "@finditem/core/utils";
 import Image from "next/image";
 import { useState } from "react";
 import { useFormatDate } from "@/hooks";

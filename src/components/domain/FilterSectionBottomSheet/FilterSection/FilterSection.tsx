@@ -22,7 +22,7 @@ import {
 import { useFilterParams } from "@/hooks";
 import { useFilterTabs } from "../_constants/TABS";
 import DateRangeBottomSheet from "../../DateRangeBottomSheet/DateRangeBottomSheet";
-import { getDateRangeLabel } from "@/utils/getDateRangeLabel/getDateRangeLabel";
+import { getDateRangeLabel } from "@finditem/core/utils";
 
 /**
  * 페이지 타입에 따라 동적인 필터 목록을 렌더링하는 필터 섹션 컴포넌트입니다.

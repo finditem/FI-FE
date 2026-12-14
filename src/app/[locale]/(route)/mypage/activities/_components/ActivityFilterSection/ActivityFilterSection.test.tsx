@@ -10,19 +10,12 @@ jest.mock("../../_hooks/useActivityFilter", () => ({
 jest.mock("@finditem/core/utils", () => ({
   ...jest.requireActual("@finditem/core/utils"),
   cn: (...args: string[]) => args.filter(Boolean).join(" "),
-}));
-
-jest.mock("@/utils", () => ({
   getDateRangeLabel: () => "기간",
 }));
 
 jest.mock("@/utils/deriveFilterParams/deriveFilterParams", () => ({
   filterSelectionState: () => ({ isDateSelected: false, isActivitySelected: false }),
   normalizedFilterValues: () => ({ normalizedActivity: undefined }),
-}));
-
-jest.mock("@/utils/getDateRangeLabel/getDateRangeLabel", () => ({
-  getDateRangeLabel: () => "기간",
 }));
 
 jest.mock("@/components/common", () => ({

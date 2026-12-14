@@ -4,7 +4,7 @@ import { Filter, KebabMenu, DateRangeBottomSheet } from "@/components";
 import { useState } from "react";
 import { useFilterParams, useFilterSync } from "@/hooks";
 import { normalizeEnumValue } from "@finditem/core/utils";
-import { getDateRangeLabel } from "@/utils";
+import { getDateRangeLabel } from "@finditem/core/utils";
 import {
   filterSelectionState,
   normalizedFilterValues,

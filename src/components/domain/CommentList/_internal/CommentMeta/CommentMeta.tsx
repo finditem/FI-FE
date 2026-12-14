@@ -5,7 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { Icon, KebabMenuButton, ProfileAvatar } from "@/components/common";
 import { cn } from "@finditem/core/utils";
-import { formatDate } from "@/utils";
+import { formatDate } from "@finditem/core/utils";
 import { useClickOutside } from "@finditem/core/react";
 import { DeleteCommentVariables } from "@/api/fetch/comment";
 import { QueryKey } from "@tanstack/react-query";

@@ -2,7 +2,7 @@ import { Badge, Icon, ListItemImage, EmptyState } from "@/components";
 import { Link } from "@/i18n/navigation";
 import { NoticeItem } from "@/api/fetch/notice";
 import { highlightText } from "@finditem/core/utils";
-import { formatDate } from "@/utils";
+import { formatDate } from "@finditem/core/utils";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
