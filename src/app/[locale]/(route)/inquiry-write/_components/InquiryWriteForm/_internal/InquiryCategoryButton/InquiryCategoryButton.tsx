@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
-import { InquiryTargetType } from "@/types";
+import { InquiryTargetType } from "@finditem/core/api";
 import { Icon, RequiredText, CategoryPopup } from "@/components";
 import { cn } from "@finditem/core/utils";
 import { useTranslations } from "next-intl";

@@ -1,6 +1,6 @@
 "use client";
 
-import { InquiriesCommentType } from "@/api/fetch/inquiry";
+import { InquiriesCommentType } from "@finditem/core/api";
 import { Chip, ProfileAvatar, ImageViewerModal } from "@/components";
 import { cn } from "@finditem/core/utils";
 import { formatDate } from "@finditem/core/utils";

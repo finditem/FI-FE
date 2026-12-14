@@ -1,4 +1,4 @@
-import { GetByIdInquiryResponseType } from "@/api/fetch/inquiry";
+import { GetByIdInquiryResponseType } from "@finditem/core/api";
 import { BlockUserItem } from "@/api/fetch/report";
 import type { PreferredLanguageResponse } from "@/api/fetch/user/types/PreferredLanguageType";
 

@@ -1,7 +1,7 @@
 import { UseFormSetValue } from "react-hook-form";
 import { InquiryFormType } from "../_types/InquiryFormType";
 import { Dispatch, SetStateAction } from "react";
-import { usePostUserInquiry } from "@/api/fetch/inquiry";
+import { usePostUserInquiry } from "@finditem/core/api";
 import { useToast } from "@/context/ToastContext";
 import { useTranslations } from "next-intl";
 

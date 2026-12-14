@@ -1,4 +1,4 @@
-import { InquiryTargetType } from "@/types";
+import { InquiryTargetType } from "@finditem/core/api";
 import { PostWriteFormValues } from "../../write/post/_types/PostWriteType";
 
 export interface InquiryWriteFormValues {
