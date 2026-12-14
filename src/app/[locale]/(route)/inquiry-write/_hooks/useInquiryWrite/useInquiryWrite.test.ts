@@ -3,6 +3,18 @@ import useInquiryWrite from "./useInquiryWrite";
 import { useGetUsersMe } from "@/api/fetch/user";
 import { usePostInquiry } from "@/api/fetch/inquiry";
 import { resizeImage } from "@finditem/core/utils";
+import { MOCK_POST_INQUIRY_SUCCESS, E2E_INQUIRY_ID } from "@/mock/data";
+
+const mockAddToast = jest.fn();
+const mockRouterReplace = jest.fn();
+
+jest.mock("@/context/ToastContext", () => ({
+  useToast: () => ({ addToast: mockAddToast }),
+}));
+
+jest.mock("@/i18n/navigation", () => ({
+  useRouter: () => ({ replace: mockRouterReplace }),
+}));
 
 jest.mock("@/api/fetch/user", () => ({
   useGetUsersMe: jest.fn(),
@@ -55,7 +67,7 @@ describe("useInquiryWrite", () => {
     );
   });
 
-  it("로그인 성공 시 userEmail과 isUserSuccess가 반영되고 문의 게시 함수에 같은 성공 여부가 전달된다", () => {
+  it("로그인 성공 시 userEmail과 isUserSuccess가 반영된다", () => {
     mockUseGetUsersMe.mockReturnValue({
       data: { result: { email: "me@test.com" } },
       isSuccess: true,
@@ -65,11 +77,10 @@ describe("useInquiryWrite", () => {
 
     expect(result.current.userEmail).toBe("me@test.com");
     expect(result.current.isUserSuccess).toBe(true);
-    expect(mockUsePostInquiry).toHaveBeenCalledWith(true);
     expect(result.current.isInquiryPending).toBe(false);
   });
 
-  it("내 정보 미확정이면 빈 문자열 이메일을 돌려주며 문의 생성 훅에는 isUserSuccess false로 넘긴다", () => {
+  it("내 정보 미확정이면 빈 문자열 이메일과 isUserSuccess false를 돌려준다", () => {
     mockUseGetUsersMe.mockReturnValue({
       data: undefined,
       isSuccess: false,
@@ -79,7 +90,54 @@ describe("useInquiryWrite", () => {
 
     expect(result.current.userEmail).toBe("");
     expect(result.current.isUserSuccess).toBe(false);
-    expect(mockUsePostInquiry).toHaveBeenCalledWith(false);
+  });
+
+  /** 마지막으로 `usePostInquiry`에 넘긴 화면 반응 콜백을 꺼냅니다. */
+  const getPostInquiryOptions = () => {
+    const options = mockUsePostInquiry.mock.calls.at(-1)?.[0];
+    return {
+      onSuccess: options?.onSuccess as (data: typeof MOCK_POST_INQUIRY_SUCCESS) => void,
+      onError: options?.onError as (error: unknown) => void,
+    };
+  };
+
+  it("등록에 성공하면 성공 토스트를 띄우고, 로그인 상태면 등록한 문의 상세로 이동한다", () => {
+    mockUseGetUsersMe.mockReturnValue({
+      data: { result: { email: "me@test.com" } },
+      isSuccess: true,
+    } as unknown as ReturnType<typeof useGetUsersMe>);
+
+    renderHook(() => useInquiryWrite());
+    act(() => getPostInquiryOptions().onSuccess(MOCK_POST_INQUIRY_SUCCESS));
+
+    expect(mockAddToast).toHaveBeenCalledWith("1:1 문의를 등록했어요", "success");
+    expect(mockRouterReplace).toHaveBeenCalledWith(`/mypage/inquiries/${E2E_INQUIRY_ID}`);
+  });
+
+  it("내 정보가 없으면 등록 성공 후 마이페이지로 이동한다", () => {
+    mockUseGetUsersMe.mockReturnValue({
+      data: undefined,
+      isSuccess: false,
+    } as unknown as ReturnType<typeof useGetUsersMe>);
+
+    renderHook(() => useInquiryWrite());
+    act(() => getPostInquiryOptions().onSuccess(MOCK_POST_INQUIRY_SUCCESS));
+
+    expect(mockAddToast).toHaveBeenCalledWith("1:1 문의를 등록했어요", "success");
+    expect(mockRouterReplace).toHaveBeenCalledWith("/mypage");
+  });
+
+  it("등록에 실패하면 실패 토스트를 띄우고 이동하지 않는다", () => {
+    mockUseGetUsersMe.mockReturnValue({
+      data: undefined,
+      isSuccess: false,
+    } as unknown as ReturnType<typeof useGetUsersMe>);
+
+    renderHook(() => useInquiryWrite());
+    act(() => getPostInquiryOptions().onError(new Error("fail")));
+
+    expect(mockAddToast).toHaveBeenCalledWith("1:1 문의 등록에 실패했어요", "error");
+    expect(mockRouterReplace).not.toHaveBeenCalled();
   });
 
   it("isInquiryPending이 usePostInquiry 결과를 그대로 노출한다", () => {
