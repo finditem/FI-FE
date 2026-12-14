@@ -4,7 +4,7 @@ import axios, {
   CanceledError,
   type InternalAxiosRequestConfig,
 } from "axios";
-import { getBaseURL } from "./getBaseURL";
+import { applyBaseURL } from "./getBaseURL";
 import {
   expireSession,
   getSessionEpoch,
@@ -41,7 +41,7 @@ type AuthRequestConfig = InternalAxiosRequestConfig & {
   _tokenVersion?: number;
 };
 
-const authApi = axios.create({ baseURL: getBaseURL(), withCredentials: true, timeout: 5000 });
+const authApi = axios.create({ withCredentials: true, timeout: 5000 });
 const isSessionRequest = (url = ""): boolean => SESSION_ENDPOINT_PATTERN.test(url);
 
 function assertCurrentSession(config: AuthRequestConfig): void {
@@ -77,6 +77,8 @@ authApi.interceptors.request.use(async (config: AuthRequestConfig) => {
   if (isSessionTerminal()) throw createExpiredSessionError(config);
   return config;
 });
+// 요청 인터셉터는 나중에 등록한 것부터 실행되므로, 주소는 위 세션 확인보다 먼저 정해집니다.
+authApi.interceptors.request.use(applyBaseURL);
 
 authApi.interceptors.response.use(
   (response) => {

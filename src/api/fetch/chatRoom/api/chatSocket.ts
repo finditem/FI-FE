@@ -1,6 +1,7 @@
 import { AUTH_TOKEN_REFRESHED_EVENT } from "@/constants/AUTH_EVENTS";
 import { Client, type IMessage, type StompSubscription } from "@stomp/stompjs";
 import { isSessionTerminal, refreshSession } from "@/api/_base/auth/authSession";
+import { getCoreConfig } from "@/api/_base/config/configureCore";
 import { retryBackoffController } from "@finditem/core/utils";
 
 export type MessageHandler<T = any> = (message: T) => void;
@@ -24,9 +25,11 @@ const reconnectRetryController = retryBackoffController({
 
 let tokenRefreshHandler: (() => void) | null = null;
 
-const REMOTE_CHAT_BROKER_URL = process.env.NEXT_PUBLIC_API_URL
-  ? `${process.env.NEXT_PUBLIC_API_URL.replace(/^http/, "ws")}/ws`
-  : "";
+// 모듈이 로드될 때가 아니라 연결할 때 설정을 읽어, 나중에 등록한 configureCore 값도 반영합니다.
+const getRemoteChatBrokerURL = (): string => {
+  const { realtimeBaseURL } = getCoreConfig();
+  return realtimeBaseURL ? `${realtimeBaseURL.replace(/^http/, "ws")}/ws` : "";
+};
 
 const toSameOriginWsBrokerUrl = (location: Pick<Location, "protocol" | "host">) => {
   const wsProtocol = location.protocol === "https:" ? "wss:" : "ws:";
@@ -34,7 +37,7 @@ const toSameOriginWsBrokerUrl = (location: Pick<Location, "protocol" | "host">) 
 };
 
 const getChatSocketBrokerURL = (): string => {
-  if (typeof window === "undefined") return REMOTE_CHAT_BROKER_URL;
+  if (typeof window === "undefined") return getRemoteChatBrokerURL();
 
   const { hostname } = window.location;
   const isLocal = hostname === "localhost" || hostname === "127.0.0.1";
@@ -43,7 +46,7 @@ const getChatSocketBrokerURL = (): string => {
     return toSameOriginWsBrokerUrl(window.location);
   }
 
-  return REMOTE_CHAT_BROKER_URL;
+  return getRemoteChatBrokerURL();
 };
 
 let isAuthInvalid = false;

@@ -1,9 +1,10 @@
 import axios from "axios";
-import { getBaseURL } from "./getBaseURL";
+import { applyBaseURL } from "./getBaseURL";
 
 const publicApi = axios.create({
-  baseURL: getBaseURL(),
   timeout: 5000,
 });
+
+publicApi.interceptors.request.use(applyBaseURL);
 
 export default publicApi;
