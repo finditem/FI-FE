@@ -2,7 +2,7 @@
  * @jest-environment jest-fixed-jsdom
  */
 import { renderHook, act } from "@testing-library/react";
-import { http, HttpResponse } from "msw";
+import { http, HttpResponse, type JsonBodyType } from "msw";
 import { setupServer } from "msw/node";
 import useLoginForm from "./useLoginForm";
 import {
@@ -32,7 +32,7 @@ const server = setupServer();
 const usersMeRequests: string[] = [];
 
 /** 로그인 직후 프로필 조회(`/users/me`)의 요청 경로를 기록하고 주어진 응답을 돌려줍니다. */
-const respondUsersMe = (body: unknown) =>
+const respondUsersMe = (body: JsonBodyType) =>
   http.get("*/users/me", ({ request }) => {
     usersMeRequests.push(new URL(request.url).pathname);
     return HttpResponse.json(body);
