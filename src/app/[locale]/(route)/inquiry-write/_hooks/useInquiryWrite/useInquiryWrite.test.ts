@@ -1,7 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 import useInquiryWrite from "./useInquiryWrite";
 import { useGetUsersMe } from "@/api/fetch/user";
-import { usePostInquiry } from "@/api/fetch/inquiry";
+import { usePostInquiry } from "@finditem/core/api";
 import { resizeImage } from "@finditem/core/utils";
 import { MOCK_POST_INQUIRY_SUCCESS, E2E_INQUIRY_ID } from "@/mock/data";
 
@@ -20,7 +20,8 @@ jest.mock("@/api/fetch/user", () => ({
   useGetUsersMe: jest.fn(),
 }));
 
-jest.mock("@/api/fetch/inquiry", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   usePostInquiry: jest.fn(),
 }));
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { InquiryItemType, useGetUserInquiries } from "@/api/fetch/inquiry";
+import { InquiryItemType, useGetUserInquiries } from "@finditem/core/api";
 import { Chip, MypageEmptyUI, LoadingState } from "@/components";
 import { useToast } from "@/context/ToastContext";
 import { useInfiniteScroll } from "@finditem/core/react";

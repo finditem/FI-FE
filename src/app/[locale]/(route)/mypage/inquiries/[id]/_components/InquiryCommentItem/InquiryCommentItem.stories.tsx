@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
 import InquiryCommentItem from "./InquiryCommentItem";
-import { InquiriesCommentType } from "@/api/fetch/inquiry";
+import { InquiriesCommentType } from "@finditem/core/api";
 
 const MOCK_INQUIRY_COMMENT: InquiriesCommentType = {
   id: 1,
