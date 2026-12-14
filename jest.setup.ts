@@ -1,4 +1,5 @@
 import "@testing-library/jest-dom";
+import "@/core.config";
 import React from "react";
 import koMessages from "./src/messages/ko.json";
 

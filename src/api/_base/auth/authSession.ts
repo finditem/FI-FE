@@ -1,12 +1,11 @@
 import axios, { CanceledError } from "axios";
-import { getBaseURL } from "../axios/getBaseURL";
+import { applyBaseURL } from "../axios/getBaseURL";
+import { getCoreConfig } from "../config/configureCore";
 import type { ApiBaseResponseType } from "../types/ApiBaseResponseType";
 import { useAuthStore } from "@/store/useAuthStore/useAuthStore";
 import { useAgreeStore } from "@/store/useAgreeStore/useAgreeStore";
 import { useNotificationStore } from "@/store/useNotificationStore/useNotificationStore";
 import { AUTH_SESSION_ENDED_EVENT, AUTH_TOKEN_REFRESHED_EVENT } from "@/constants/AUTH_EVENTS";
-import { getSessionExpiredLoginUrl } from "@/utils/getSessionExpiredLoginUrl/getSessionExpiredLoginUrl";
-import { isProtectedRoute } from "@/utils/isProtectedRoute/isProtectedRoute";
 import { clearNotificationToastSeenAt } from "@finditem/core/utils";
 
 /**
@@ -16,18 +15,19 @@ import { clearNotificationToastSeenAt } from "@finditem/core/utils";
 export type RefreshResponse = ApiBaseResponseType<{ userId: number; temporaryPassword: boolean }>;
 
 /**
- * 세션 재발급과 쿠키 삭제에 사용하는 인터셉터 없는 전송 계층입니다.
+ * 세션 재발급과 쿠키 삭제에 사용하는, 401 재발급 인터셉터가 없는 전송 계층입니다.
  *
  * @remarks
  * `authApi`로 대체하면 401 재발급이 재귀 호출될 수 있습니다.
  * 일반 도메인 요청은 베이스 Query 훅을 사용합니다.
+ * 요청 인터셉터는 기본 주소를 정하는 `applyBaseURL` 하나만 둡니다.
  * @author suhyeon
  */
 export const sessionTransport = axios.create({
-  baseURL: getBaseURL(),
   withCredentials: true,
   timeout: 5000,
 });
+sessionTransport.interceptors.request.use(applyBaseURL);
 
 // 세션 공유 상태는 이 모듈에 모아 Bootstrap·인터셉터·채팅이 같은 재발급을 기다리게 합니다.
 let sessionEpoch = 0;
@@ -124,7 +124,8 @@ async function deleteSessionCookies(): Promise<void> {
 function redirectExpiredSession(): void {
   if (typeof window === "undefined") return;
   const { pathname, search } = window.location;
-  if (!isProtectedRoute(pathname)) return;
+  const { isProtectedPath, getSessionExpiredLoginUrl } = getCoreConfig();
+  if (!isProtectedPath(pathname)) return;
 
   window.location.replace(getSessionExpiredLoginUrl(pathname, search));
 }

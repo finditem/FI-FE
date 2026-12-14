@@ -1,6 +1,7 @@
 "use client";
 
 import { AUTH_TOKEN_REFRESHED_EVENT } from "@/constants/AUTH_EVENTS";
+import { getCoreConfig } from "@/api/_base/config/configureCore";
 
 import { retryBackoffController } from "@finditem/core/utils";
 import type { NotificationEventData } from "../types/notificationSSETypes";
@@ -8,9 +9,11 @@ import type { NotificationEventData } from "../types/notificationSSETypes";
 const ACCESS_TOKEN_API_PATH = "/api/auth/access-token";
 const SAME_ORIGIN_SSE_SUBSCRIBE_PATH = "/api/notifications/subscribe";
 
-const REMOTE_SSE_SUBSCRIBE_URL = process.env.NEXT_PUBLIC_API_URL
-  ? `${process.env.NEXT_PUBLIC_API_URL.replace(/\/$/, "")}/notifications/subscribe`
-  : "";
+// 모듈이 로드될 때가 아니라 연결할 때 설정을 읽어, 나중에 등록한 configureCore 값도 반영합니다.
+const getRemoteSSESubscribeURL = (): string => {
+  const { realtimeBaseURL } = getCoreConfig();
+  return realtimeBaseURL ? `${realtimeBaseURL.replace(/\/$/, "")}/notifications/subscribe` : "";
+};
 
 const RUNTIME_KEY = "__fmi_notification_sse_runtime__";
 
@@ -77,7 +80,7 @@ export function setNotificationSSEHandlers(nextHandlers: Partial<Handlers>) {
 }
 
 const getNotificationSSESubscribeURL = (): string => {
-  if (typeof window === "undefined") return REMOTE_SSE_SUBSCRIBE_URL;
+  if (typeof window === "undefined") return getRemoteSSESubscribeURL();
 
   const { hostname } = window.location;
   const isLocal = hostname === "localhost" || hostname === "127.0.0.1";
@@ -86,7 +89,7 @@ const getNotificationSSESubscribeURL = (): string => {
     return SAME_ORIGIN_SSE_SUBSCRIBE_PATH;
   }
 
-  return REMOTE_SSE_SUBSCRIBE_URL;
+  return getRemoteSSESubscribeURL();
 };
 
 async function buildSubscribeUrl(): Promise<{ url: string; tokenHash: string } | null> {

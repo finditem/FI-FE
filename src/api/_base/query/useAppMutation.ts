@@ -31,6 +31,27 @@ type UseAppMutationConfig = {
   sendDeleteBody?: boolean;
 };
 
+/**
+ * 도메인 뮤테이션 훅이 앱의 화면 반응(토스트, 이동 등)을 받기 위한 콜백 옵션입니다.
+ * @remarks
+ * 제네릭 순서는 `useAppMutation`과 같은 TVariables, TData, TError입니다.
+ * 도메인 훅은 캐시 무효화 같은 데이터 처리를 먼저 하고, 이어서 받은 콜백에 인자를 그대로 넘깁니다.
+ * @author junyeol
+ * @example
+ * export const usePostInquiry = (options?: AppMutationOptions<FormData, ApiBaseResponseType<number>>) =>
+ *   useAppMutation<FormData, ApiBaseResponseType<number>>("auth", "/inquiries", "post", {
+ *     ...options,
+ *     onSuccess: (...args) => {
+ *       queryClient.invalidateQueries({ queryKey: ["/inquiries/me"] });
+ *       options?.onSuccess?.(...args);
+ *     },
+ *   });
+ */
+export type AppMutationOptions<TVariables, TData = unknown, TError = unknown> = Pick<
+  UseMutationOptions<TData, TError, TVariables>,
+  "onSuccess" | "onError" | "onSettled"
+>;
+
 const useAppMutation = <TVariables, TData = unknown, TError = unknown, TContext = unknown>(
   apiType: "auth" | "public",
   url: string | ((variables: TVariables) => string),
