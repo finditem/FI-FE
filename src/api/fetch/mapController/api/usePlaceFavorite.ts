@@ -3,8 +3,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { isAxiosError } from "axios";
 import { useTranslations } from "next-intl";
-import useAppMutation from "@/api/_base/query/useAppMutation";
-import type { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
+import { useAppMutation, type ApiBaseResponseType } from "@finditem/core/api";
 import { useToast } from "@/context/ToastContext";
 import { getLoginRedirectPath } from "@finditem/core/utils";
 import type { PlaceSummary } from "../types/SearchLocationPlacesType";

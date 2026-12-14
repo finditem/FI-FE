@@ -1,7 +1,6 @@
 "use client";
 
-import useAxios from "@/api/_base/axios/useAxios";
-import useAppCompositeInfiniteQuery from "@/api/_base/query/useAppCompositeInfiniteQuery";
+import { useAxios, useAppCompositeInfiniteQuery } from "@finditem/core/api";
 import { POST_TYPE } from "@/app/[locale]/(home)/_components/HOME_CONST";
 import { InfiniteData, keepPreviousData } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";

@@ -2,7 +2,7 @@
 
 import { type PropsWithChildren, useEffect } from "react";
 import { useGetNotificationSetting } from "@/api/fetch/notification";
-import { useAgreeStore, useAuthStore } from "@/store";
+import { useAgreeStore, useAuthStore } from "@finditem/core/store";
 import { isWebPushSupported, registerWebPushServiceWorker, syncWebPushSubscription } from "@/utils";
 
 /**

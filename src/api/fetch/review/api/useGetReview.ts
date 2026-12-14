@@ -1,6 +1,5 @@
 import type { AxiosError } from "axios";
-import useAppQuery from "@/api/_base/query/useAppQuery";
-import { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
+import { useAppQuery, ApiBaseResponseType } from "@finditem/core/api";
 import { ReviewDetailResponse } from "../types/ReviewDetailType";
 
 /**

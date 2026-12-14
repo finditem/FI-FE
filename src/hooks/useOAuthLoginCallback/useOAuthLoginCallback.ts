@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { hasLocale, useLocale } from "next-intl";
 import { reloadWithLocale, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { useAgreeStore } from "@/store";
+import { useAgreeStore } from "@finditem/core/store";
 import { usePatchKakaoTerms } from "@/api/fetch/user";
 import { isValidCallbackUrl, verifyOAuthState } from "@finditem/core/utils";
 

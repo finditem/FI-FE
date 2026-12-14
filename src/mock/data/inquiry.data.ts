@@ -1,6 +1,6 @@
 import type { GetByIdInquiryResponseType } from "@/api/fetch/inquiry/types/GetByIdInquiryResponseType";
 import type { GetInquiriesResponseType } from "@/api/fetch/inquiry/types/GetInquiriesResponseType";
-import type { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
+import type { ApiBaseResponseType } from "@finditem/core/api";
 
 /** E2E: 문의 등록 성공 시 반환되는 id와 상세 조회 id를 맞추기 위한 값 */
 export const E2E_INQUIRY_ID = 901;

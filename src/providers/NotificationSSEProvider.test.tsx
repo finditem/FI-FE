@@ -28,7 +28,8 @@ jest.mock("@/hooks", () => ({ useFaviconNotification: jest.fn() }));
 jest.mock("@/context/SnackBarContext", () => ({
   useSnackBar: () => ({ showSnackBar: mockShowSnackBar }),
 }));
-jest.mock("@/store", () => ({
+jest.mock("@finditem/core/store", () => ({
+  ...jest.requireActual("@finditem/core/store"),
   useAuthStore: (select: (state: unknown) => unknown) => select({ isAuthInitialized: true }),
   useNotificationStore: (select: (state: unknown) => unknown) =>
     select({

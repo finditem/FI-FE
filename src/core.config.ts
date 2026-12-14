@@ -1,4 +1,4 @@
-import { configureCore } from "@/api/_base/config/configureCore";
+import { configureCore } from "@finditem/core/api";
 import { isProtectedRoute } from "@/utils/isProtectedRoute/isProtectedRoute";
 import { getSessionExpiredLoginUrl } from "@/utils/getSessionExpiredLoginUrl/getSessionExpiredLoginUrl";
 

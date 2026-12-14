@@ -1,6 +1,6 @@
 "use client";
 
-import useAppQuery from "@/api/_base/query/useAppQuery";
+import { useAppQuery } from "@finditem/core/api";
 import { RecentFoundResponse } from "../types/RecentFoundType";
 import { useMainNaverMapStore } from "@/store";
 import { getServerMapLevel } from "@finditem/core/utils";

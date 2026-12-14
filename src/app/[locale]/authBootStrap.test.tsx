@@ -6,9 +6,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
 import AuthBootstrap from "./authBootStrap";
-import { resetClientSession, startClientSession } from "@/api/_base/auth/authSession";
-import { useAuthStore } from "@/store/useAuthStore/useAuthStore";
-import { useAgreeStore } from "@/store/useAgreeStore/useAgreeStore";
+import { resetClientSession, startClientSession } from "@finditem/core/api";
+import { useAuthStore, useAgreeStore } from "@finditem/core/store";
 import {
   MOCK_AUTH_EXPIRED_RESPONSE,
   MOCK_AUTH_REFRESH_RESPONSE,

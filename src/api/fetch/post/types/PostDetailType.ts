@@ -1,4 +1,4 @@
-import { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
+import { ApiBaseResponseType } from "@finditem/core/api";
 import { CategoryType, ItemStatus, PostType, Radius } from "@/types";
 
 export interface GetDetailPostResponse extends ApiBaseResponseType<PostDetailData> {}

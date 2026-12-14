@@ -1,7 +1,6 @@
 import { useEffect } from "react";
-import useAppInfiniteQuery from "@/api/_base/query/useAppInfiniteQuery";
+import { useAppInfiniteQuery, ApiBaseResponseType } from "@finditem/core/api";
 import { ChatListType, ChatRoom } from "@/api/fetch/chatRoom/types/ChatRoomResponse";
-import { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useToast } from "@/context/ToastContext";

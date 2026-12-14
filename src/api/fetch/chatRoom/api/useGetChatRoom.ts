@@ -1,6 +1,5 @@
-import { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
+import { ApiBaseResponseType, useAppQuery } from "@finditem/core/api";
 import { ChatRoomResponse } from "../types/ChatRoomResponse";
-import useAppQuery from "@/api/_base/query/useAppQuery";
 
 const useGetChatRoom = ({ roomId }: { roomId: number }) => {
   return useAppQuery<ApiBaseResponseType<ChatRoomResponse>, ChatRoomResponse>(

@@ -1,4 +1,4 @@
-import useAppInfiniteQuery from "@/api/_base/query/useAppInfiniteQuery";
+import { useAppInfiniteQuery } from "@finditem/core/api";
 import { GetPostsCommentsData, GetPostsCommentsResponse } from "../types/GetPostsComments";
 import { InfiniteData, keepPreviousData } from "@tanstack/react-query";
 

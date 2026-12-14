@@ -1,8 +1,7 @@
-import useAppInfiniteQuery from "@/api/_base/query/useAppInfiniteQuery";
+import { useAppInfiniteQuery, ApiBaseResponseType } from "@finditem/core/api";
+import { useAuthStore } from "@finditem/core/store";
 import { InfiniteData, keepPreviousData } from "@tanstack/react-query";
 import { GetInquiriesResponseType, InquiryItemType } from "../types/GetInquiriesResponseType";
-import { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
-import { useAuthStore } from "@/store";
 import { InquiryFilterStatus } from "@/types";
 
 interface useGetUserInquiriesParams {

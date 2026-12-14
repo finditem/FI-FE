@@ -1,4 +1,4 @@
-import { configureCore, getCoreConfig } from "@/api/_base/config/configureCore";
+import { configureCore, getCoreConfig } from "@finditem/core/api";
 import { shouldRegisterWebPushServiceWorker } from "./shouldRegisterWebPushServiceWorker";
 
 describe("shouldRegisterWebPushServiceWorker", () => {

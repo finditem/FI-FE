@@ -3,7 +3,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useToast } from "@/context/ToastContext";
-import useAppMutation from "@/api/_base/query/useAppMutation";
+import { useAppMutation } from "@finditem/core/api";
 import { PostPostsCommentResponse } from "../types/PostPostsComment";
 
 export const usePostPostsComments = (postId: number, parentId?: number) => {

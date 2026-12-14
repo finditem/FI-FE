@@ -9,6 +9,5 @@ export type * from "./PublicDataType";
 export type { PostMetaDataItemWithLink, ShareId } from "./MetaDataType";
 export type { Radius } from "./mapRadius";
 export type { CommentItemType, AuthorResponse, ImageList } from "./CommentItemType";
-export type { UserType } from "./UserType";
 export type { VWorldAddressItem } from "./VWorldAddressItem";
 export type { ReviewCardData } from "./ReviewCardData";
