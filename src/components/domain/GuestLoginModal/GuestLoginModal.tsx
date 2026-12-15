@@ -37,13 +37,14 @@ const GuestLoginModal = ({ isOpen, onClose }: GuestLoginModalProps) => {
         <p className="text-body2-regular text-layout-body-default">{t("description")}</p>
       </div>
       <div className="w-full gap-2 flex-center">
-        <Button variant="outlined" className="min-h-11 w-[147px] flex-1" onClick={onClose}>
+        <Button variant="neutral" size="big" className="w-[147px] flex-1" onClick={onClose}>
           {t("cancel")}
         </Button>
         <Button
           as={Link}
           href="/login"
-          className="min-h-11 w-[147px] flex-1"
+          size="big"
+          className="w-[147px] flex-1"
           onClick={() => trackClickLoginButton("guest_modal")}
         >
           {t("login")}

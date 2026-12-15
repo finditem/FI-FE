@@ -45,13 +45,14 @@ const FindWarningModal = ({ isOpen, onClose, location }: FindWarningModalProps) 
       </div>
 
       <div className="flex w-full gap-2">
-        <Button variant="outlined" className="min-h-11 w-full" onClick={onClose}>
+        <Button variant="neutral" size="big" className="w-full" onClick={onClose}>
           {t("cancel")}
         </Button>
         <Button
           as={Link}
           href="/write/post?type=find"
-          className="min-h-11 w-full"
+          size="big"
+          className="w-full"
           onClick={() => trackClickWriteButton(location)}
         >
           {t("write")}

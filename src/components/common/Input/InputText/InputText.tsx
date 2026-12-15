@@ -120,7 +120,7 @@ export interface InputTextProps {
  */
 
 const BASE_INPUT_STYLE = cn(
-  "flex flex-1 w-full min-w-0 items-center relative h-11 py-3 px-2 bg-fill-neutral-strong-default rounded-[10px] text-body1-regular text-neutral-strong-entered",
+  "flex flex-1 w-full min-w-0 items-center relative h-12 py-3 px-2 bg-fill-neutral-strong-default rounded-[10px] text-body1-regular text-neutral-strong-entered",
   "placeholder:text-neutral-strong-placeholder hover:text-neutral-strong-hover border focus:outline-none focus:text-neutral-strong-focused",
   "disabled:text-neutral-strong-disabled disabled:bg-fill-neutral-strong-disabled autofill:text-neutral-strong-default",
   "autofill:shadow-[inset_0_0_0px_1000px_#f5f5f5] autofill:disabled:shadow-[inset_0_0_0px_1000px_#f5f5f5]"
@@ -199,7 +199,7 @@ const InputText = ({
           {/* 비밀번호 눈 모양 버튼 */}
           {togglePassword && (
             <button
-              className="absolute right-2 top-3 outline-none flex-center"
+              className="absolute right-2 top-1/2 -translate-y-1/2 outline-none flex-center"
               type="button"
               tabIndex={-1}
               aria-label={show ? t("hidePassword") : t("showPassword")}
@@ -222,7 +222,7 @@ const InputText = ({
             onClick={() => btnOnClick?.(isValue)}
             disabled={disabled}
             size="big"
-            className="flex h-11 w-fit flex-shrink-0 whitespace-nowrap px-5 py-[10px]"
+            className="flex w-fit flex-shrink-0 whitespace-nowrap px-5 py-[10px]"
             {...restBtnOption}
           >
             {btnLabel}

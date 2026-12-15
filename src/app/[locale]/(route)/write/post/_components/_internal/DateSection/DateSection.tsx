@@ -65,7 +65,7 @@ const DateSection = () => {
         aria-labelledby="date-label date-value"
         className={cn(
           // 날짜가 있으면 아이콘과 글자가 함께 진해집니다. Calendar 아이콘이 currentColor를 따릅니다.
-          "flex h-11 w-full cursor-pointer items-center justify-between rounded-[10px] px-2 text-body1-medium",
+          "flex h-12 w-full cursor-pointer items-center justify-between rounded-[10px] px-2 text-body1-medium",
           "bg-fill-neutral-strong-enteredSelected",
           selectedDate ? "text-labelsVibrant-primary" : "text-neutral-normal-placeholder"
         )}

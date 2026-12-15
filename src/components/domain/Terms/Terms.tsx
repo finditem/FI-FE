@@ -55,7 +55,7 @@ const Terms = ({ termName, onAgree, showButton = false, pageType = "TERM" }: Ter
       <div
         className={cn(
           "whitespace-pre-wrap px-4 pt-6 text-body2-regular text-layout-body-default",
-          showButton ? "pb-[calc(88px+24px)] h-hfb-base" : "pb-6 h-base"
+          showButton ? "pb-[calc(92px+24px)] h-hfb-base" : "pb-6 h-base"
         )}
       >
         {pageType === "TERM" && isOptionalTerm && (
