@@ -63,7 +63,8 @@ const PostDetailHeader = ({ headerData }: PostDetailHeaderType) => {
           <Button
             as={Link}
             href={isMine ? "/chat" : `/chat/${id}`}
-            className={cn("min-h-11 w-full py-[10px]", "tablet:flex-1")}
+            size="big"
+            className={cn("w-full", "tablet:flex-1")}
             data-testid="post-chat-button"
           >
             {isMine ? t("goToChatList") : t("startChat")}
@@ -71,7 +72,8 @@ const PostDetailHeader = ({ headerData }: PostDetailHeaderType) => {
         ) : (
           <Button
             disabled
-            className={cn("min-h-11 w-full py-[10px]", "tablet:flex-1")}
+            size="big"
+            className={cn("w-full", "tablet:flex-1")}
             data-testid="post-chat-button"
           >
             {t("startChat")}

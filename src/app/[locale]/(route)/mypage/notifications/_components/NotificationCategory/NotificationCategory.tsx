@@ -56,7 +56,7 @@ const NotificationCategory = ({
         ))}
       </div>
 
-      <Button className="w-full" onClick={() => handleToClick()} disabled={isPending}>
+      <Button size="big" className="w-full" onClick={() => handleToClick()} disabled={isPending}>
         {t("apply")}
       </Button>
     </PopupLayout>

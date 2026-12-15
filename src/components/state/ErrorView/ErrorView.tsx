@@ -53,7 +53,7 @@ const ErrorView = ({ code, title, description, iconName }: ErrorViewProps) => {
         </header>
 
         <footer className="flex-center">
-          <Button as={Link} href="/" variant="outlined" replace className="min-h-11">
+          <Button as={Link} href="/" variant="outlined" replace size="big">
             {t("goHome")}
           </Button>
         </footer>

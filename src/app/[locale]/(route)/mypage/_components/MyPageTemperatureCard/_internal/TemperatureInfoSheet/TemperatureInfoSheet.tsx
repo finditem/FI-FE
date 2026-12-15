@@ -87,7 +87,7 @@ const TemperatureInfoSheet = ({ isOpen, onClose }: TemperatureInfoSheetProps) =>
         {t("note")}
       </p>
 
-      <Button className="w-full" onClick={onClose}>
+      <Button size="big" className="w-full" onClick={onClose}>
         {t("confirm")}
       </Button>
     </PopupLayout>

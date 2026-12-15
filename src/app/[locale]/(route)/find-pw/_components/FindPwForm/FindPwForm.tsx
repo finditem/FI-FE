@@ -64,6 +64,7 @@ const FindPwForm = () => {
           <Button
             as={Link}
             href="/login/email"
+            size="big"
             className="w-full"
             ariaLabel={t("loginAriaLabel")}
             onClick={() => trackClickLoginButton("find_pw")}

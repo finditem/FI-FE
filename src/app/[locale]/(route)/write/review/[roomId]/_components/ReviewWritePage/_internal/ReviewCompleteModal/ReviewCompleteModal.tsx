@@ -41,12 +41,12 @@ const ReviewCompleteModal = ({ isOpen, onConfirm, onViewSentReview }: ReviewComp
       </div>
 
       <div className="flex w-full gap-2">
-        <Button variant="outlined" size="big" onClick={onConfirm}>
+        <Button variant="neutral" size="big" onClick={onConfirm}>
           {t("confirmLabel")}
         </Button>
         <Button
           ignoreBase
-          className="flex-1 rounded-[10px] py-[10px] text-body1-semibold text-white bg-fill-brand-strong-default flex-center"
+          className="h-12 flex-1 rounded-[10px] text-body1-semibold text-white bg-fill-brand-strong-default flex-center"
           onClick={onViewSentReview}
         >
           {t("viewSentReviewLabel")}
