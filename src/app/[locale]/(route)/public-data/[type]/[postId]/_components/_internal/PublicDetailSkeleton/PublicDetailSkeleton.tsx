@@ -48,8 +48,9 @@ const PublicDetailSkeleton = ({ isError = false }: PublicDetailSkeletonProps) =>
             </div>
           </div>
           <Button
+            size="big"
             className={cn(
-              "min-h-11 w-full cursor-not-allowed rounded-[10px] transition-colors",
+              "w-full cursor-not-allowed rounded-[10px] transition-colors",
               "!bg-fill-brand-strong-default hover:!bg-fill-brand-strong-hover",
               "tablet:w-[247px]"
             )}

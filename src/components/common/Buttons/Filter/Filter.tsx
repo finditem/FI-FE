@@ -2,6 +2,7 @@ import { ButtonHTMLAttributes, ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/utils";
 import Icon, { Props } from "../../Icon/Icon";
+import { FILTER_CHIP_SIZE_STYLE } from "./constantFilter";
 
 /**
  * 리스트·게시판 등에서 조건 필터를 선택할 때 쓰는 공통 버튼 컴포넌트입니다.
@@ -61,7 +62,8 @@ const Filter = ({
       {...props}
       aria-label={t("ariaLabel", { label: ariaLabel })}
       className={cn(
-        "gap-[4px] whitespace-nowrap rounded-full px-[18px] py-[8px] text-body1-semibold transition-colors duration-150 flex-center",
+        "gap-[4px] whitespace-nowrap rounded-full transition-colors duration-150 flex-center",
+        FILTER_CHIP_SIZE_STYLE,
         !onSelected &&
           "text-neutralInversed-normal-default bg-fill-neutralInversed-normal-default hover:text-black hover:bg-fill-neutralInversed-normal-hover active:text-neutralInversed-normal-pressed active:bg-fill-neutralInversed-normal-pressed disabled:text-neutralInversed-normal-disabled disabled:bg-fill-neutralInversed-normal-disabled",
         onSelected &&

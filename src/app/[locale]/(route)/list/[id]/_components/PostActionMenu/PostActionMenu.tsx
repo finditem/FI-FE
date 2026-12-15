@@ -172,11 +172,17 @@ const PostDeleteModal = ({ isOpen, onClose, postId }: PostDeleteModalProps) => {
         </p>
       </div>
       <div className="w-full gap-2 flex-center">
-        <Button variant="outlined" onClick={onClose} className={ACTION_MENU.deleteButtonStyle}>
+        <Button
+          variant="neutral"
+          onClick={onClose}
+          size="big"
+          className={ACTION_MENU.deleteButtonStyle}
+        >
           {t("cancel")}
         </Button>
         <Button
           onClick={() => handleDeletePost(postId)}
+          size="big"
           className={ACTION_MENU.deleteButtonStyle}
           data-testid="post-delete-confirm-button"
         >

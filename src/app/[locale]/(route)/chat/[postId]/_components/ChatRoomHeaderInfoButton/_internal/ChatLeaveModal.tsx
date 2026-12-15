@@ -1,3 +1,4 @@
+import { VARIANT_STYLES } from "@/components/common/Buttons/Button/constantButton";
 import { useTranslations } from "next-intl";
 import { cn } from "@/utils";
 import { ModalLayout } from "@/components";
@@ -9,9 +10,8 @@ interface ChatLeaveModalProps {
   onCancel: () => void;
 }
 
-const BUTTON_STYLE = "w-[132px] h-9 text-body2-semibold rounded-[10px] py-2 flex-center";
-const BUTTON_STYLE_CANCEL =
-  "bg-white text-neutral-normal-default border border-neutral-normal-default";
+const BUTTON_STYLE = "w-[132px] h-12 text-body1-semibold rounded-[10px] flex-center";
+const BUTTON_STYLE_CANCEL = VARIANT_STYLES.neutral.base;
 const BUTTON_STYLE_CONFIRM = "bg-fill-brand-strong-default text-white";
 
 const ChatLeaveModal = ({ isOpen, onClose, onConfirm, onCancel }: ChatLeaveModalProps) => {

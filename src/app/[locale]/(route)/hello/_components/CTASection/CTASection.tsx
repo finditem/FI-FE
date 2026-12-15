@@ -27,10 +27,8 @@ const CTASection = () => {
       <Button
         as={Link}
         href="/"
-        className={cn(
-          "mt-[30px] min-h-[44px] w-full text-brand-subtle-default",
-          "tablet:max-w-[696px]"
-        )}
+        size="big"
+        className={cn("mt-[30px] w-full text-brand-subtle-default", "tablet:max-w-[696px]")}
       >
         {t("button")}
       </Button>

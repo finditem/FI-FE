@@ -62,7 +62,8 @@ const PublicDetailHeader = ({ headerData }: PostDetailHeaderProps) => {
 
         {phoneNumber && (
           <Button
-            className={cn("min-h-11 w-full py-[10px]", "tablet:flex-1")}
+            size="big"
+            className={cn("w-full", "tablet:flex-1")}
             onClick={() => setIsNumberCheck(true)}
           >
             {t("contactButton")}

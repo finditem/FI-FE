@@ -9,6 +9,7 @@ import { cn } from "@/utils";
  * @remarks
  * - `ButtonHTMLAttributes`를 확장하므로 `onClick`, `disabled` 등 표준 `button` 속성과 함께 사용할 수 있습니다.
  * - 주로 새 글 작성·공지 작성 등 화면 이동이나 주요 액션 트리거에 씁니다.
+ * - 크기는 모바일 60px, 태블릿부터 70px입니다.
  * - `mode`에 따라 내부 아이콘이 달라집니다. 게시 작성 흐름은 `post`, 공지 작성 흐름은 `notice`에 맞춥니다.
  *
  * @author hyungjun
@@ -50,7 +51,7 @@ const FloatingButton = ({
     <button
       aria-label={ariaLabel ?? t("ariaLabel")}
       className={cn(
-        "h-[70px] w-[70px] rounded-full p-3 transition-colors duration-150 flex-center",
+        "size-[60px] rounded-full p-3 transition-colors duration-150 flex-center tablet:size-[70px]",
         "border border-white bg-opacity-70 bg-fill-brand-strong-default",
         "hover:bg-fill-brand-strong-hover",
         "disabled:bg-fill-brand-strong-disabled",
@@ -58,7 +59,7 @@ const FloatingButton = ({
       )}
       {...props}
     >
-      <Icon name={iconName} size={32} className={iconClassName} />
+      <Icon name={iconName} size={32} className={cn("size-[28px] tablet:size-8", iconClassName)} />
     </button>
   );
 };

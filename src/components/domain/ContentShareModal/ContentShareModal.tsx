@@ -57,7 +57,8 @@ const ContentShareModal = ({ isOpen, onClose, metaData, objectType }: ContentSha
         aria-label={t("close")}
         onClick={onClose}
         variant="outlined"
-        className="min-h-11 w-full"
+        size="big"
+        className="w-full"
       >
         {t("close")}
       </Button>
