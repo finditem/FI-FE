@@ -97,7 +97,7 @@ export const hBase = plugin(function ({ addUtilities }) {
       minHeight: "calc(100dvh - 87px)",
     },
     ".h-hfb-base": {
-      minHeight: "calc(100dvh - 56px - 88px)",
+      minHeight: "calc(100dvh - 56px - 92px)",
     },
   };
 

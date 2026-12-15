@@ -19,8 +19,8 @@ type Size = "big" | "medium" | "small";
 type ButtonProps<E extends ElementType = "button"> = {
   /** 렌더링에 사용할 루트 컴포넌트 (default: 'button') */
   as?: E;
-  /** 버튼 스타일 변형 (default: 'solid') */
-  variant?: "solid" | "outlined" | "inversed" | "auth";
+  /** 버튼 스타일 변형. 확인 모달의 취소 버튼은 테두리 없는 회색 `neutral`을 씁니다. (default: 'solid') */
+  variant?: "solid" | "outlined" | "neutral" | "inversed" | "auth";
   /** solid 변형의 위계 (default: 'normal') */
   hierarchy?: "normal" | "subtle";
   /** 버튼 크기 (default: 'medium') */

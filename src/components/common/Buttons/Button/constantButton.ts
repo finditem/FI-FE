@@ -1,7 +1,7 @@
 type Size = "big" | "medium" | "small";
 
 export const SIZE_STYLES: Record<Size, string> = {
-  big: "h-[44px] px-[20px] text-body1-semibold",
+  big: "h-[48px] px-[20px] text-body1-semibold",
   medium: "h-[40px] px-[14px] text-body2-semibold",
   small: "min-w-[64px] h-[36px] px-[12px] text-caption1-semibold",
 };
@@ -22,11 +22,14 @@ export const VARIANT_STYLES = {
   outlined: {
     base: "text-neutral-normal-default border border-neutral-normal-default hover:text-black hover:border-neutral-normal-hover active:bg-fill-neutral-normal-pressed active:text-neutral-normal-pressed active:border-neutral-normal-pressed disabled:bg-fill-neutral-normal-disabled disabled:text-neutral-normal-disabled disabled:border-neutral-normal-disabled focus:outline-none focus:border-brand-normal-default/70 focus:text-brand-normal-default",
   },
+  neutral: {
+    base: "text-neutralInversed-normal-default bg-fill-neutralInversed-normal-default hover:bg-fill-neutralInversed-normal-hover hover:text-neutralInversed-normal-hover active:bg-fill-neutralInversed-normal-pressed active:text-neutralInversed-normal-pressed disabled:bg-fill-neutralInversed-normal-disabled disabled:text-neutralInversed-normal-disabled",
+  },
   inversed: {
     base: "text-neutralInversed-strong-default bg-fill-neutralInversed-strong-default bg-opacity-[4%] hover:bg-opacity-[8%] hover:text-neutralInversed-strong-hover hover:bg-fill-neutralInversed-strong-hover active:bg-opacity-[8%] active:text-neutralInversed-strong-pressed disabled:text-neutralInversed-strong-disabled disabled:bg-fill-neutralInversed-strong-disabled",
   },
   auth: {
-    base: "w-full h-[44px] text-body1-semibold flex-center gap-1 rounded-[10px] bg-fill-brand-strong-default text-brand-subtle-default disabled:bg-fill-brand-strong-disabled disabled:text-brand-subtle-disabled",
+    base: "w-full h-[48px] text-body1-semibold flex-center gap-1 rounded-[10px] bg-fill-brand-strong-default text-brand-subtle-default disabled:bg-fill-brand-strong-disabled disabled:text-brand-subtle-disabled",
   },
 } as const;
 

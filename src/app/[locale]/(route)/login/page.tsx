@@ -15,7 +15,7 @@ import {
   trackClickLoginButton,
 } from "@/utils/analytics/analytics";
 
-const ButtonStyle = "w-full h-11 flex-center gap-1 rounded-[10px] text-body1-semibold ";
+const ButtonStyle = "w-full h-12 flex-center gap-1 rounded-[10px] text-body1-semibold ";
 
 const REST_API_KEY = process.env.NEXT_PUBLIC_KAKAO_REST_API_KEY;
 const REDIRECT_URI = process.env.NEXT_PUBLIC_KAKAO_REDIRECT_URI;

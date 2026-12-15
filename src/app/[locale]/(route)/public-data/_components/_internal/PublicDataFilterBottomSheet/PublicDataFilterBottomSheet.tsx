@@ -4,6 +4,7 @@ import { Dispatch, SetStateAction } from "react";
 import { useTranslations } from "next-intl";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Button, PopupLayout, FilterTab } from "@/components";
+import { FILTER_CHIP_SIZE_STYLE } from "@/components/common/Buttons/Filter/constantFilter";
 import { cn } from "@finditem/core/utils";
 import { PUBLIC_CATEGORY_CODES, PUBLIC_REGION_CODES } from "@/constants";
 import { PublicFilterStateType } from "../../../_types/PublicFilterStateType";
@@ -136,6 +137,7 @@ const PublicDataFilterBottomSheet = ({
       <Button
         role="button"
         ariaLabel={t("applyAriaLabel")}
+        size="big"
         className="w-full"
         onClick={handleApply}
       >
@@ -167,7 +169,8 @@ const PublicDataChipButton = ({
       tabIndex={selected ? 0 : -1}
       onClick={() => onSelect(value)}
       className={cn(
-        "rounded-full px-[18px] py-2 text-body1-semibold",
+        "rounded-full",
+        FILTER_CHIP_SIZE_STYLE,
         selected
           ? "text-white bg-fill-neutralInversed-normal-enteredSelected"
           : "text-neutralInversed-normal-default bg-fill-neutralInversed-normal-default"

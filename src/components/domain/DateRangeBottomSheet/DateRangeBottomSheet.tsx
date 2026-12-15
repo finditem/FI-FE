@@ -170,12 +170,13 @@ const DateRangeBottomSheet = <T extends DateRangeFilterBase>({
         <Button
           ariaLabel={t("resetAriaLabel")}
           variant="outlined"
-          className="h-11 w-1/3"
+          size="big"
+          className="w-1/3"
           onClick={handleResetDateFilters}
         >
           {t("reset")}
         </Button>
-        <Button onClick={handleApply} size="big" className="h-11 w-2/3">
+        <Button onClick={handleApply} size="big" className="w-2/3">
           {t("apply")}
         </Button>
       </div>

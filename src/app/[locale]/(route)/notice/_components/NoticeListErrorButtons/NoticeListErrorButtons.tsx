@@ -15,7 +15,7 @@ const NoticeListErrorButtons = () => {
         variant="outlined"
         size="big"
         ignoreBase
-        className="h-11 w-24 rounded-[10px] border border-brand-normal-default text-body1-semibold text-brand-normal-default flex-center"
+        className="h-12 w-24 rounded-[10px] border border-brand-normal-default text-body1-semibold text-brand-normal-default flex-center"
         onClick={() => queryClient.refetchQueries({ queryKey: ["notices"] })}
       >
         {t("refresh")}

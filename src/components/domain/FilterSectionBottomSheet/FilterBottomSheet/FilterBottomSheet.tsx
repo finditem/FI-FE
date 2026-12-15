@@ -4,6 +4,7 @@ import { Dispatch, SetStateAction } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Button, Icon } from "@/components/common";
+import { FILTER_CHIP_SIZE_STYLE } from "@/components/common/Buttons/Filter/constantFilter";
 import { useVWorldAddressSearch } from "@/hooks";
 import { VWorldAddressItem } from "@/types";
 import { cn, highlightText } from "@finditem/core/utils";
@@ -146,7 +147,7 @@ const FilterBottomSheet = ({
                 className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400"
               />
               <input
-                className="w-full rounded-full px-5 py-[10px] pl-10 bg-fill-neutral-subtle-default"
+                className="h-12 w-full rounded-full px-5 pl-10 bg-fill-neutral-subtle-default"
                 placeholder={t("regionPlaceholder")}
                 value={filters.region}
                 onChange={(e) => setFilters((prev) => ({ ...prev, region: e.target.value }))}
@@ -276,6 +277,7 @@ const FilterBottomSheet = ({
       <Button
         role="button"
         ariaLabel={t("applyAriaLabel")}
+        size="big"
         className="mt-auto w-full"
         onClick={handleApply}
       >
@@ -309,7 +311,8 @@ const ChipButton = ({
       tabIndex={selected ? 0 : -1}
       onClick={() => onSelect(value)}
       className={cn(
-        "rounded-full px-[18px] py-2 text-body1-semibold",
+        "rounded-full",
+        FILTER_CHIP_SIZE_STYLE,
         selected
           ? "text-white bg-fill-neutralInversed-normal-enteredSelected"
           : "text-neutralInversed-normal-default bg-fill-neutralInversed-normal-default"
