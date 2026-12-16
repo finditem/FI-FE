@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Icon, ModalLayout } from "@/components/common";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import CalendarGrid from "../CalendarGrid/CalendarGrid";
 import MonthWheel from "../MonthWheel/MonthWheel";
 

@@ -1,4 +1,4 @@
-import { normalizeEnumValue } from "@/utils";
+import { normalizeEnumValue } from "@finditem/core/utils";
 import {
   CategoryFilterValue,
   FindStatusFilterValue,

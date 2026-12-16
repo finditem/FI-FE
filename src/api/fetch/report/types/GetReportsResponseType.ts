@@ -1,4 +1,4 @@
-import { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
+import { ApiBaseResponseType } from "@finditem/core/api";
 import { ReportStatus, ReportTargetType, ReportType } from "@/types";
 
 export interface GetReportsResponseType extends ApiBaseResponseType<MypageReportType> {}

@@ -1,5 +1,6 @@
 export type * from "./types/notificationSSETypes";
 export * from "./types/notificationSSETypes";
+export { NOTIFICATION_TYPE, type NotificationType } from "@finditem/core/store";
 export * from "./types/notificationListType";
 export * from "./types/notificationSettingType";
 

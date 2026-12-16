@@ -2,12 +2,12 @@
 
 import { Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { Button, Icon } from "@/components";
 import useSessionNotification from "./_hooks/useSessionNotification";
 import { LogoLink, LanguageDropdown } from "./_components";
 import { useSearchParams } from "next/navigation";
-import { createOAuthState } from "@/utils";
+import { createOAuthState } from "@finditem/core/utils";
 import {
   trackClickAppleLogin,
   trackClickSignupStart,

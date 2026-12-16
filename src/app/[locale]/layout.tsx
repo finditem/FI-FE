@@ -1,6 +1,7 @@
 import ReactDOM from "react-dom";
 import { Footer } from "@/components";
 import "../globals.css";
+import "@/core.config";
 import AppProviders from "@/providers/AppProviders";
 import { cookies } from "next/headers";
 import { Analytics } from "@vercel/analytics/next";

@@ -1,5 +1,4 @@
-import useAppMutation from "@/api/_base/query/useAppMutation";
-import { refreshSession, type RefreshResponse } from "@/api/_base/auth/authSession";
+import { useAppMutation, refreshSession, type RefreshResponse } from "@finditem/core/api";
 
 /**
  * 베이스 mutation 훅을 통해 공통 재발급 작업의 상태를 제공합니다.

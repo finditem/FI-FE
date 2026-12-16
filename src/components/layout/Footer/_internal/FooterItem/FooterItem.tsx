@@ -1,7 +1,7 @@
 "use client";
 
 import { NOTIFICATION_TYPE } from "@/api/fetch/notification";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { FOOTER_ITEM_BASE_STYLE } from "../../_constants/CONST_FOOTER";
 import { Icon } from "@/components/common";
 import LoginRequiredNotice from "../LoginRequiredNotice/LoginRequiredNotice";
@@ -9,7 +9,7 @@ import LoginRequiredNotice from "../LoginRequiredNotice/LoginRequiredNotice";
 // eslint-disable-next-line no-restricted-imports
 import Link from "next/link";
 import type useFooterNav from "../../_hooks/useFooterNav";
-import { useNotificationStore } from "@/store";
+import { useNotificationStore } from "@finditem/core/store";
 
 interface FooterItemProps {
   item: ReturnType<typeof useFooterNav>["items"][number];

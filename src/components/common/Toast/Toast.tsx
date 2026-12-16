@@ -1,5 +1,5 @@
 import { ToastType } from "@/types/ToastTypes";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { TOAST_A11Y_CONFIG, TOAST_CONFIG } from "./ToastTypes";
 import Icon from "../Icon/Icon";
 

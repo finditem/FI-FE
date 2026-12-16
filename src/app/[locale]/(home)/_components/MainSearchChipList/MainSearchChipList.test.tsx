@@ -14,7 +14,7 @@ jest.mock("next-intl", () => ({
   useTranslations: () => (key: string) => key,
 }));
 
-jest.mock("@/hooks", () => ({
+jest.mock("@finditem/core/react", () => ({
   useHorizontalDragScroll: () => ({ ref: { current: null }, onMouseDown: jest.fn() }),
 }));
 

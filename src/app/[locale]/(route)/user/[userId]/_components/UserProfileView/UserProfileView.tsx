@@ -7,7 +7,7 @@ import { useGetUserProfileById, UserUpperTabType } from "@/api/fetch/user";
 import UserHeader from "../UserHeader/UserHeader";
 import TabContents from "../TabContents/TabContents";
 import { useUserProfileTabQuery } from "../../_hooks/useUserProfileTabQuery/useUserProfileTabQuery";
-import { useInfiniteScroll } from "@/hooks/useInfiniteScroll/useInfiniteScroll";
+import { useInfiniteScroll } from "@finditem/core/react";
 import { useTranslations } from "next-intl";
 import type { UserProfileTabKey } from "../../_types/UserProfileTabType";
 

@@ -4,7 +4,8 @@ import useFooterNav from "./_hooks/useFooterNav";
 
 jest.mock("./_hooks/useFooterNav");
 
-jest.mock("@/store", () => ({
+jest.mock("@finditem/core/store", () => ({
+  ...jest.requireActual("@finditem/core/store"),
   useNotificationStore: () => ({
     hasUnreadNotification: false,
     unreadNotificationTypes: [],

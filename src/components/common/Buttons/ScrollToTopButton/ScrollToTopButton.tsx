@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import type { ButtonHTMLAttributes } from "react";
 import { useTranslations } from "next-intl";
 import Icon from "../../Icon/Icon";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 const SCROLL_TOP_HIDE_THRESHOLD_PX = 200;
 

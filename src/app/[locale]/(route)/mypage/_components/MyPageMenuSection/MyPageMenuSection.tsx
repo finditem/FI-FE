@@ -3,7 +3,7 @@
 import React, { Fragment } from "react";
 import { Icon } from "@/components";
 import { Link } from "@/i18n/navigation";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { useLogout } from "@/hooks";
 import { useTranslations } from "next-intl";
 import { useMypageMenuList } from "../../_hooks/useMypageMenuList/useMypageMenuList";

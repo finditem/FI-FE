@@ -1,4 +1,4 @@
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 /**
  * 필수 입력 항목을 나타내는 별표(`*`) 컴포넌트입니다.

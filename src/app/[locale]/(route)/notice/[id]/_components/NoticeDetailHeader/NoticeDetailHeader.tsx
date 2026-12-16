@@ -2,7 +2,7 @@
 
 import { useGetUsersMe } from "@/api/fetch/user";
 import { KebabMenu, DetailHeader, HeaderMenu, HeaderShare, ContentShareModal } from "@/components";
-import { useClickOutside } from "@/hooks";
+import { useClickOutside } from "@finditem/core/react";
 import { useRouter } from "@/i18n/navigation";
 import { useState } from "react";
 import NoticeDeleteModal from "./_internal/NoticeDeleteModal";

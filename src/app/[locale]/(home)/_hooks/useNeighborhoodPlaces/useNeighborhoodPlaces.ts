@@ -1,7 +1,6 @@
 "use client";
 
-import useAppQuery from "@/api/_base/query/useAppQuery";
-import type { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
+import { useAppQuery, type ApiBaseResponseType } from "@finditem/core/api";
 import { NeighborhoodPlace, NeighborhoodPlaceFilter } from "../../_types/NeighborhoodPlace";
 
 /**

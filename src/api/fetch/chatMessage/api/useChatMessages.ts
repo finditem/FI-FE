@@ -1,6 +1,5 @@
-import useAppInfiniteQuery from "@/api/_base/query/useAppInfiniteQuery";
+import { useAppInfiniteQuery, ApiBaseResponseType } from "@finditem/core/api";
 import { ChatMessageResponse, ChatMessage } from "../types/ChatMessageResponse";
-import { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
 
 interface UseChatMessagesOptions {
   enabled?: boolean;

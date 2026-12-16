@@ -2,7 +2,7 @@
 
 import { useId } from "react";
 import { motion } from "framer-motion";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 /**
  * 탭 컴포넌트입니다.
