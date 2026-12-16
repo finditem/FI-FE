@@ -35,6 +35,7 @@ const WriteActionSection = ({ disabled, label, isRateLimited }: ActionSectionPro
     <section className="px-5 pb-8 pt-3">
       <Button
         type="submit"
+        size="big"
         className={cn(
           "w-full",
           isRateLimited &&

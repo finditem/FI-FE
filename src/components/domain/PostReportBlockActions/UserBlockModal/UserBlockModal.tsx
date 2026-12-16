@@ -39,10 +39,10 @@ const UserBlockModal = ({ isOpen, onClose, writerId }: UserBlockModalProps) => {
         <span className="text-body2-regular text-layout-body-default">{t("description")}</span>
       </div>
       <div className="w-full gap-2 flex-center">
-        <Button variant="outlined" className="min-h-11 flex-1" onClick={onClose}>
+        <Button variant="neutral" size="big" className="flex-1" onClick={onClose}>
           {t("cancel")}
         </Button>
-        <Button className="min-h-11 flex-1" onClick={() => blockUser()}>
+        <Button size="big" className="flex-1" onClick={() => blockUser()}>
           {t("confirm")}
         </Button>
       </div>

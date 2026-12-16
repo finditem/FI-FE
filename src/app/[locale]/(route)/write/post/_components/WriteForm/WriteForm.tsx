@@ -63,10 +63,10 @@ const WriteForm = ({ title }: { title: string }) => {
             </p>
           </div>
           <div className="w-full gap-2 flex-center">
-            <Button variant="outlined" onClick={onCancelSubmit} className="min-h-11 flex-1">
+            <Button variant="neutral" onClick={onCancelSubmit} size="big" className="flex-1">
               {t("cancelButton")}
             </Button>
-            <Button onClick={onConfirmNoImageSubmit} className="min-h-11 flex-1">
+            <Button onClick={onConfirmNoImageSubmit} size="big" className="flex-1">
               {t("confirmButton")}
             </Button>
           </div>

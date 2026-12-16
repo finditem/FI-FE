@@ -82,7 +82,12 @@ const BottomSheet = ({ locationInfo, radiusState }: BottomSheetProps) => {
         </div>
       </div>
 
-      <Button className="min-h-11 w-full" onClick={commitLocationRange} disabled={isApplyDisabled}>
+      <Button
+        size="big"
+        className="w-full"
+        onClick={commitLocationRange}
+        disabled={isApplyDisabled}
+      >
         {t("applyButton")}
       </Button>
     </section>

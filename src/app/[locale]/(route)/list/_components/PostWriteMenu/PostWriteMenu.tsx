@@ -32,7 +32,7 @@ const PostWriteMenu = () => {
 
         <div className="relative flex justify-end">
           {isMenuOpen && (
-            <div className="absolute bottom-[65px] left-1/2 mb-3 -translate-x-[85%]">
+            <div className="absolute bottom-[55px] left-1/2 mb-3 -translate-x-[85%] tablet:bottom-[65px]">
               <div className="glass-card w-[213px] overflow-hidden text-nowrap rounded-[20px] border border-white">
                 <Link
                   href={"/write/post?type=lost"}

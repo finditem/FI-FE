@@ -16,6 +16,7 @@ const SCROLL_TOP_HIDE_THRESHOLD_PX = 200;
  * - 뷰포트가 파일 상단 `SCROLL_TOP_HIDE_THRESHOLD_PX` 기준 이내면 렌더하지 않습니다.
  * - `onHide`가 `true`이면 스크롤 위치와 관계없이 숨깁니다.
  * - 클릭 시 `window.scrollTo`로 상단 이동(`behavior: 'smooth'`)합니다.
+ * - 크기는 모바일 60px, 태블릿부터 70px입니다.
  * - 레이아웃(우측 하단 고정 등)은 부모에서 잡아 주어야 합니다.
  * - `aria-label`은 구현에서 고정 문자열을 씁니다.
  * - 타입상 `ButtonHTMLAttributes`를 확장하지만, 구현에서는 `onHide`와 `className`만 씁니다.
@@ -61,16 +62,17 @@ const ScrollToTopButton = ({ onHide = false, className, ...props }: ScrollToTopB
     <button
       aria-label={t("ariaLabel")}
       className={cn(
-        "h-[70px] w-[70px] rounded-full border border-white transition-colors duration-150 bg-fill-brand-subtle-default flex-center",
-        "hover:bg-fill-brand-subtle-hover",
-        "active:bg-fill-brand-subtle-pressed",
-        "disabled:bg-fill-brand-subtle-disabled",
+        "size-[60px] rounded-full border border-labelsVibrant-quaternary text-labelsVibrant-primary transition-colors duration-150 bg-fill-neutral-normal-default flex-center tablet:size-[70px]",
+        "shadow-[0_0_2px_rgba(0,0,0,0.05),0_4px_8px_rgba(0,0,0,0.08)]",
+        "hover:bg-fill-neutral-strong-hover",
+        "active:bg-fill-neutral-strong-pressed",
+        "disabled:text-labelsVibrant-secondary disabled:bg-fill-neutral-strong-disabled",
         className
       )}
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       {...props}
     >
-      <Icon name="ScrollTopArrow" size={32} />
+      <Icon name="ScrollTopArrow" size={32} className="size-[28px] tablet:size-8" />
     </button>
   );
 };

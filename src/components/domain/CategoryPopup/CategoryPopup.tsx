@@ -106,7 +106,7 @@ const CategoryPopup = <T extends CategoryPopupMode = "post">({
         </div>
       </section>
 
-      <Button type="button" className="min-h-11" disabled={!selected} onClick={handleApply}>
+      <Button type="button" size="big" disabled={!selected} onClick={handleApply}>
         {t("apply")}
       </Button>
     </PopupLayout>

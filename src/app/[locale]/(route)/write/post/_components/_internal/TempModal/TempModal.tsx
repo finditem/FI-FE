@@ -29,10 +29,10 @@ const TempModal = ({
           <p className="text-body2-regular text-layout-body-default">{description}</p>
         </div>
         <div className="w-full gap-2 flex-center">
-          <Button variant="outlined" className="flex-1" onClick={onCancel}>
+          <Button variant="neutral" size="big" className="flex-1" onClick={onCancel}>
             {cancelText}
           </Button>
-          <Button className="flex-1" onClick={onConfirm}>
+          <Button size="big" className="flex-1" onClick={onConfirm}>
             {confirmText}
           </Button>
         </div>

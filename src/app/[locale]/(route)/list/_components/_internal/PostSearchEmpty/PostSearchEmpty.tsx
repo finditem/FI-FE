@@ -35,7 +35,7 @@ const PostSearchEmpty = ({ keyword }: { keyword?: string }) => {
           </p>
 
           <div className="w-full border-t border-divider-default px-4 pb-8 pt-3">
-            <Button as={Link} href="/public-data" className="w-full">
+            <Button as={Link} href="/public-data" size="big" className="w-full">
               {t("policeListButton")}
             </Button>
           </div>

@@ -141,6 +141,7 @@ const ReviewLetterDetail = ({ review }: ReviewLetterDetailProps) => {
       <div className="fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-[764px] border-t border-labelsVibrant-quaternary bg-white px-4 pb-[calc(32px+var(--safe-area-bottom))] pt-3">
         <Button
           variant="auth"
+          size="big"
           disabled={!canMoveToChat}
           onClick={handleMoveToChat}
           className="border border-white shadow-md"

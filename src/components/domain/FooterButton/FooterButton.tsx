@@ -25,8 +25,8 @@ interface FooterButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const FooterButton = ({ children, type = "button", ...props }: FooterButtonProps) => {
   return (
-    <footer className="sticky bottom-0 h-[88px] w-full border-t border-divider-default bg-white px-4 pb-8 pt-3">
-      <Button type={type} variant="auth" {...props}>
+    <footer className="sticky bottom-0 h-[92px] w-full border-t border-divider-default bg-white px-4 pb-8 pt-3">
+      <Button type={type} variant="auth" size="big" {...props}>
         {children}
       </Button>
     </footer>
