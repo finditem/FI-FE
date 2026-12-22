@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { useEffect, useRef, useState } from "react";
 
 const MAX_MESSAGE_BUBBLE_HEIGHT_PX = 400;

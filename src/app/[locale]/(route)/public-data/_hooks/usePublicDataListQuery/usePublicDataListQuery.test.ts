@@ -1,6 +1,6 @@
 import { renderHook } from "@testing-library/react";
 import { useParams, useSearchParams } from "next/navigation";
-import useAppInfiniteQuery from "@/api/_base/query/useAppInfiniteQuery";
+import { useAppInfiniteQuery } from "@finditem/core/api";
 import { usePublicDataListQuery } from "./usePublicDataListQuery";
 
 jest.mock("next/navigation", () => ({
@@ -8,9 +8,10 @@ jest.mock("next/navigation", () => ({
   useParams: jest.fn(),
 }));
 
-jest.mock("@/api/_base/query/useAppInfiniteQuery", () =>
-  jest.fn(() => ({ data: undefined, isLoading: false }))
-);
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
+  useAppInfiniteQuery: jest.fn(() => ({ data: undefined, isLoading: false })),
+}));
 
 const mockUseSearchParams = useSearchParams as jest.Mock;
 const mockUseParams = useParams as jest.Mock;

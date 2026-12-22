@@ -9,9 +9,9 @@ import {
   isSessionTerminal,
   refreshSession,
   resetClientSession,
-} from "@/api/_base/auth/authSession";
-import { useAuthStore } from "@/store/useAuthStore/useAuthStore";
-import { AUTH_SESSION_ENDED_EVENT } from "@/constants/AUTH_EVENTS";
+  AUTH_SESSION_ENDED_EVENT,
+} from "@finditem/core/api";
+import { useAuthStore } from "@finditem/core/store";
 import { isAuthRoute } from "@/utils/isAuthRoute/isAuthRoute";
 import { disconnectChatSocket } from "@/api/fetch/chatRoom/api/chatSocket";
 import { disconnectNotificationSSE } from "@/api/fetch/notification/api/notificationSSEClient";

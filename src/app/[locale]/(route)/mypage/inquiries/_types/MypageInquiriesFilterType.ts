@@ -1,4 +1,4 @@
-import { InquiryFilterStatus } from "@/types";
+import { InquiryFilterStatus } from "@finditem/core/api";
 
 export type InquiryStatusFilterValue = InquiryFilterStatus | undefined;
 

@@ -2,7 +2,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components";
 import { useWriteStore } from "@/store";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { Radius } from "@/types";
 import { DISTANCE_OPTIONS } from "./DISTANCE_OPTIONS";
 

@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Button, PopupLayout, FilterTab } from "@/components";
 import { FILTER_CHIP_SIZE_STYLE } from "@/components/common/Buttons/Filter/constantFilter";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { PUBLIC_CATEGORY_CODES, PUBLIC_REGION_CODES } from "@/constants";
 import { PublicFilterStateType } from "../../../_types/PublicFilterStateType";
 import usePublicDefaultTabs from "../../../_hooks/usePublicDefaultTabs/usePublicDefaultTabs";

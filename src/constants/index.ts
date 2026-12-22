@@ -4,8 +4,6 @@ export * from "./CATEGORY_OPTIONS";
 export * from "./CATEGORY_ICON_MAP";
 export * from "./DEFAULT_MAP_DATA";
 export * from "./GEO_SESSION";
-export * from "./AUTH_EVENTS";
-export * from "./USER_QUERY_KEYS";
 export * from "./WEB_PUSH";
 export * from "./PLACE_FILTER_OPTIONS";
 export * from "./PRODUCTION_HOST";

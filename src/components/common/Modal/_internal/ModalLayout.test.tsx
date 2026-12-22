@@ -2,7 +2,7 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import ModalLayout from "./ModalLayout";
 
-jest.mock("@/hooks", () => {
+jest.mock("@finditem/core/react", () => {
   return {
     __esModule: true,
     useModalLockAndEsc: jest.fn(),

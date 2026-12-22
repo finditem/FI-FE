@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { NotificationLabelType, NotificationSettingType } from "../../_types/NotificationType";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { Icon, ToggleButton } from "@/components";
 import NotificationCategory from "../NotificationCategory/NotificationCategory";
 import { NotificationSetting } from "@/api/fetch/notification";

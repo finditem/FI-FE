@@ -3,7 +3,7 @@
 import { BlockUserItem, useDeleteBlockUser, useGetBlockUser } from "@/api/fetch/report";
 import { Button, ProfileAvatar, EmptyState, LoadingState } from "@/components";
 import { useToast } from "@/context/ToastContext";
-import { useInfiniteScroll } from "@/hooks";
+import { useInfiniteScroll } from "@finditem/core/react";
 import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 

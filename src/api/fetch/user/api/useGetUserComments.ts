@@ -1,9 +1,8 @@
-import useAppInfiniteQuery from "@/api/_base/query/useAppInfiniteQuery";
-import { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
+import { useAppInfiniteQuery, ApiBaseResponseType } from "@finditem/core/api";
+import { useAuthStore } from "@finditem/core/store";
 import { CommentItem, MypageCommentsResponseType } from "../types/MypageCommentsResponseType";
 import { SimpleSortType } from "@/types";
 import { InfiniteData, keepPreviousData } from "@tanstack/react-query";
-import { useAuthStore } from "@/store";
 
 interface CommentsParams {
   startDate?: string | null;

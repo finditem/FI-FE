@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { ReviewDetailResponse } from "@/api/fetch/review";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { REVIEW_EMOTION_CHARACTER } from "../../_constants/REVIEW_EMOTION";
 
 interface ReviewDetailHeroProps {

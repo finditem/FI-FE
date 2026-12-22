@@ -1,5 +1,4 @@
-import useAppMutation from "@/api/_base/query/useAppMutation";
-import { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
+import { useAppMutation, ApiBaseResponseType } from "@finditem/core/api";
 import { MessageTranslationRequest } from "../types/MessageTranslationRequest";
 import { MessageTranslationResponse } from "../types/MessageTranslationResponse";
 

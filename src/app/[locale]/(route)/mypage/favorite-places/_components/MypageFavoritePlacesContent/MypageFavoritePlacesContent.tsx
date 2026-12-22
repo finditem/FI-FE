@@ -6,7 +6,7 @@ import { useGetUserMeFavoritePlaces } from "@/api/fetch/user";
 import { Filter, MypageEmptyUI, PlaceCard, PlaceCardSkeleton } from "@/components";
 import { PLACE_FILTER_OPTIONS, PlaceFilterValue } from "@/constants";
 import { useToast } from "@/context/ToastContext";
-import { useHorizontalDragScroll, useInfiniteScroll } from "@/hooks";
+import { useHorizontalDragScroll, useInfiniteScroll } from "@finditem/core/react";
 
 /**
  * 마이페이지 찜한 장소 목록입니다. 개수 문구, 종류 필터 칩, 장소 카드 목록을 무한 스크롤로 보여 줍니다.

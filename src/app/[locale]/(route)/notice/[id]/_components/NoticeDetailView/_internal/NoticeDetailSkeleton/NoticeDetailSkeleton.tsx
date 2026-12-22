@@ -1,4 +1,4 @@
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 const SKELETON_STYLE = "rounded-2xl bg-labelsVibrant-quaternary skeleton-animation";
 

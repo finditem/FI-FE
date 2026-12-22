@@ -14,7 +14,7 @@ import {
   toItemTypeLabel,
   type PostAnalyticsType,
 } from "@/utils/analytics/analytics";
-import { resizeImage } from "@/utils";
+import { resizeImage } from "@finditem/core/utils";
 
 interface UsePostWriteSubmitProps {
   methods: UseFormReturn<PostWriteFormValues>;

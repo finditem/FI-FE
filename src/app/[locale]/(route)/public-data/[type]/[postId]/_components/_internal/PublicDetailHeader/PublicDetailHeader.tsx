@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button, ProfileAvatar } from "@/components";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { ImageResponse, userInformation } from "@/api/fetch/post";
 import ImageSection from "@/app/[locale]/(route)/list/[id]/_components/_internal/ImageSection/ImageSection";
 import PublicCallBottomSheet from "../PublicCallBottomSheet/PublicCallBottomSheet";

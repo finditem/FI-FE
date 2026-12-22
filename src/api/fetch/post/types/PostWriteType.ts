@@ -1,6 +1,6 @@
 import { CategoryType, PostType, Radius } from "@/types";
 import { PostDetailData } from "./PostDetailType";
-import { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
+import { ApiBaseResponseType } from "@finditem/core/api";
 
 export interface PostPostsWriteRequestBody {
   request: PostWriteRequest;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useHorizontalDragScroll } from "@/hooks";
+import { useHorizontalDragScroll } from "@finditem/core/react";
 import { Filter } from "@/components";
 import { CATEGORY, POST_TYPE } from "../HOME_CONST";
 import CategoryFilter from "./_internal/CategoryFilter/CategoryFilter";

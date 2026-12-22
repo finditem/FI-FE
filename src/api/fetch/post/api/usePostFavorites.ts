@@ -1,7 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/context/ToastContext";
 import { useTranslations } from "next-intl";
-import useAppMutation from "@/api/_base/query/useAppMutation";
+import { useAppMutation } from "@finditem/core/api";
 import {
   PostFavoritesWriteRequestBody,
   PostFavoritesWriteResponse,

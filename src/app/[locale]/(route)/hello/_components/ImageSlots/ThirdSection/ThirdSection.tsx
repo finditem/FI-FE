@@ -2,7 +2,7 @@
 
 import Image, { ImageProps } from "next/image";
 import { useTranslations } from "next-intl";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import {
   PHONE,
   CHAT_ITEMS,

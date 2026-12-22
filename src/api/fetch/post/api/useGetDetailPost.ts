@@ -1,4 +1,4 @@
-import useAppQuery from "@/api/_base/query/useAppQuery";
+import { useAppQuery } from "@finditem/core/api";
 import { GetDetailPostResponse } from "../types/PostDetailType";
 
 export const useGetDetailPost = ({ id }: { id: number }) => {

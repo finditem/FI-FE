@@ -1,9 +1,11 @@
 "use client";
 
-import { USERS_ME_QUERY_KEY } from "@/constants/USER_QUERY_KEYS";
-import useAppMutation from "@/api/_base/query/useAppMutation";
-import type { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
-import type { GetUsersMeResponse } from "../types/UserMeType";
+import {
+  USERS_ME_QUERY_KEY,
+  useAppMutation,
+  type ApiBaseResponseType,
+  type GetUsersMeResponse,
+} from "@finditem/core/api";
 import { useToast } from "@/context/ToastContext";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "@/i18n/navigation";

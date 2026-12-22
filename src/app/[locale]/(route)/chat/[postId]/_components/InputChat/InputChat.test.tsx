@@ -4,7 +4,8 @@ import { FormProvider, useForm } from "react-hook-form";
 import InputChat from "./InputChat";
 import "@testing-library/jest-dom";
 
-jest.mock("@/utils", () => ({
+jest.mock("@finditem/core/utils", () => ({
+  ...jest.requireActual("@finditem/core/utils"),
   cn: (...args: unknown[]) => args.filter(Boolean).join(" "),
   textareaAutoResize: jest.fn(),
   fileInputHandler: jest.fn(),

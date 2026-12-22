@@ -4,8 +4,8 @@ import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
-import { useHorizontalDragScroll } from "@/hooks";
-import { cn } from "@/utils";
+import { useHorizontalDragScroll } from "@finditem/core/react";
+import { cn } from "@finditem/core/utils";
 import {
   CATEGORY,
   FEED_PARAM,

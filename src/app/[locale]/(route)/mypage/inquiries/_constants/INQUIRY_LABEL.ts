@@ -1,4 +1,4 @@
-import { InquiryFilterStatus } from "@/types";
+import { InquiryFilterStatus } from "@finditem/core/api";
 
 export const INQUIRIES_LABEL_MAP: Record<InquiryFilterStatus, string> = {
   ALL: "all",
