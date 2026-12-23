@@ -6,6 +6,7 @@ import { useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { useHorizontalDragScroll } from "@finditem/core/react";
 import { cn } from "@finditem/core/utils";
+import { MapCategory, trackSelectMapCategory } from "@/utils/analytics/analytics";
 import {
   CATEGORY,
   FEED_PARAM,
@@ -28,6 +29,15 @@ const CHIP_TO_MODE: Record<MainSearchChipType, { feed: string } | { place: strin
   popup: { place: "popup" },
   cafe: { place: "cafe" },
   food: { place: "restaurant" },
+};
+
+/** 칩 타입 -> `select_map_category` 이벤트에 보내는 칩 값 */
+const CHIP_TO_MAP_CATEGORY: Record<MainSearchChipType, MapCategory> = {
+  lost: "lost",
+  found: "found",
+  popup: "popup",
+  cafe: "cafe",
+  food: "restaurant",
 };
 
 /** 칩이 여는 바텀시트 모드를 결정하는 파라미터들. 칩 전환 시 함께 비운다. */
@@ -64,6 +74,14 @@ const MainSearchChipList = () => {
     const mode = CHIP_TO_MODE[type];
     const params = new URLSearchParams(searchParams.toString());
     const wasSelected = isChipSelected(mode, params);
+    const prevChip = MAIN_SEARCH_CHIPS.find((chip) =>
+      isChipSelected(CHIP_TO_MODE[chip.type], params)
+    )?.type;
+
+    trackSelectMapCategory(
+      prevChip ? CHIP_TO_MAP_CATEGORY[prevChip] : "all",
+      wasSelected ? "all" : CHIP_TO_MAP_CATEGORY[type]
+    );
 
     MODE_KEYS.forEach((key) => params.delete(key));
 

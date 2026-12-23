@@ -65,7 +65,7 @@ const HeaderSearchForm = ({
     const trimmedSearch = search.trim();
     if (!trimmedSearch) return;
     addRecentSearch(trimmedSearch);
-    trackSearch(trimmedSearch);
+    trackSearch(trimmedSearch, "location");
     router.push(`/?search=${encodeURIComponent(trimmedSearch)}`);
     setFocused(false);
   };
