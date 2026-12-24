@@ -142,6 +142,14 @@ export const trackSubmitItem = (postType: ItemTypeLabel, category: string) =>
   trackingEvent("submit_item", { post_type: postType, category });
 
 /**
+ * 새 글 작성 폼이 준비됐을 때 작성 플로우마다 1회 호출합니다.
+ * @remarks 수정 화면과 위치 선택 화면에서 돌아온 경우는 호출하지 않습니다. 비로그인 사용자는 작성 화면에 들어오기 전에 로그인으로 이동합니다.
+ * @param postType - 작성할 게시글 종류
+ */
+export const trackPostStart = (postType: ItemTypeLabel) =>
+  trackingEvent("post_start", { post_type: postType });
+
+/**
  * 게시글 작성 중 이미지를 첨부했을 때 호출합니다.
  * @param imageCount - 이번 첨부로 추가된 이미지 수
  * @param postType - 작성 중인 게시글 종류

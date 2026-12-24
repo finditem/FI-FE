@@ -41,6 +41,7 @@ const PostWriteFormProvider = ({ children }: { children: ReactNode }) => {
   });
 
   const resetWriteFlow = useWriteFlowStore((s) => s.resetWriteFlow);
+  const setPostStartType = useWriteFlowStore((s) => s.setPostStartType);
   const clearLocation = useWriteStore((s) => s.clearLocation);
   const pathname = usePathname();
   const prevPathRef = useRef<string | null>(null);
@@ -61,6 +62,10 @@ const PostWriteFormProvider = ({ children }: { children: ReactNode }) => {
       }
     };
   }, [clearLocation, pathname, resetWriteFlow]);
+
+  // 이 레이아웃은 작성 화면과 위치 선택 화면을 오가는 동안 유지되고, 작성 플로우를 벗어나면 내려간다.
+  // 내려갈 때 초기화해 다음 진입에서 post_start를 다시 보낸다.
+  useEffect(() => () => setPostStartType(null), [setPostStartType]);
 
   return <FormProvider {...methods}>{children}</FormProvider>;
 };
