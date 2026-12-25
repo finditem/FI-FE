@@ -67,6 +67,14 @@
     "postcss": "$postcss",
     "next": {
       "sharp": "^0.35.5"
+    },
+    "jest": {
+      "glob": "^14.0.9",
+      "minimatch": "^11.0.23"
+    },
+    "jest-environment-jsdom": {
+      "jsdom": "^29.1.1",
+      "@types/jsdom": "^28.0.3"
     }
   },
   "devDependencies": {
@@ -76,9 +84,9 @@
     "@commitlint/config-conventional": "^20.3.1",
     "@next/bundle-analyzer": "^16.5.2",
     "@playwright/test": "^1.66.0",
-    "@storybook/addon-a11y": "^10.6.9",
-    "@storybook/addon-docs": "^10.6.9",
-    "@storybook/nextjs": "^10.6.9",
+    "@storybook/addon-a11y": "^11.1.0",
+    "@storybook/addon-docs": "^11.1.0",
+    "@storybook/nextjs": "^11.1.0",
     "@svgr/webpack": "^8.1.0",
     "@testing-library/jest-dom": "^6.8.0",
     "@testing-library/react": "^16.3.3",
@@ -109,7 +117,7 @@
     "postcss": "^8.5.35",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "storybook": "^10.6.3",
+    "storybook": "^11.1.0",
     "tailwindcss": "^3.4.13",
     "ts-jest": "^29.4.15",
     "typescript": "^5"
