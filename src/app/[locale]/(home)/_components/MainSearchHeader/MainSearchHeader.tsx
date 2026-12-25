@@ -65,7 +65,9 @@ const HeaderSearchForm = ({
     const trimmedSearch = search.trim();
     if (!trimmedSearch) return;
     addRecentSearch(trimmedSearch);
-    trackSearch(trimmedSearch, "location");
+    // 같은 검색어로 다시 제출하면 주소가 그대로라 결과 시트가 search_results를 보내지 않는다.
+    // 목록 검색처럼 직전과 같은 검색어는 search에서 제외해 두 이벤트의 짝을 맞춘다.
+    if (trimmedSearch !== searchValue?.trim()) trackSearch(trimmedSearch, "location");
     router.push(`/?search=${encodeURIComponent(trimmedSearch)}`);
     setFocused(false);
   };
