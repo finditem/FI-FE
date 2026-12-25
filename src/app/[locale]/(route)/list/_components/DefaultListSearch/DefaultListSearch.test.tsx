@@ -1,6 +1,7 @@
 import { render } from "@testing-library/react";
 import { useSearchParams } from "next/navigation";
-import { useGetSearchKeyword } from "@/api/fetch/post";
+import { PostItem, useGetSearchKeyword } from "@/api/fetch/post";
+import { MOCK_POST_ITEMS } from "@/mock/data";
 import { trackSearchResults } from "@/utils/analytics/analytics";
 import DefaultListSearch from "./DefaultListSearch";
 
@@ -51,7 +52,7 @@ const renderWith = ({
   isPlaceholderData = false,
 }: {
   keyword: string;
-  data?: unknown[];
+  data?: PostItem[];
   isSuccess?: boolean;
   isPlaceholderData?: boolean;
 }) => {
@@ -73,7 +74,7 @@ describe("<DefaultListSearch /> search_results 이벤트", () => {
   });
 
   it("결과를 받으면 결과 유무를 함께 보낸다", () => {
-    renderWith({ keyword: "지갑", data: [{ postId: 1 }] });
+    renderWith({ keyword: "지갑", data: MOCK_POST_ITEMS });
 
     expect(trackSearchResults).toHaveBeenCalledWith("item", "지갑", true);
   });
@@ -85,7 +86,7 @@ describe("<DefaultListSearch /> search_results 이벤트", () => {
   });
 
   it("이전 검색어의 결과가 placeholder로 남아 있으면 보내지 않는다", () => {
-    renderWith({ keyword: "지갑", data: [{ postId: 1 }], isPlaceholderData: true });
+    renderWith({ keyword: "지갑", data: MOCK_POST_ITEMS, isPlaceholderData: true });
 
     expect(trackSearchResults).not.toHaveBeenCalled();
   });
