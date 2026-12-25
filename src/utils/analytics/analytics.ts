@@ -191,7 +191,9 @@ export type MapCategory = "all" | "lost" | "found" | "popup" | "cafe" | "restaur
 
 /**
  * 사용자가 홈 검색창 아래 지도 칩을 직접 선택하거나 해제했을 때 호출합니다.
- * @remarks 광고 링크 진입 시 URL로 자동 선택된 칩이나 뒤로가기 복원은 집계하지 않도록 칩 클릭에서만 호출합니다.
+ * @remarks
+ * - 광고 링크 진입 시 URL로 자동 선택된 칩이나 뒤로가기 복원은 집계하지 않도록 클릭에서만 호출합니다.
+ * - 피드 시트 안 게시글 필터(모두보기, 분실물, 습득물)로 상단 칩 선택이 바뀔 때도 호출합니다.
  * @param fromCategory - 변경 전 칩
  * @param toCategory - 변경 후 칩. 해제하면 `all`입니다.
  */
