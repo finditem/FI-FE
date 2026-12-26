@@ -29,6 +29,12 @@ const useMainNaverMap = () => {
       markMainGeoSessionConfirmed();
     };
 
+    // 저장소에 남은 지난 방문의 중심 좌표 대신 기본 위치에서 시작한다.
+    // 권한 조회가 prompt로 나와도 이번 세션에 위치를 받은 적이 있으면 그 위치를 유지한다.
+    const resetCenterIfUnconfirmed = () => {
+      if (!hasMainGeoSessionConfirmed()) clearLatLng();
+    };
+
     const syncCenterByPermission = async () => {
       if (!navigator.geolocation) {
         setIsPermissionResolved(true);
@@ -52,6 +58,7 @@ const useMainNaverMap = () => {
           );
           return;
         }
+        clearLatLng();
         setIsPermissionResolved(true);
         return;
       }
@@ -80,8 +87,10 @@ const useMainNaverMap = () => {
           return;
         }
 
+        resetCenterIfUnconfirmed();
         setIsPermissionResolved(true);
       } catch {
+        resetCenterIfUnconfirmed();
         setIsPermissionResolved(true);
       }
     };
