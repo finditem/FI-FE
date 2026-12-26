@@ -14,4 +14,4 @@
 지도를 드래그하면 핀과 반경 원이 함께 움직여, 주소 카드와 다른 곳을 가리켰다.
 
 - [x] `PostDetailNaverMap`에서 `draggable`을 제거해 분실 위치가 고정되게 한다. 확대와 축소는 유지한다.
-- [ ] `PostDetailNaverMap.test.tsx`에 드래그 비활성화 회귀 테스트를 추가한다. 기능 PR과 분리해 `test/*` 브랜치로 올린다.
+- [x] `PostDetailNaverMap.test.tsx`에 드래그 비활성화 회귀 테스트를 추가한다. 기능 PR과 분리해 `test/*` 브랜치로 올린다.
