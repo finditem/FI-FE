@@ -281,4 +281,4 @@ startTime`, 시작==종료면 24시간 운영
 권한이 `prompt`이거나 권한을 조회할 수 없으면, 저장소에 남은 지난 방문의 중심 좌표에서 지도가 열렸다.
 
 - [x] `useMainNaverMap`이 권한 `prompt`, Permissions API 미지원, 권한 조회 실패일 때도 `clearLatLng`로 성수역에서 시작하게 한다. 이번 세션에 위치를 받은 적이 있으면 초기화하지 않는다.
-- [ ] `useMainNaverMap.test.tsx`에 회귀 테스트를 추가한다. 기능 PR과 분리해 `test/*` 브랜치로 올린다.
+- [x] `useMainNaverMap.test.tsx`에 회귀 테스트를 추가한다. 기능 PR과 분리해 `test/*` 브랜치로 올린다.
