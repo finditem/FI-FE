@@ -3,7 +3,8 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import Tab from "./Tab";
 
-jest.mock("@/utils", () => ({
+jest.mock("@finditem/core/utils", () => ({
+  ...jest.requireActual("@finditem/core/utils"),
   cn: (...args: any[]) => args.filter(Boolean).join(" "),
 }));
 

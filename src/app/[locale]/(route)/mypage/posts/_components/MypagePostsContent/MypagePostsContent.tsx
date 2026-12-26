@@ -10,7 +10,7 @@ import {
   PostListItem,
 } from "@/components";
 import { useToast } from "@/context/ToastContext";
-import { useInfiniteScroll } from "@/hooks";
+import { useInfiniteScroll } from "@finditem/core/react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 

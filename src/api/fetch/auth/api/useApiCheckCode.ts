@@ -1,7 +1,6 @@
-import useAppMutation from "@/api/_base/query/useAppMutation";
+import { useAppMutation, ApiBaseResponseType } from "@finditem/core/api";
 import { CheckCodeResponseType } from "../types/CheckCodeResponseType";
 import { AxiosError } from "axios";
-import { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
 
 export const useApiCheckCode = () => {
   return useAppMutation<

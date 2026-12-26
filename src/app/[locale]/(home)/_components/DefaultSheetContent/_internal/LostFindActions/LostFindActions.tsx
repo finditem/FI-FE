@@ -5,7 +5,7 @@
 // customFonts.ts의 타이포 토큰 체계와 맞추는 작업으로 별도 진행한다.
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { FindWarningModal } from "@/components";

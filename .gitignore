@@ -67,3 +67,7 @@ CLAUDE.local.md
 # 로컬 에이전트/도구 산출물 (커밋하지 않음)
 .agents/
 output/
+
+# yalc로 @finditem/core를 로컬 연결할 때 생기는 파일 (커밋하지 않음)
+.yalc/
+yalc.lock

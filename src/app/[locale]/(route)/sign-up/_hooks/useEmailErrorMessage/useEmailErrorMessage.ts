@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { buildErrorMap } from "@/utils";
+import { buildErrorMap } from "@finditem/core/utils";
 import { EMAIL_ERROR_STATUS } from "../../_constants/SIGNUP_ERROR_MESSAGE";
 
 export const useEmailErrorMessage = () => {

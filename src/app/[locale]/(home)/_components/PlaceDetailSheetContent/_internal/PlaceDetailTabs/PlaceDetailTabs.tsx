@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import type { PlaceDetailTab } from "../../../../_types/PlaceDetailTab";
 
 interface PlaceDetailTabsProps {

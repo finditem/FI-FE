@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 /**
  * 공통 state 컴포넌트의 레이아웃을 담당합니다.

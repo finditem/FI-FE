@@ -1,12 +1,15 @@
 "use client";
 
+import { useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { useSearchLocation } from "@/api/fetch/mapController";
 import { PostListItem } from "@/components";
 import MainSearchEmpty from "../MainSearchEmpty/MainSearchEmpty";
 import HomeFilterSection from "../HomeFilterSection/HomeFilterSection";
 import SearchLoading from "../SearchLoading/SearchLoading";
-import { useInfiniteScroll, useVWorldAddressSearch } from "@/hooks";
+import { useInfiniteScroll } from "@finditem/core/react";
+import { useVWorldAddressSearch } from "@/hooks";
+import { trackSearchResults } from "@/utils/analytics/analytics";
 
 const PostSheetContent = () => {
   const searchParams = useSearchParams();
@@ -16,6 +19,8 @@ const PostSheetContent = () => {
     data: addressResults = [],
     isLoading: isCoordinatePending,
     isError: isCoordinateError,
+    isPlaceholderData: isCoordinatePlaceholder,
+    isDebouncing: isCoordinateDebouncing,
   } = useVWorldAddressSearch(searchKeyword);
 
   const firstAddress = addressResults[0];
@@ -26,6 +31,8 @@ const PostSheetContent = () => {
   const {
     data: posts = [],
     isPending: isPostPending,
+    isSuccess: isPostSuccess,
+    isPlaceholderData: isPostPlaceholder,
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
@@ -39,6 +46,31 @@ const PostSheetContent = () => {
     hasNextPage,
     isFetchingNextPage,
   });
+
+  // 주소 검색과 게시글 조회가 모두 지금 검색어의 응답일 때만 결과 유무를 보낸다.
+  // 주소를 찾지 못한 경우도 정상 응답이므로 결과 없음으로 보낸다.
+  useEffect(() => {
+    if (searchKeyword.length < 2 || isCoordinateDebouncing || isCoordinatePlaceholder) return;
+    if (isCoordinatePending || isCoordinateError) return;
+
+    if (!hasValidCoordinates) {
+      trackSearchResults("location", searchKeyword, false);
+      return;
+    }
+
+    if (!isPostSuccess || isPostPlaceholder) return;
+    trackSearchResults("location", searchKeyword, posts.length > 0);
+  }, [
+    searchKeyword,
+    isCoordinateDebouncing,
+    isCoordinatePlaceholder,
+    isCoordinatePending,
+    isCoordinateError,
+    hasValidCoordinates,
+    isPostSuccess,
+    isPostPlaceholder,
+    posts.length,
+  ]);
 
   if (searchKeyword.length < 2) return <MainSearchEmpty />;
   if (isCoordinatePending || (hasValidCoordinates && isPostPending)) return <SearchLoading />;

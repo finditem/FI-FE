@@ -2,7 +2,7 @@
 
 import { Dispatch, SetStateAction, useState } from "react";
 import { useTranslations } from "next-intl";
-import { parseYmd } from "@/utils";
+import { parseYmd } from "@finditem/core/utils";
 import useMakeDate from "./_hooks/useMakeDate";
 import PopupLayout from "../PopupLayout/PopupLayout";
 import { Button, DateWheel, Filter } from "@/components/common";

@@ -1,5 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
-import useAppMutation from "@/api/_base/query/useAppMutation";
+import { useAppMutation } from "@finditem/core/api";
 import { PostCommentLikeResponse, ToggleCommentLikeVariables } from "../types/CommentType";
 import { GetPostsCommentsResponse } from "../types/GetPostsComments";
 

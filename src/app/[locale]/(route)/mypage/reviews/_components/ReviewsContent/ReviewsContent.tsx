@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useGetMyReviews, type ReviewHelpType, type ReviewListItem } from "@/api/fetch/review";
 import { EmptyState, LoadingState, ReviewCard } from "@/components";
 import { useToast } from "@/context/ToastContext";
-import { useInfiniteScroll } from "@/hooks";
+import { useInfiniteScroll } from "@finditem/core/react";
 import { useTranslations } from "next-intl";
 import type { ReviewCardData } from "@/types";
 import type { ReviewTabType } from "../../_types/ReviewTabType";

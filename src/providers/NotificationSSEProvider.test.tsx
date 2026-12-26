@@ -2,7 +2,7 @@ import { act, render } from "@testing-library/react";
 import { NotificationSSEProvider } from "./NotificationSSEProvider";
 import { useNotificationSSE, useNotificationUnreadList } from "@/api/fetch/notification";
 import { MOCK_ALERT_NOTIFICATION_REVIEW_ITEM } from "@/mock/data";
-import { saveNotificationToastSeenAt } from "@/utils";
+import { saveNotificationToastSeenAt } from "@finditem/core/utils";
 
 const mockPush = jest.fn();
 const mockInvalidateQueries = jest.fn();
@@ -28,7 +28,8 @@ jest.mock("@/hooks", () => ({ useFaviconNotification: jest.fn() }));
 jest.mock("@/context/SnackBarContext", () => ({
   useSnackBar: () => ({ showSnackBar: mockShowSnackBar }),
 }));
-jest.mock("@/store", () => ({
+jest.mock("@finditem/core/store", () => ({
+  ...jest.requireActual("@finditem/core/store"),
   useAuthStore: (select: (state: unknown) => unknown) => select({ isAuthInitialized: true }),
   useNotificationStore: (select: (state: unknown) => unknown) =>
     select({

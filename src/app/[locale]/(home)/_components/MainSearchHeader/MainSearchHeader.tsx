@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Icon } from "@/components";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "@/i18n/navigation";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import type { KeyboardEvent as ReactKeyboardEvent, RefObject } from "react";
 import { Suspense, useEffect, useRef, useState } from "react";
 import SearchFocusDropdown from "../SearchFocusDropdown/SearchFocusDropdown";
@@ -14,7 +14,7 @@ import { focusSearchDropdownBoundary } from "../../_utils/searchDropdownListKeyb
 import MainSearchLayout from "../MainSearchLayout/MainSearchLayout";
 import { MAIN_SEARCH_HEADER_ID } from "../HOME_CONST";
 import { DEFAULT_ADDRESS } from "@/constants";
-import { useGeolocationPermissionGranted } from "@/hooks";
+import { useGeolocationPermissionGranted } from "@finditem/core/react";
 import { useMainNaverMapStore, useMainRecentSearch } from "@/store";
 import { trackClickSearchBar, trackSearch } from "@/utils/analytics/analytics";
 
@@ -65,7 +65,9 @@ const HeaderSearchForm = ({
     const trimmedSearch = search.trim();
     if (!trimmedSearch) return;
     addRecentSearch(trimmedSearch);
-    trackSearch(trimmedSearch);
+    // 같은 검색어로 다시 제출하면 주소가 그대로라 결과 시트가 search_results를 보내지 않는다.
+    // 목록 검색처럼 직전과 같은 검색어는 search에서 제외해 두 이벤트의 짝을 맞춘다.
+    if (trimmedSearch !== searchValue?.trim()) trackSearch(trimmedSearch, "location");
     router.push(`/?search=${encodeURIComponent(trimmedSearch)}`);
     setFocused(false);
   };

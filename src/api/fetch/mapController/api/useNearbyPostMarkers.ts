@@ -1,6 +1,6 @@
 "use client";
 
-import useAppQuery from "@/api/_base/query/useAppQuery";
+import { useAppQuery } from "@finditem/core/api";
 import { GetMarkerResponse } from "../types/GetMarkerType";
 import { NearbyPostFilter } from "../types/NearbyPostType";
 

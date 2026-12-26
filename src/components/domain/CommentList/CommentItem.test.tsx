@@ -16,7 +16,8 @@ jest.mock("@/components/common", () => ({
   ),
 }));
 
-jest.mock("@/utils", () => ({
+jest.mock("@finditem/core/utils", () => ({
+  ...jest.requireActual("@finditem/core/utils"),
   cn: (...args: any[]) => args.filter(Boolean).join(" "),
 }));
 

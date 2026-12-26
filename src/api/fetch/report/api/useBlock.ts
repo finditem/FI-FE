@@ -5,7 +5,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/context/ToastContext";
 import { useSnackBar } from "@/context/SnackBarContext";
 import { useTranslations } from "next-intl";
-import useAppMutation from "@/api/_base/query/useAppMutation";
+import { useAppMutation } from "@finditem/core/api";
 import { BLOCK_ERROR_MESSAGE_KEY } from "./BLOCK_ERROR_MESSAGE";
 import { useRouter } from "@/i18n/navigation";
 

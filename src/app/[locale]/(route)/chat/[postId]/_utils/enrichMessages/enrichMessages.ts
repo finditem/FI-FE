@@ -1,5 +1,5 @@
 import { ChatMessage } from "@/api/fetch/chatMessage/types/ChatMessageResponse";
-import { getDateKey } from "@/utils";
+import { getDateKey } from "@finditem/core/utils";
 
 export interface ChatMessageWithMetadata {
   chat: ChatMessage;

@@ -1,5 +1,5 @@
 import { ReactNode, useId } from "react";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 interface FeatureSectionContent {
   title: string;

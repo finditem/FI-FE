@@ -11,7 +11,7 @@ import {
 import GuestLoginModal from "@/components/domain/GuestLoginModal/GuestLoginModal";
 import CommentItem from "./CommentItem";
 import { EmptyCommentUI } from "./_internal";
-import { formatCappedNumber } from "@/utils";
+import { formatCappedNumber } from "@finditem/core/utils";
 
 /**
  * 게시글의 댓글 목록을 렌더링하는 컴포넌트입니다.

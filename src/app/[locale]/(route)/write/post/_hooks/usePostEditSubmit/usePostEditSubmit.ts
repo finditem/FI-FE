@@ -8,7 +8,7 @@ import {
 } from "../../_types/PostWriteType";
 import { usePutPost } from "@/api/fetch/post";
 import { PutPostEditRequest } from "@/api/fetch/post/types/PutPostEditType";
-import { resizeImage } from "@/utils";
+import { resizeImage } from "@finditem/core/utils";
 import { buildPostDateTime } from "../../_utils/buildPostDateTime/buildPostDateTime";
 
 interface UsePostEditSubmitProps {
