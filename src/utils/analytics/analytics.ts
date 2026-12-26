@@ -11,12 +11,49 @@ export type PostAnalyticsType = "분실물" | "습득물";
 export const trackPostComplete = (type: PostAnalyticsType) =>
   trackingEvent("post_complete", { item_type: type });
 
+/** 검색 대상. 홈 위치 검색은 `location`, 목록 게시글 검색은 `item`입니다. */
+export type SearchType = "location" | "item";
+
+/**
+ * 결과 이벤트를 아직 보내지 않은 마지막 검색입니다.
+ * `search_results`를 `search`로 기록된 검색의 첫 응답에만 1회 보내기 위해 둡니다.
+ */
+let pendingSearch: { searchType: SearchType; keyword: string } | null = null;
+
 /**
  * 사용자가 검색창에 키워드를 입력하고 검색을 실행했을 때 호출합니다.
  * @remarks GA4 표준 규격(search 이벤트명 및 search_term 파라미터명)을 준수합니다.
  * @param keyword - 사용자가 입력한 실제 검색어 (예: '지갑', '에어팟')
+ * @param searchType - 검색 대상
  */
-export const trackSearch = (keyword: string) => trackingEvent("search", { search_term: keyword });
+export const trackSearch = (keyword: string, searchType: SearchType) => {
+  pendingSearch = { searchType, keyword };
+  trackingEvent("search", { search_term: keyword, search_type: searchType });
+};
+
+/**
+ * 검색 결과를 정상적으로 받았을 때 결과 유무를 보냅니다.
+ * @remarks
+ * - 직전에 `trackSearch`로 기록한 검색과 대상, 검색어가 같을 때만 1회 전송합니다.
+ * - 따라서 추가 로딩, 재요청, 이전 검색의 늦은 응답, URL로 복원된 검색은 전송되지 않습니다.
+ * - 오류 응답에서는 호출하지 않습니다.
+ * @param searchType - 검색 대상
+ * @param keyword - 결과를 받은 검색어. `trackSearch`에 넘긴 값과 같아야 합니다.
+ * @param hasResults - 결과가 1건 이상인지 여부
+ */
+export const trackSearchResults = (
+  searchType: SearchType,
+  keyword: string,
+  hasResults: boolean
+) => {
+  if (pendingSearch?.searchType !== searchType || pendingSearch.keyword !== keyword) return;
+
+  pendingSearch = null;
+  trackingEvent("search_results", {
+    search_type: searchType,
+    has_results: hasResults ? "yes" : "no",
+  });
+};
 
 export type LoginButtonLocation = "mypage" | "guest_modal" | "find_pw" | "login_email_select";
 
@@ -105,6 +142,14 @@ export const trackSubmitItem = (postType: ItemTypeLabel, category: string) =>
   trackingEvent("submit_item", { post_type: postType, category });
 
 /**
+ * 새 글 작성 폼이 준비됐을 때 작성 플로우마다 1회 호출합니다.
+ * @remarks 수정 화면과 위치 선택 화면에서 돌아온 경우는 호출하지 않습니다. 비로그인 사용자는 작성 화면에 들어오기 전에 로그인으로 이동합니다.
+ * @param postType - 작성할 게시글 종류
+ */
+export const trackPostStart = (postType: ItemTypeLabel) =>
+  trackingEvent("post_start", { post_type: postType });
+
+/**
  * 게시글 작성 중 이미지를 첨부했을 때 호출합니다.
  * @param imageCount - 이번 첨부로 추가된 이미지 수
  * @param postType - 작성 중인 게시글 종류
@@ -140,3 +185,17 @@ export const trackSignUp = () => trackingEvent("sign_up");
 
 /** 회원가입 폼으로 진입하는 링크/버튼을 클릭했을 때 호출합니다. */
 export const trackClickSignupStart = () => trackingEvent("click_signup_start");
+
+/** 지도 칩 값. 선택된 칩이 없으면 `all`입니다. */
+export type MapCategory = "all" | "lost" | "found" | "popup" | "cafe" | "restaurant";
+
+/**
+ * 사용자가 홈 검색창 아래 지도 칩을 직접 선택하거나 해제했을 때 호출합니다.
+ * @remarks
+ * - 광고 링크 진입 시 URL로 자동 선택된 칩이나 뒤로가기 복원은 집계하지 않도록 클릭에서만 호출합니다.
+ * - 피드 시트 안 게시글 필터(모두보기, 분실물, 습득물)로 상단 칩 선택이 바뀔 때도 호출합니다.
+ * @param fromCategory - 변경 전 칩
+ * @param toCategory - 변경 후 칩. 해제하면 `all`입니다.
+ */
+export const trackSelectMapCategory = (fromCategory: MapCategory, toCategory: MapCategory) =>
+  trackingEvent("select_map_category", { from_category: fromCategory, to_category: toCategory });
