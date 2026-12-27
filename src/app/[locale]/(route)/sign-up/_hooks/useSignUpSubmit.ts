@@ -26,7 +26,7 @@ export const useSignUpSubmit = () => {
         (data: ApiSignUpType) => {
           SignUpMutate(data, {
             onSuccess: () => {
-              trackSignUp();
+              trackSignUp("email");
               setFirstSignUp(true);
               queryClient.clear();
               router.replace("/");

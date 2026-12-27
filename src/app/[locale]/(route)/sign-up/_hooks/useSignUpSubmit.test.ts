@@ -1,4 +1,5 @@
 import { renderHook, act } from "@testing-library/react";
+import { trackSignUp } from "@/utils/analytics/analytics";
 import { useSignUpSubmit } from "./useSignUpSubmit";
 
 const mockRouterReplace = jest.fn();
@@ -34,6 +35,10 @@ jest.mock("@tanstack/react-query", () => ({
   useQueryClient: () => ({ clear: mockQueryClientClear }),
 }));
 
+jest.mock("@/utils/analytics/analytics", () => ({
+  trackSignUp: jest.fn(),
+}));
+
 const mockSignUpData = {
   email: "test@test.com",
   password: "Password1!",
@@ -59,6 +64,14 @@ describe("useSignUpSubmit", () => {
   describe("회원가입 성공", () => {
     beforeEach(() => {
       mockSignUpMutate.mockImplementation((_data: any, { onSuccess }: any) => onSuccess());
+    });
+
+    it("성공 시 sign_up을 email 방식으로 보낸다", () => {
+      const { result } = renderHook(() => useSignUpSubmit());
+      act(() => {
+        result.current.submitSignUp(mockSignUpData);
+      });
+      expect(trackSignUp).toHaveBeenCalledWith("email");
     });
 
     it("성공 시 setFirstSignUp(true)가 호출된다", () => {
