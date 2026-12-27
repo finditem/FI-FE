@@ -85,7 +85,7 @@ describe("useOAuthLoginCallback sign_up 이벤트", () => {
   it.each(["kakao", "apple"] as const)(
     "%s 신규 가입자가 약관 동의에 성공하면 해당 방식으로 보낸다",
     (provider) => {
-      mockPatchTermsMutate.mockImplementation((_payload, options) => options?.onSuccess?.());
+      mockPatchTermsMutate.mockImplementationOnce((_payload, options) => options?.onSuccess?.());
 
       const { result } = renderCallback(provider);
       act(() => {
@@ -96,8 +96,8 @@ describe("useOAuthLoginCallback sign_up 이벤트", () => {
     }
   );
 
-  it("약관 동의 요청이 끝나기 전이나 실패하면 보내지 않는다", () => {
-    mockPatchTermsMutate.mockImplementation(() => {});
+  it("약관 동의 요청이 끝나기 전에는 보내지 않는다", () => {
+    mockPatchTermsMutate.mockImplementationOnce(() => {});
 
     const { result } = renderCallback();
     act(() => {
@@ -108,7 +108,28 @@ describe("useOAuthLoginCallback sign_up 이벤트", () => {
     expect(trackSignUp).not.toHaveBeenCalled();
   });
 
-  it("로그인 요청만으로는 보내지 않는다", () => {
+  it("약관 동의 요청이 실패하면 보내지 않는다", () => {
+    mockPatchTermsMutate.mockImplementationOnce((_payload, options) =>
+      options?.onError?.(new Error("terms failed"))
+    );
+
+    const { result } = renderCallback();
+    act(() => {
+      result.current.handleTermsSubmit();
+    });
+
+    expect(mockPatchTermsMutate).toHaveBeenCalledTimes(1);
+    expect(trackSignUp).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["기존 가입자", true],
+    ["약관 동의 전 신규 가입자", false],
+  ])("%s의 로그인이 성공해도 보내지 않는다", (_label, termsAgreed) => {
+    mockLoginMutate.mockImplementationOnce((_payload, options) =>
+      options.onSuccess({ result: { termsAgreed, isTemporaryPassword: false } })
+    );
+
     renderCallback();
 
     expect(mockLoginMutate).toHaveBeenCalledTimes(1);
