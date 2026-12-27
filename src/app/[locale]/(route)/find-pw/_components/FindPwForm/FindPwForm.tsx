@@ -3,7 +3,7 @@
 import { useFormContext } from "react-hook-form";
 import { useTranslations } from "next-intl";
 import { Button, InputText } from "@/components";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { Link } from "@/i18n/navigation";
 import { useFindPwSubmit } from "@/hooks";
 import { ApiFindPwType } from "@/api/fetch/auth";
@@ -64,6 +64,7 @@ const FindPwForm = () => {
           <Button
             as={Link}
             href="/login/email"
+            size="big"
             className="w-full"
             ariaLabel={t("loginAriaLabel")}
             onClick={() => trackClickLoginButton("find_pw")}

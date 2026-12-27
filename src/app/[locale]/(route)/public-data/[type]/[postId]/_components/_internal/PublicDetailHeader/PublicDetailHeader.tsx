@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button, ProfileAvatar } from "@/components";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { ImageResponse, userInformation } from "@/api/fetch/post";
 import ImageSection from "@/app/[locale]/(route)/list/[id]/_components/_internal/ImageSection/ImageSection";
 import PublicCallBottomSheet from "../PublicCallBottomSheet/PublicCallBottomSheet";
@@ -62,7 +62,8 @@ const PublicDetailHeader = ({ headerData }: PostDetailHeaderProps) => {
 
         {phoneNumber && (
           <Button
-            className={cn("min-h-11 w-full py-[10px]", "tablet:flex-1")}
+            size="big"
+            className={cn("w-full", "tablet:flex-1")}
             onClick={() => setIsNumberCheck(true)}
           >
             {t("contactButton")}

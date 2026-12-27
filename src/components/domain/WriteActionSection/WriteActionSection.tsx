@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/common";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 /**
  * 게시글 작성 폼 하단에 고정되는 제출(작성 완료) 영역입니다.
@@ -35,6 +35,7 @@ const WriteActionSection = ({ disabled, label, isRateLimited }: ActionSectionPro
     <section className="px-5 pb-8 pt-3">
       <Button
         type="submit"
+        size="big"
         className={cn(
           "w-full",
           isRateLimited &&

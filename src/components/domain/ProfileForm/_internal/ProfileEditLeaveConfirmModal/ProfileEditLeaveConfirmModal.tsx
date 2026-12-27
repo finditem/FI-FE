@@ -22,10 +22,10 @@ const ProfileEditLeaveConfirmModal = ({ isOpen, onClose }: ProfileEditLeaveConfi
         <p className="text-body2-regular text-layout-body-default">{t("description")}</p>
       </div>
       <div className="w-full gap-2 flex-center">
-        <Button variant="outlined" className="w-full" onClick={onClose}>
+        <Button variant="neutral" size="big" className="w-full" onClick={onClose}>
           {t("cancel")}
         </Button>
-        <Button className="w-full" as={Link} href="/mypage">
+        <Button size="big" className="w-full" as={Link} href="/mypage">
           {t("leave")}
         </Button>
       </div>

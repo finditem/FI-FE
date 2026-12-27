@@ -6,7 +6,7 @@ import { useReportReasons } from "./REPORT_REASONS";
 import { createPortal } from "react-dom";
 import { Button, RadioOptionItem } from "@/components/common";
 import { ReportReason } from "./ReportTypes";
-import { useModalLockAndEsc } from "@/hooks";
+import { useModalLockAndEsc } from "@finditem/core/react";
 
 interface ReportReasonModalProps {
   isOpen: boolean;

@@ -300,7 +300,8 @@ module.exports = {
             default: "rgba(30, 184, 123, 0.7)",
             enteredSelected: "rgba(70, 198, 145, 0.7)",
             focused: "rgba(0, 183, 110, 0.7)",
-            disabled: "rgba(152, 227, 189, 0.9)"
+            disabled: "rgba(152, 227, 189, 0.9)",
+        "default2": "rgba(0, 183, 110, 0.7)"
           },
           strong: {
             default: "#00b76e",
@@ -327,6 +328,9 @@ module.exports = {
             focused: "rgba(255, 255, 255, 0.08)",
             hover: "rgba(255, 255, 255, 0.08)",
             pressed: "rgba(255, 255, 255, 0.08)"
+          },
+          moderate: {
+            default: "#efefef"
           }
         },
         accent: {
@@ -334,7 +338,8 @@ module.exports = {
           foundItem: "#eaf2fe",
           location: "#e6e6f9",
           lostBtn: "#fdf1ed",
-          foundBtn: "#ebfbf1"
+          foundBtn: "#ebfbf1",
+          lostBtnDesktop: "#e33b3b"
         },
         base: {
           white: "#ffffff"
@@ -376,7 +381,8 @@ module.exports = {
             disabled: "#9d9d9d",
             default: "#5d5d5d",
             enteredSelected: "#000000",
-            pressed: "#9d9d9d"
+            pressed: "#9d9d9d",
+            pressedDesktop: "#000000"
           },
           strong: {
             enteredSelected: "#000000",
@@ -385,7 +391,9 @@ module.exports = {
             disabled: "#9d9d9d",
             focused: "#000000",
             hover: "#000000",
-            pressed: "#9d9d9d"
+            pressed: "#9d9d9d",
+            pressedDesktop: "#000000",
+        "default2": "#242424"
           }
         },
         brand: {
@@ -406,12 +414,12 @@ module.exports = {
             pressed: "#98e3bd"
           },
           strongUseThis: {
-            default: "#009e53",
-            hover: "#00753e",
-            focused: "#00753e",
+            default: "#00b76e",
+            hover: "#009e53",
+            focused: "#009e53",
             enteredSelected: "#00b76e",
             pressed: "#009e53",
-            disabled: "#0aa874"
+            disabled: "#6ed5a7"
           },
           strong: {
             default: "#00b76e",

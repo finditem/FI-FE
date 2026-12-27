@@ -46,7 +46,7 @@ const EmailLoginForm = () => {
 
         {/* 로그인 버튼 */}
         <footer className="w-full gap-5 flex-col-center tablet:px-[10px]">
-          <Button type="submit" variant="auth" loading={isPending}>
+          <Button type="submit" variant="auth" size="big" loading={isPending}>
             {t("submit")}
           </Button>
 

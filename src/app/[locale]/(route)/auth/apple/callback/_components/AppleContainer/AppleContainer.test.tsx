@@ -19,7 +19,8 @@ jest.mock("@/api/fetch/user", () => ({
   usePatchKakaoTerms: () => mockUsePatchKakaoTerms(),
 }));
 
-jest.mock("@/store", () => ({
+jest.mock("@finditem/core/store", () => ({
+  ...jest.requireActual("@finditem/core/store"),
   useAgreeStore: () => mockUseAgreeStore(),
 }));
 

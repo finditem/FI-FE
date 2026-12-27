@@ -90,14 +90,15 @@ const PostFoundConfirmModal = ({ isOpen, onClose, postId, roomId }: PostFoundCon
 
       <div className="w-full gap-2 flex-center">
         <Button
-          variant="outlined"
-          className="min-h-11 flex-1"
+          variant="neutral"
+          size="big"
+          className="flex-1"
           onClick={handleLater}
           disabled={isPending}
         >
           {t("laterLabel")}
         </Button>
-        <Button className="min-h-11 flex-1" onClick={handleReview} disabled={isPending}>
+        <Button size="big" className="flex-1" onClick={handleReview} disabled={isPending}>
           {t("reviewLabel")}
         </Button>
       </div>

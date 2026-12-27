@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import type { ReviewFeelingValue } from "../../../../_types/ReviewFeelingValue";
 
 const FEELING_VALUES: ReviewFeelingValue[] = ["touched", "grateful", "heartFlutter"];

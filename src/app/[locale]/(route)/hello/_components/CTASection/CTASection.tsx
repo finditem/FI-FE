@@ -2,7 +2,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components";
 import { Link } from "@/i18n/navigation";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 const CTASection = () => {
   const t = useTranslations("HelloPage.cta");
@@ -27,10 +27,8 @@ const CTASection = () => {
       <Button
         as={Link}
         href="/"
-        className={cn(
-          "mt-[30px] min-h-[44px] w-full text-brand-subtle-default",
-          "tablet:max-w-[696px]"
-        )}
+        size="big"
+        className={cn("mt-[30px] w-full text-brand-subtle-default", "tablet:max-w-[696px]")}
       >
         {t("button")}
       </Button>

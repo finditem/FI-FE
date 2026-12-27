@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Button, PopupLayout } from "@/components";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { TEMPERATURE_CHARACTER } from "../../../../_constants/TEMPERATURE";
 
 const TEMPERATURE_RULES = [
@@ -87,7 +87,7 @@ const TemperatureInfoSheet = ({ isOpen, onClose }: TemperatureInfoSheetProps) =>
         {t("note")}
       </p>
 
-      <Button className="w-full" onClick={onClose}>
+      <Button size="big" className="w-full" onClick={onClose}>
         {t("confirm")}
       </Button>
     </PopupLayout>

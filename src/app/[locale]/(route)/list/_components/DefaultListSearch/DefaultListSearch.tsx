@@ -11,7 +11,7 @@ import { z } from "zod";
 import { useGetSearchKeyword } from "@/api/fetch/post";
 import { ErrorBoundary } from "@/app/ErrorBoundary";
 import { InputSearch } from "@/components";
-import { useInfiniteScroll } from "@/hooks";
+import { useInfiniteScroll } from "@finditem/core/react";
 import { trackClickSearchBar, trackSearch, trackSearchResults } from "@/utils/analytics/analytics";
 import { PostSearchView } from "../_internal";
 

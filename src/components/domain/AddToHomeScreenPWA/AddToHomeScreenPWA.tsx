@@ -55,7 +55,7 @@ const AddToHomeScreenPWA = ({ isOpen, onClose }: AddToHomeScreenPWAProps) => {
         </div>
 
         <div className="w-full gap-3 flex-col-center">
-          <Button className="min-h-11 w-full" onClick={handleInstall} disabled={!canInstall}>
+          <Button size="big" className="w-full" onClick={handleInstall} disabled={!canInstall}>
             {t("install")}
           </Button>
           <button

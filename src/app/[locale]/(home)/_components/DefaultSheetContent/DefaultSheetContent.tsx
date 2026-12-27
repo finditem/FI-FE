@@ -8,7 +8,7 @@ import {
   SupportLinkSection,
 } from "./_internal";
 import { DefaultSheetContentHeights } from "../../_utils/heightUtils";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import useSectionHeights from "../../_hooks/useSectionHeights/useSectionHeights";
 
 interface DefaultSheetContentProps {

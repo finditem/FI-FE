@@ -1,7 +1,9 @@
 import { UseFormSetValue } from "react-hook-form";
 import { InquiryFormType } from "../_types/InquiryFormType";
 import { Dispatch, SetStateAction } from "react";
-import { usePostUserInquiry } from "@/api/fetch/inquiry";
+import { usePostUserInquiry } from "@finditem/core/api";
+import { useToast } from "@/context/ToastContext";
+import { useTranslations } from "next-intl";
 
 interface useSubmitInquiryProps {
   images: File[];
@@ -16,7 +18,15 @@ export const useSubmitInquiry = ({
   inquiryId,
   setValue,
 }: useSubmitInquiryProps) => {
-  const { mutate: postInquiryMutate, isPending } = usePostUserInquiry({ inquiryId });
+  const { addToast } = useToast();
+  const t = useTranslations("usePostUserInquiry");
+  const { mutate: postInquiryMutate, isPending } = usePostUserInquiry(
+    { inquiryId },
+    {
+      onSuccess: () => addToast(t("commentSuccess"), "success"),
+      onError: () => addToast(t("commentError"), "error"),
+    }
+  );
 
   const onSubmit = async (data: InquiryFormType) => {
     const comment = data.comment.trim();

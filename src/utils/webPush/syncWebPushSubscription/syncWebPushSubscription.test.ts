@@ -1,15 +1,10 @@
-import authApi from "@/api/_base/axios/authApi";
-import publicApi from "@/api/_base/axios/publicApi";
+import { authApi, publicApi } from "@finditem/core/api";
 import { syncWebPushSubscription } from "./syncWebPushSubscription";
 
-jest.mock("@/api/_base/axios/publicApi", () => ({
-  __esModule: true,
-  default: { get: jest.fn() },
-}));
-
-jest.mock("@/api/_base/axios/authApi", () => ({
-  __esModule: true,
-  default: { post: jest.fn() },
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
+  publicApi: { get: jest.fn() },
+  authApi: { post: jest.fn() },
 }));
 
 jest.mock("../isWebPushSupported/isWebPushSupported", () => ({

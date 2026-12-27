@@ -2,7 +2,7 @@
 
 import { Dispatch, SetStateAction, useState } from "react";
 import { useTranslations } from "next-intl";
-import { parseYmd } from "@/utils";
+import { parseYmd } from "@finditem/core/utils";
 import useMakeDate from "./_hooks/useMakeDate";
 import PopupLayout from "../PopupLayout/PopupLayout";
 import { Button, DateWheel, Filter } from "@/components/common";
@@ -170,12 +170,13 @@ const DateRangeBottomSheet = <T extends DateRangeFilterBase>({
         <Button
           ariaLabel={t("resetAriaLabel")}
           variant="outlined"
-          className="h-11 w-1/3"
+          size="big"
+          className="w-1/3"
           onClick={handleResetDateFilters}
         >
           {t("reset")}
         </Button>
-        <Button onClick={handleApply} size="big" className="h-11 w-2/3">
+        <Button onClick={handleApply} size="big" className="w-2/3">
           {t("apply")}
         </Button>
       </div>

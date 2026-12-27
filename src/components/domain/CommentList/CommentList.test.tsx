@@ -29,7 +29,7 @@ jest.mock("@/components/common", () => ({
   ),
 }));
 
-jest.mock("@/utils", () => ({
+jest.mock("@finditem/core/utils", () => ({
   formatCappedNumber: (n: number, cap: number) => (n > cap ? `${cap}+` : String(n)),
 }));
 

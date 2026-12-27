@@ -26,7 +26,7 @@ const DeleteAccountModal = ({ modalOpen, setModalOpen, onBack }: DeleteAccountMo
 
       <div className="flex w-full gap-2">
         <Button
-          variant="outlined"
+          variant="neutral"
           size="big"
           className="w-full"
           onClick={() => {

@@ -1,9 +1,8 @@
 "use client";
 
-import useAxios from "@/api/_base/axios/useAxios";
-import useAppCompositeInfiniteQuery from "@/api/_base/query/useAppCompositeInfiniteQuery";
+import { useAxios, useAppCompositeInfiniteQuery } from "@finditem/core/api";
 import { useMainNaverMapStore } from "@/store";
-import { getServerMapLevel } from "@/utils";
+import { getServerMapLevel } from "@finditem/core/utils";
 import { useSearchParams } from "next/navigation";
 import { POST_TYPE } from "@/app/[locale]/(home)/_components/HOME_CONST";
 import { MapPostSummaryPostItem, MapPostSummaryResponse } from "../types/MapPostSummaryType";

@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import * as Sentry from "@sentry/nextjs";
 import { ErrorView } from "@/components";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import "@/app/globals.css";
 
 export default function GlobalError({ error }: { error: Error & { digest?: string } }) {

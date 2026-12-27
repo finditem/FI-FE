@@ -15,12 +15,12 @@ import {
 import {
   ActivityType,
   CategoryType,
-  InquiryFilterStatus,
   ItemStatus,
   PostType,
   ReportFilterStatus,
   SimpleSortType,
 } from "@/types";
+import { InquiryFilterStatus } from "@finditem/core/api";
 import { ReportStatusFilterValue } from "@/app/[locale]/(route)/mypage/reports/_types/MypageReportsFilterType";
 import { InquiryStatusFilterValue } from "@/app/[locale]/(route)/mypage/inquiries/_types/MypageInquiriesFilterType";
 

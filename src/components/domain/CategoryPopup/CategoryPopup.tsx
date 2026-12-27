@@ -5,7 +5,8 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button, Icon, RadioOptionItem } from "@/components/common";
 import { PopupLayout } from "@/components/domain";
-import { CategoryType, InquiryTargetType, NoticeCategory } from "@/types";
+import { CategoryType, NoticeCategory } from "@/types";
+import { InquiryTargetType } from "@finditem/core/api";
 import {
   CATEGORY_OPTIONS,
   CATEGORY_SELECT_ICON_MAP,
@@ -105,7 +106,7 @@ const CategoryPopup = <T extends CategoryPopupMode = "post">({
         </div>
       </section>
 
-      <Button type="button" className="min-h-11" disabled={!selected} onClick={handleApply}>
+      <Button type="button" size="big" disabled={!selected} onClick={handleApply}>
         {t("apply")}
       </Button>
     </PopupLayout>

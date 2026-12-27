@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { buildCalendarWeeks } from "../../../../../_utils/buildCalendarWeeks/buildCalendarWeeks";
 
 /**

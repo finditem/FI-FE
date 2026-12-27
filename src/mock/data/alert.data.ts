@@ -1,5 +1,6 @@
 import type { NotificationListItem, NotificationListResponse } from "@/api/fetch/notification";
-import { NOTIFICATION_TYPE, REFERENCE_TYPE } from "@/api/fetch/notification";
+import { REFERENCE_TYPE } from "@/api/fetch/notification/types/notificationSSETypes";
+import { NOTIFICATION_TYPE } from "@finditem/core/store";
 
 export const MOCK_ALERT_NOTIFICATION_ITEM: NotificationListItem = {
   notificationId: 1,
@@ -56,5 +57,23 @@ export const MOCK_ALERT_NOTIFICATION_EMPTY_LIST_RESPONSE: NotificationListRespon
     content: [],
     nextCursor: 0,
     hasNext: false,
+  },
+};
+
+export const MOCK_ALERT_NOTIFICATION_READ_ITEM: NotificationListItem = {
+  ...MOCK_ALERT_NOTIFICATION_ITEM,
+  notificationId: 3,
+  isRead: true,
+};
+
+/** 서버가 unreadOnly를 무시해 읽은 알림이 섞이고 다음 페이지가 남은 응답입니다. */
+export const MOCK_ALERT_NOTIFICATION_UNREAD_MIXED_RESPONSE: NotificationListResponse = {
+  isSuccess: true,
+  code: "200",
+  message: "OK",
+  result: {
+    content: [MOCK_ALERT_NOTIFICATION_REVIEW_ITEM, MOCK_ALERT_NOTIFICATION_READ_ITEM],
+    nextCursor: 3,
+    hasNext: true,
   },
 };

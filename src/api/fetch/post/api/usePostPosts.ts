@@ -1,6 +1,6 @@
 "use client";
 
-import useAppMutation from "@/api/_base/query/useAppMutation";
+import { useAppMutation } from "@finditem/core/api";
 import { PostPostsWriteResponse } from "../types/PostWriteType";
 import { useWriteFlowStore } from "@/store";
 import { useToast } from "@/context/ToastContext";

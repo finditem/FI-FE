@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { ApiSignUpType, useApiSignUp } from "@/api/fetch/auth";
 import { useSignUpErrorMessage } from "./useSignUpErrorMessage/useSignUpErrorMessage";
 import { useErrorToast } from "@/hooks";
-import { usePermissionStore } from "@/store";
+import { usePermissionStore } from "@finditem/core/store";
 import { useQueryClient } from "@tanstack/react-query";
 import { throttle } from "es-toolkit/compat";
 import { useMemo } from "react";

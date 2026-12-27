@@ -1,11 +1,12 @@
 "use client";
 
-import { InquiryItemType, useGetUserInquiries } from "@/api/fetch/inquiry";
+import { InquiryItemType, useGetUserInquiries } from "@finditem/core/api";
 import { Chip, MypageEmptyUI, LoadingState } from "@/components";
 import { useToast } from "@/context/ToastContext";
-import { useFormatDate, useInfiniteScroll } from "@/hooks";
+import { useInfiniteScroll } from "@finditem/core/react";
+import { useFormatDate } from "@/hooks";
 import { useFilterParams } from "@/hooks";
-import { highlightText } from "@/utils";
+import { highlightText } from "@finditem/core/utils";
 import { Link } from "@/i18n/navigation";
 import { useEffect } from "react";
 import { INQUIRY_STATUS_CHIP } from "../../_constants/INQUIRY_STATUS_CHIP";

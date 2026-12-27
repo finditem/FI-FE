@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { CategoryType } from "@/types";
 import { CATEGORY_TILE_ICON_MAP } from "@/constants";
 import Icon from "../Icon/Icon";

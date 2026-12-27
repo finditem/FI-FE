@@ -60,7 +60,7 @@ const ActivityBottomSheet = ({
         ))}
       </div>
 
-      <Button className="mt-12 w-full" onClick={handleApply}>
+      <Button size="big" className="mt-12 w-full" onClick={handleApply}>
         {t("applyButton")}
       </Button>
     </PopupLayout>

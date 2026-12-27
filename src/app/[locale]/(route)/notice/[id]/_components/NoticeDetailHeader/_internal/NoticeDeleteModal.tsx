@@ -8,7 +8,7 @@ interface NoticeDeleteModalProps {
   postId: number;
 }
 
-const BUTTON_STYLE = "min-h-11 flex-1";
+const BUTTON_STYLE = "flex-1";
 
 const NoticeDeleteModal = ({ isOpen, onClose, postId }: NoticeDeleteModalProps) => {
   const t = useTranslations("NoticePage.deleteModal");
@@ -30,10 +30,10 @@ const NoticeDeleteModal = ({ isOpen, onClose, postId }: NoticeDeleteModalProps) 
         <p className="text-body2-regular text-layout-body-default">{t("description")}</p>
       </div>
       <div className="w-full gap-2 flex-center">
-        <Button variant="outlined" onClick={onClose} className={BUTTON_STYLE}>
+        <Button variant="neutral" onClick={onClose} size="big" className={BUTTON_STYLE}>
           {t("cancel")}
         </Button>
-        <Button onClick={handleDeleteNotice} className={BUTTON_STYLE}>
+        <Button onClick={handleDeleteNotice} size="big" className={BUTTON_STYLE}>
           {t("confirm")}
         </Button>
       </div>

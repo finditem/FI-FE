@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
-import { InquiryTargetType } from "@/types";
+import { InquiryTargetType } from "@finditem/core/api";
 import { Icon, RequiredText, CategoryPopup } from "@/components";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { useTranslations } from "next-intl";
 import useInquiryCategoryOptions from "../../../../_hooks/useInquiryCategoryOptions/useInquiryCategoryOptions";
 
@@ -33,7 +33,7 @@ const InquiryCategoryButton = () => {
     <div className="px-5 py-2">
       <button
         className={cn(
-          "border-transparent flex w-full items-center rounded-full border px-4 py-3 text-start text-body1-regular bg-fill-neutral-subtle-default focus:border-brand-normal-default focus:outline-none disabled:bg-fill-neutral-subtle-pressed",
+          "border-transparent flex h-12 w-full items-center rounded-full border px-4 text-start text-body1-regular bg-fill-neutral-subtle-default focus:border-brand-normal-default focus:outline-none disabled:bg-fill-neutral-subtle-pressed",
           category ? "text-layout-header-default" : "text-layout-body-default"
         )}
         type="button"

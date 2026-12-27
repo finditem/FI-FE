@@ -1,5 +1,5 @@
 import { InfiniteData, QueryClient } from "@tanstack/react-query";
-import type { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
+import type { ApiBaseResponseType } from "@finditem/core/api";
 import type {
   ChatMessageResponse,
   ChatMessage,
@@ -22,17 +22,15 @@ const seedCache = (
   messagesPerPage: ChatMessage[][],
   pageParams: unknown[] = messagesPerPage.map((_, i) => (i === 0 ? undefined : i))
 ) => {
-  const pages = messagesPerPage.map(
-    (messages): ApiBaseResponseType<ChatMessageResponse> => ({
-      isSuccess: true,
-      code: "COMMON200",
-      message: "성공",
-      result: {
-        messages,
-        nextCursor: null,
-      },
-    })
-  );
+  const pages = messagesPerPage.map((messages): ApiBaseResponseType<ChatMessageResponse> => ({
+    isSuccess: true,
+    code: "COMMON200",
+    message: "성공",
+    result: {
+      messages,
+      nextCursor: null,
+    },
+  }));
 
   queryClient.setQueryData<InfiniteData<ApiBaseResponseType<ChatMessageResponse>>>(
     ["chatMessages", ROOM_ID],

@@ -2,8 +2,8 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Icon, BaseNaverMap } from "@/components";
 import type { PostType } from "@/types";
-import { cn } from "@/utils";
-import { parseDateString } from "@/utils/formatDate/parseDateString/parseDateString";
+import { cn } from "@finditem/core/utils";
+import { parseDateString } from "@finditem/core/utils";
 
 type MapData = {
   address: string;

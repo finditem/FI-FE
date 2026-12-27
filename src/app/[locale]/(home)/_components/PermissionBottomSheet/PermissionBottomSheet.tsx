@@ -110,7 +110,7 @@ const DetailPermissionSheet = ({ isOpen, onClose, state }: DetailPermissionSheet
       </div>
 
       <div className="w-full gap-3 flex-col-center">
-        <Button className="w-full" onClick={handleRequestPermission}>
+        <Button size="big" className="w-full" onClick={handleRequestPermission}>
           {agreeBtnText}
         </Button>
         <button
@@ -182,6 +182,7 @@ const PermissionSheet = ({ isOpen, onClose }: PermissionSheetProps) => {
         </div>
 
         <Button
+          size="big"
           className="w-full"
           onClick={() =>
             setIsDetailPermissionSheet((prev) => ({

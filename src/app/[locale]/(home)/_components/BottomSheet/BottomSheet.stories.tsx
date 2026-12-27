@@ -3,7 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ComponentType } from "react";
 import { Suspense, useEffect } from "react";
 import { ToastProvider } from "@/providers/ToastProviders";
-import { usePermissionStore } from "@/store";
+import { usePermissionStore } from "@finditem/core/store";
 import BottomSheet from "./BottomSheet";
 
 const queryClient = new QueryClient({

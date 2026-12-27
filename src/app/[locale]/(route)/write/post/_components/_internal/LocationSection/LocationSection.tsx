@@ -1,6 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { useWriteStore } from "@/store";
 import { Icon, RequiredText } from "@/components";
 import { trackClickLocation, toItemTypeLabel } from "@/utils/analytics/analytics";

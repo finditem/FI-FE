@@ -2,7 +2,7 @@
 
 import { type ReactNode, useEffect } from "react";
 import { useRouter, usePathname } from "@/i18n/navigation";
-import { useAgreeStore, useAuthStore } from "@/store";
+import { useAgreeStore, useAuthStore } from "@finditem/core/store";
 
 export const TermsProvider = ({ children }: { children: ReactNode }) => {
   const { isLoggedIn, termsAgreed } = useAgreeStore();

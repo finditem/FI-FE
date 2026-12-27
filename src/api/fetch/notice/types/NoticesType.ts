@@ -1,4 +1,4 @@
-import { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
+import { ApiBaseResponseType } from "@finditem/core/api";
 import { NoticeCategory } from "@/types";
 
 /** GET /notices 커서 기반 페이지네이션 응답의 result 필드 */

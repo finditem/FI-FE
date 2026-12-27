@@ -1,13 +1,13 @@
 import { act, renderHook } from "@testing-library/react";
 import { useMainNaverMapStore } from "@/store";
-import { useGeolocationPermissionGranted } from "@/hooks";
+import { useGeolocationPermissionGranted } from "@finditem/core/react";
 import useWatchUserLocation from "./useWatchUserLocation";
 
 jest.mock("@/store", () => ({
   useMainNaverMapStore: jest.fn(),
 }));
 
-jest.mock("@/hooks", () => ({
+jest.mock("@finditem/core/react", () => ({
   useGeolocationPermissionGranted: jest.fn(() => true),
 }));
 

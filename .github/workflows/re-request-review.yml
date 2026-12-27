@@ -10,7 +10,9 @@ permissions:
 
 jobs:
   reRequestReviewers:
-    if: github.event.pull_request.draft == false
+    # Dependabot이 띄운 실행에는 Actions secrets가 전달되지 않아 앱 토큰 생성이 실패하므로 건너뛴다.
+    # Dependabot PR에는 리뷰어가 없어 재요청할 대상도 없다.
+    if: github.event.pull_request.draft == false && github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     steps:
       - name: Create GitHub App token

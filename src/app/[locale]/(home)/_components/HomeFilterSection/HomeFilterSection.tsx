@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useHorizontalDragScroll } from "@/hooks";
+import { useHorizontalDragScroll } from "@finditem/core/react";
 import { Filter } from "@/components";
 import { MapCategory, trackSelectMapCategory } from "@/utils/analytics/analytics";
 import { CATEGORY, FEED_PARAM, FEED_PARAM_VALUE, POST_TYPE } from "../HOME_CONST";

@@ -5,7 +5,7 @@ import { useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import type { ReviewDetailResponse } from "@/api/fetch/review";
 import { Button, Icon, ProfileAvatar } from "@/components";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { formatReviewDateLabel } from "../../_utils/formatReviewDateLabel/formatReviewDateLabel";
 
 interface ReviewLetterDetailProps {
@@ -141,6 +141,7 @@ const ReviewLetterDetail = ({ review }: ReviewLetterDetailProps) => {
       <div className="fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-[764px] border-t border-labelsVibrant-quaternary bg-white px-4 pb-[calc(32px+var(--safe-area-bottom))] pt-3">
         <Button
           variant="auth"
+          size="big"
           disabled={!canMoveToChat}
           onClick={handleMoveToChat}
           className="border border-white shadow-md"

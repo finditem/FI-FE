@@ -7,8 +7,14 @@ jest.mock("next/navigation", () => ({
 }));
 
 jest.mock("@/components/domain", () => ({
-  BaseNaverMap: ({ center, zoom, children }: any) => (
-    <div data-testid="base-naver-map" data-lat={center.lat} data-lng={center.lng} data-zoom={zoom}>
+  BaseNaverMap: ({ center, zoom, draggable = false, children }: any) => (
+    <div
+      data-testid="base-naver-map"
+      data-lat={center.lat}
+      data-lng={center.lng}
+      data-zoom={zoom}
+      data-draggable={draggable}
+    >
       {children}
     </div>
   ),
@@ -70,6 +76,14 @@ describe("PostDetailNaverMap", () => {
     const map = screen.getByTestId("base-naver-map");
     expect(map).toHaveAttribute("data-lat", "37.5565");
     expect(map).toHaveAttribute("data-lng", "126.9239");
+  });
+
+  it("분실 위치가 고정되도록 지도를 드래그할 수 없어야 한다.", () => {
+    mockUseSearchParams.mockReturnValue({ get: () => null });
+
+    render(<PostDetailNaverMap />);
+
+    expect(screen.getByTestId("base-naver-map")).toHaveAttribute("data-draggable", "false");
   });
 
   it("radius 1000일 때 지도 줌 14로 전달되어야 한다.", () => {

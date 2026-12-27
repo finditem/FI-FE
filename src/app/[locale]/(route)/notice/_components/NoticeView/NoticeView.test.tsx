@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import type { NoticeItem } from "@/api/fetch/notice";
 import NoticeView from "./NoticeView";
 import { useGetNotices } from "@/api/fetch/notice";
-import { useInfiniteScroll } from "@/hooks";
+import { useInfiniteScroll } from "@finditem/core/react";
 import { MOCK_NOTICE_ITEM } from "@/mock/data";
 
 const mockNoticeList = jest.fn(({ notices }: { notices: NoticeItem[] }) => (
@@ -17,7 +17,7 @@ jest.mock("@/api/fetch/notice", () => ({
   useGetNotices: jest.fn(),
 }));
 
-jest.mock("@/hooks", () => ({
+jest.mock("@finditem/core/react", () => ({
   useInfiniteScroll: jest.fn(),
 }));
 

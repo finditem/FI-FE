@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useHorizontalDragScroll } from "@/hooks";
+import { useHorizontalDragScroll } from "@finditem/core/react";
 import { Filter } from "@/components";
 import { CATEGORY_OPTIONS } from "@/constants";
 import type { CategoryType, PostType } from "@/types";

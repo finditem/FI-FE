@@ -29,7 +29,7 @@ jest.mock("@/components", () => ({
   InputSearch: () => <input />,
 }));
 
-jest.mock("@/hooks", () => ({
+jest.mock("@finditem/core/react", () => ({
   useInfiniteScroll: () => ({ ref: { current: null } }),
 }));
 

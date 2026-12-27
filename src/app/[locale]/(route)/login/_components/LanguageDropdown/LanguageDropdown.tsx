@@ -6,9 +6,9 @@ import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { reloadWithLocale, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { usePopoverOutsideClose, usePopoverPosition } from "@/hooks";
+import { usePopoverOutsideClose, usePopoverPosition } from "@finditem/core/react";
 import { Icon } from "@/components";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 const LanguageDropdown = () => {
   const [isOpen, setIsOpen] = useState(false);

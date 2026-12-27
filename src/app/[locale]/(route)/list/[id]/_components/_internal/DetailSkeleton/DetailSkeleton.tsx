@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Button, Icon, DetailHeader, HeaderMenu, HeaderShare, HeaderStar } from "@/components";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 interface DetailSkeletonProps {
   isError?: boolean;
@@ -49,8 +49,9 @@ const DetailSkeleton = ({ isError = false }: DetailSkeletonProps) => {
             </div>
           </div>
           <Button
+            size="big"
             className={cn(
-              "min-h-11 w-full cursor-not-allowed rounded-[10px] transition-colors",
+              "w-full cursor-not-allowed rounded-[10px] transition-colors",
               "!bg-fill-brand-strong-default hover:!bg-fill-brand-strong-hover",
               "tablet:w-[247px]"
             )}

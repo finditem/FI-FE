@@ -70,7 +70,7 @@ const PublicCallBottomSheet = ({
             </div>
           </div>
 
-          <Button as="a" href={`tel:${formattedPhone(phoneNumber)}`} className="min-h-11 w-full">
+          <Button as="a" href={`tel:${formattedPhone(phoneNumber)}`} size="big" className="w-full">
             {t("callButton")}
           </Button>
         </div>

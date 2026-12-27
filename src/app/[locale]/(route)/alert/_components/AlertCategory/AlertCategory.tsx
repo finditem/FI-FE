@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useRouter } from "@/i18n/navigation";
 import useAlertCategories from "../../_hooks/useAlertCategories/useAlertCategories";
 import { AlertCategoryKey } from "../../_types/alertKeyType";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 const AlertCategory = () => {
   const router = useRouter();

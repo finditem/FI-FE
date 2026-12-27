@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
 import { useTranslations } from "next-intl";
 import { Icon, RequiredText } from "@/components";
-import { cn, parseYmd } from "@/utils";
-import { parseDateString } from "@/utils/formatDate/parseDateString/parseDateString";
+import { parseYmd } from "@finditem/core/utils";
+import { cn } from "@finditem/core/utils";
+import { parseDateString } from "@finditem/core/utils";
 import { PostWriteFormValues } from "../../../_types/PostWriteType";
 import { formatDateToYmd } from "../../../_utils/formatDateToYmd/formatDateToYmd";
 import DatePickerModal from "./_internal/DatePickerModal/DatePickerModal";
@@ -65,7 +66,7 @@ const DateSection = () => {
         aria-labelledby="date-label date-value"
         className={cn(
           // 날짜가 있으면 아이콘과 글자가 함께 진해집니다. Calendar 아이콘이 currentColor를 따릅니다.
-          "flex h-11 w-full cursor-pointer items-center justify-between rounded-[10px] px-2 text-body1-medium",
+          "flex h-12 w-full cursor-pointer items-center justify-between rounded-[10px] px-2 text-body1-medium",
           "bg-fill-neutral-strong-enteredSelected",
           selectedDate ? "text-labelsVibrant-primary" : "text-neutral-normal-placeholder"
         )}
