@@ -13,7 +13,8 @@ jest.mock("@/i18n/navigation", () => ({
   reloadWithLocale: (...args: unknown[]) => mockReloadWithLocale(...args),
 }));
 
-jest.mock("@/store", () => ({
+jest.mock("@finditem/core/store", () => ({
+  ...jest.requireActual("@finditem/core/store"),
   useAgreeStore: () => ({ termsAgreed: false, isLoggedIn: false, login: jest.fn() }),
 }));
 
@@ -21,8 +22,8 @@ jest.mock("@/api/fetch/user", () => ({
   usePatchKakaoTerms: () => ({ mutate: jest.fn(), isPending: false }),
 }));
 
-jest.mock("@/utils", () => ({
-  ...jest.requireActual("@/utils"),
+jest.mock("@finditem/core/utils", () => ({
+  ...jest.requireActual("@finditem/core/utils"),
   verifyOAuthState: () => true,
 }));
 

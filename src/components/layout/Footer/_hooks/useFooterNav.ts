@@ -7,7 +7,7 @@ import { useHiddenPath } from "@/hooks";
 import { getPathname, usePathname } from "@/i18n/navigation";
 import { FOOTER_LINK, type FooterLinkHref } from "../_constants/CONST_FOOTER";
 import useLoginNoticeTimer from "./useLoginNoticeTimer";
-import { useAuthStore } from "@/store/useAuthStore/useAuthStore";
+import { useAuthStore } from "@finditem/core/store";
 
 type FooterLinkItem = (typeof FOOTER_LINK)[number];
 

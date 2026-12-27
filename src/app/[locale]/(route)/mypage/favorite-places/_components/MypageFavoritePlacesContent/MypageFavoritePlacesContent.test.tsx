@@ -23,7 +23,7 @@ jest.mock("@/context/ToastContext", () => ({
   useToast: () => ({ addToast: jest.fn() }),
 }));
 
-jest.mock("@/hooks", () => ({
+jest.mock("@finditem/core/react", () => ({
   useHorizontalDragScroll: () => ({ ref: { current: null }, onMouseDown: jest.fn() }),
   useInfiniteScroll: () => ({ ref: jest.fn() }),
 }));

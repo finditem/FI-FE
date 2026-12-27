@@ -1,5 +1,5 @@
 import { InfiniteData, keepPreviousData } from "@tanstack/react-query";
-import useAppInfiniteQuery from "@/api/_base/query/useAppInfiniteQuery";
+import { useAppInfiniteQuery } from "@finditem/core/api";
 import { BlockUserItem, BlockUserResponse } from "../types/BlockUserResponse";
 
 export const useGetBlockUser = (size: number = 10) => {

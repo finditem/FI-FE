@@ -88,6 +88,20 @@ const setupInquiryWriteMocks = async (page: Page) => {
   );
 };
 
+/** 제목, 카테고리(이용방법), 본문을 채워 등록할 수 있는 상태로 만듭니다. */
+const fillInquiryForm = async (page: Page) => {
+  await page.getByPlaceholder("문의 제목을 입력해 주세요.").fill(INQUIRY_E2E_TITLE);
+
+  await page.getByRole("button", { name: /카테고리를 선택해주세요/ }).click();
+  await expect(page.getByRole("heading", { name: "카테고리 선택" })).toBeVisible();
+  await page.getByText("이용방법", { exact: true }).click();
+  await page.getByRole("button", { name: "적용하기" }).click();
+
+  await page
+    .getByPlaceholder(/이용하며 느끼신 불편한 점이나 바라는 점을 알려주세요/)
+    .fill(INQUIRY_E2E_CONTENT);
+};
+
 test.describe("1:1 문의 작성 (/inquiry-write)", () => {
   test.describe.configure({ mode: "serial" });
 
@@ -115,16 +129,7 @@ test.describe("1:1 문의 작성 (/inquiry-write)", () => {
     await expect(emailInput).toBeDisabled();
     await expect(emailInput).toHaveValue(MOCK_USERS_ME_NOTICE_HEADER_USER.result.email);
 
-    await page.getByPlaceholder("문의 제목을 입력해 주세요.").fill(INQUIRY_E2E_TITLE);
-
-    await page.getByRole("button", { name: /카테고리를 선택해주세요/ }).click();
-    await expect(page.getByRole("heading", { name: "카테고리 선택" })).toBeVisible();
-    await page.getByText("이용방법", { exact: true }).click();
-    await page.getByRole("button", { name: "적용하기" }).click();
-
-    await page
-      .getByPlaceholder(/이용하며 느끼신 불편한 점이나 바라는 점을 알려주세요/)
-      .fill(INQUIRY_E2E_CONTENT);
+    await fillInquiryForm(page);
 
     const postWait = page.waitForResponse(
       (response) =>
@@ -153,5 +158,39 @@ test.describe("1:1 문의 작성 (/inquiry-write)", () => {
 
     const titleHeading = page.getByRole("heading", { level: 2, name: INQUIRY_E2E_TITLE });
     await expect(titleHeading).toBeVisible({ timeout: 30_000 });
+  });
+
+  test("등록이 실패하면 실패 토스트가 보이고 작성 화면에 머문다", async ({ page }) => {
+    test.setTimeout(90_000);
+    page.setDefaultNavigationTimeout(90_000);
+    await setupInquiryWriteMocks(page);
+    await page.route(
+      (url) => url.pathname.replace(/\/$/, "") === "/api/inquiries",
+      (route) =>
+        route.request().method() === "POST"
+          ? route.fulfill({
+              status: 400,
+              json: { isSuccess: false, code: "COMMON400", message: "잘못된 요청", result: null },
+            })
+          : route.fallback()
+    );
+    await page.goto("/inquiry-write", GOTO_OPTS);
+
+    await expect(page.getByPlaceholder("이메일을 입력해주세요.")).toHaveValue(
+      MOCK_USERS_ME_NOTICE_HEADER_USER.result.email,
+      { timeout: 30_000 }
+    );
+    await fillInquiryForm(page);
+
+    const postRequest = page.waitForRequest(
+      (request) =>
+        request.method() === "POST" &&
+        new URL(request.url()).pathname.replace(/\/$/, "") === "/api/inquiries"
+    );
+    await page.getByRole("button", { name: "문의 등록" }).click();
+
+    expect((await postRequest).postData()).toContain(INQUIRY_E2E_TITLE);
+    await expect(page.getByText("1:1 문의 등록에 실패했어요")).toBeVisible({ timeout: 15_000 });
+    await expect(page).toHaveURL(/\/inquiry-write/);
   });
 });

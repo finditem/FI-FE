@@ -1,11 +1,23 @@
-import { resizeImage } from "@/utils";
+import { resizeImage } from "@finditem/core/utils";
 import { InquiryWriteFormValues } from "../../_types/InquiryWriteFormValues";
 import { useGetUsersMe } from "@/api/fetch/user";
-import { usePostInquiry } from "@/api/fetch/inquiry";
+import { usePostInquiry } from "@finditem/core/api";
+import { useToast } from "@/context/ToastContext";
+import { useRouter } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 
 const useInquiryWrite = () => {
   const { data: user, isSuccess: isUserSuccess } = useGetUsersMe();
-  const { mutate: postInquiry, isPending: isInquiryPending } = usePostInquiry(isUserSuccess);
+  const { addToast } = useToast();
+  const router = useRouter();
+  const t = useTranslations("InquiryWrite");
+  const { mutate: postInquiry, isPending: isInquiryPending } = usePostInquiry({
+    onSuccess: ({ result }) => {
+      addToast(t("submitSuccess"), "success");
+      router.replace(isUserSuccess ? `/mypage/inquiries/${result}` : "/mypage");
+    },
+    onError: () => addToast(t("submitError"), "error"),
+  });
   const userEmail = user?.result?.email ?? "";
 
   const onSubmit = async ({

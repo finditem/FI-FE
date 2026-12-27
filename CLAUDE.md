@@ -77,6 +77,16 @@ CI(`jest.yml`: PR→develop, `playwright.yml`: PR→main/develop)가 PR 시점�
 - `axios` 인스턴스(`authApi`/`publicApi`)나 `useAxios`를 직접 쓰지 않는다. 인터셉터·WebSocket 등 꼭 필요한 예외만 해당 모듈 한정으로 쓰고 리뷰에 근거를 남긴다.
 - 서버 프리패치와 클라이언트 훅의 query key를 일치시켜 hydration 후 캐시를 재사용한다. 공통 응답 래퍼는 `ApiBaseResponseType<T>`.
 
+## 공유 패키지(@finditem/core)
+
+FI-FE와 FI-FE-PC가 똑같이 쓰는 로직은 공유 패키지 `@finditem/core`(FI-FE-CORE 리포)로 옮기는 중이다. core 쪽 작업 방법은 FI-FE-CORE 리포의 `docs/guide.md`에 있다.
+
+- `@finditem/core`에서 가져온 코드의 동작을 바꿔야 하면 FI-FE에서 복사하거나 감싸서 우회하지 않는다. FI-FE-CORE 리포에서 PR로 고친다.
+- 새로 만드는 로직이 두 앱에서 똑같이 동작하고 화면에 기대지 않으면(API 훅과 타입, 인증, 공용 저장소, 순수 함수, 범용 훅) 처음부터 core에 만든다. 화면, 문구(next-intl), 라우트, 화면 반응(토스트, 화면 이동)에 기대는 코드는 앱에 둔다. core에는 next-intl과 FI-FE 내부 경로(`@/...`)가 없어서 이런 코드를 옮기면 빌드가 깨진다.
+- core와 FI-FE를 함께 고칠 때는 core PR을 먼저 머지하고, 배포된 버전을 FI-FE에서 정확한 버전으로 설치(`npm i -E @finditem/core@<버전>`)한 뒤 FI-FE PR을 올린다. FI-FE PR 본문에는 core PR 링크를 넣는다. `linked-core-pr` 검사가 그 core PR이 머지됐는지 확인한다.
+- 로컬에서 두 리포를 함께 확인할 때는 yalc로 연결하고, PR을 올리기 전에 `npx yalc remove @finditem/core`로 되돌린다.
+- 전환 기간에는 core로 옮기는 FI-FE PR의 base가 develop이 아니라 `refactor/core-migration`이다.
+
 ## 코드 컨벤션
 
 - 상수 분리: 여러 곳에서 참조하도록 export하는 대문자 상수는 컴포넌트·훅 안에 인라인하지 않고 별도 상수 파일 또는 타입 파일로 분리한다.

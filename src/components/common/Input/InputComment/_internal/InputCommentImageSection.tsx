@@ -1,6 +1,6 @@
 "use client";
 
-import { useObjectURLs, useHorizontalDragScroll } from "@/hooks";
+import { useObjectURLs, useHorizontalDragScroll } from "@finditem/core/react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components/common";

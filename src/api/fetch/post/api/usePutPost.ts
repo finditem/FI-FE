@@ -1,8 +1,7 @@
 "use client";
 
 import { AxiosError } from "axios";
-import useAppMutation from "@/api/_base/query/useAppMutation";
-import { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
+import { useAppMutation, ApiBaseResponseType } from "@finditem/core/api";
 import { PostPostsWriteResponse } from "../types/PostWriteType";
 import {
   PostEditLimitErrorResult,

@@ -1,5 +1,6 @@
-import { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
-import { NotificationType, ReferenceType } from "./notificationSSETypes";
+import { ApiBaseResponseType } from "@finditem/core/api";
+import type { NotificationType } from "@finditem/core/store";
+import { ReferenceType } from "./notificationSSETypes";
 
 export interface NotificationListItem {
   notificationId: number;

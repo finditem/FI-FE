@@ -1,4 +1,4 @@
-import { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
+import { ApiBaseResponseType } from "@finditem/core/api";
 
 export interface PostDeleteDetailResponse extends ApiBaseResponseType<PostDeleteDetailResult> {}
 

@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { formatMetadataKeyword } from "@/utils";
+import { formatMetadataKeyword } from "@finditem/core/utils";
 import { PublicDataSearchContent, PublicDataSearchDetailHeader } from "./_components";
 
 interface PageProps {

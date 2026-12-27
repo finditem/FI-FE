@@ -1,5 +1,4 @@
-import useAppQuery from "@/api/_base/query/useAppQuery";
-import { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
+import { useAppQuery, ApiBaseResponseType } from "@finditem/core/api";
 import { AxiosError } from "axios";
 
 export const useApiCheckNickname = (nickname: string) => {

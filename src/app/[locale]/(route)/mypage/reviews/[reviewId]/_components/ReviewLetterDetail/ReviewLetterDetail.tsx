@@ -5,7 +5,7 @@ import { useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import type { ReviewDetailResponse } from "@/api/fetch/review";
 import { Button, Icon, ProfileAvatar } from "@/components";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { formatReviewDateLabel } from "../../_utils/formatReviewDateLabel/formatReviewDateLabel";
 
 interface ReviewLetterDetailProps {

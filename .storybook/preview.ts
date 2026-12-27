@@ -2,6 +2,7 @@ import type { Preview } from "@storybook/nextjs";
 import React from "react";
 import { NextIntlClientProvider } from "next-intl";
 import "../src/app/globals.css";
+import "../src/core.config";
 import koMessages from "../src/messages/ko.json";
 
 const preview: Preview = {

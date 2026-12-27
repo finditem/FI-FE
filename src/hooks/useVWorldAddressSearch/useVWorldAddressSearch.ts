@@ -28,7 +28,9 @@ interface VWorldSearchResponse {
  * @param query - 검색어
  * @param delay - 디바운스 시간 (단위: ms, default: 300)
  *
- * @returns TanStack Query 결과 객체 (`data`: `VWorldAddressItem[]`)
+ * @returns TanStack Query 결과 객체 (`data`: `VWorldAddressItem[]`)와 `isDebouncing`.
+ * `isDebouncing`이 `true`인 동안 `data`는 이전 검색어의 결과이므로, 결과가 지금 검색어의 것인지
+ * 따져야 할 때는 이 값과 `isPlaceholderData`를 함께 확인합니다.
  *
  * @author jikwon
  */
@@ -53,7 +55,7 @@ const useVWorldAddressSearch = (query: string, delay = 300) => {
     };
   }, [query, delay]);
 
-  return useQuery({
+  const result = useQuery({
     queryKey: ["vworldSearch", debouncedQuery],
     queryFn: async () => {
       const q = debouncedQuery.trim();
@@ -73,6 +75,8 @@ const useVWorldAddressSearch = (query: string, delay = 300) => {
     staleTime: 1000 * 60 * 5,
     placeholderData: keepPreviousData,
   });
+
+  return { ...result, isDebouncing: query !== debouncedQuery };
 };
 
 export default useVWorldAddressSearch;

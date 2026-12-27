@@ -5,7 +5,7 @@ import { useGetPosts } from "@/api/fetch/post";
 import { FilterSection, Tab } from "@/components";
 import { ItemStatus } from "@/types";
 import { ErrorBoundary } from "@/app/ErrorBoundary";
-import { useInfiniteScroll } from "@/hooks/useInfiniteScroll/useInfiniteScroll";
+import { useInfiniteScroll } from "@finditem/core/react";
 import { useFilterParams } from "@/hooks";
 import { DefaultList } from "../_internal";
 import useTabs from "../../_hooks/useTabs/useTabs";

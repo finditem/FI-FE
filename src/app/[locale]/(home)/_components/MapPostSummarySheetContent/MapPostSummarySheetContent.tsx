@@ -7,7 +7,7 @@ import { MARKER_ID } from "../HOME_CONST";
 import SearchLoading from "../SearchLoading/SearchLoading";
 import MainSearchEmpty from "../MainSearchEmpty/MainSearchEmpty";
 import HomeFilterSection from "../HomeFilterSection/HomeFilterSection";
-import { useInfiniteScroll } from "@/hooks";
+import { useInfiniteScroll } from "@finditem/core/react";
 
 const MapPostSummarySheetContent = () => {
   const searchParams = useSearchParams();

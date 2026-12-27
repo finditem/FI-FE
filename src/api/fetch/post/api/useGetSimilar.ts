@@ -1,5 +1,5 @@
 import { GetSimilarResponse } from "../types/SimilarType";
-import useAppQuery from "@/api/_base/query/useAppQuery";
+import { useAppQuery } from "@finditem/core/api";
 
 export const useGetSimilar = ({ postId }: { postId: number }) => {
   return useAppQuery<GetSimilarResponse>(

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { getTranslations } from "next-intl/server";
-import { formatMetadataAddress } from "@/utils";
+import { formatMetadataAddress } from "@finditem/core/utils";
 import { buildDetailMetadata } from "@/utils/buildDetailMetadata/buildDetailMetadata";
-import { hasValidToken } from "@/utils/hasValidToken/hasValidToken";
+import { hasValidToken } from "@finditem/core/next";
 import ClientDetail from "./_components/ClientDetail/ClientDetail";
 import { getPostDetailOnServer } from "./_utils/getPostDetailOnServer/getPostDetailOnServer";
 

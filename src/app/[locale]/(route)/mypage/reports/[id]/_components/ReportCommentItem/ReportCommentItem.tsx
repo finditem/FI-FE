@@ -3,7 +3,7 @@
 import { ReportByIdType } from "@/api/fetch/report";
 import { Chip, ProfileAvatar } from "@/components";
 import { useFormatDate } from "@/hooks";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 

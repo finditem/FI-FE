@@ -1,5 +1,4 @@
-import useAppQuery from "@/api/_base/query/useAppQuery";
-import { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
+import { useAppQuery, ApiBaseResponseType } from "@finditem/core/api";
 import { GetReportsByIdResponseType } from "../types/GetReportsByIdResponseType";
 
 export const useGetReportById = ({ reportId }: { reportId: number }) => {

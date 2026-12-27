@@ -1,5 +1,5 @@
 import { InfiniteData } from "@tanstack/react-query";
-import useAppInfiniteQuery from "@/api/_base/query/useAppInfiniteQuery";
+import { useAppInfiniteQuery } from "@finditem/core/api";
 import { NotificationListResponse, NotificationListItem } from "../types/notificationListType";
 import { useSearchParams } from "next/navigation";
 

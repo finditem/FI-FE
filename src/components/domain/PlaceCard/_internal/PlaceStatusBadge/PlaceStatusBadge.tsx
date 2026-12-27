@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import type { PlaceOperationStatus } from "@/api/fetch/mapController";
 
 interface PlaceStatusBadgeProps {

@@ -80,12 +80,13 @@ jest.mock("@/api/fetch/chatRoom", () => {
   };
 });
 
-jest.mock("@/api/_base/query/useAppMutation", () => {
-  return jest.fn(() => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
+  useAppMutation: jest.fn(() => ({
     mutate: jest.fn(),
     isSuccess: true,
-  }));
-});
+  })),
+}));
 
 import { useSearchParams } from "next/navigation";
 

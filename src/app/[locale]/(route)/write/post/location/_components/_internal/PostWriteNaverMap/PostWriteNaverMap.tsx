@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { BaseNaverMap } from "@/components";
 import { Radius } from "@/types";
-import { getMapZoomByRadius } from "@/utils";
+import { getMapZoomByRadius } from "@finditem/core/utils";
 
 interface PostWriteNaverMapProps {
   lat: number;

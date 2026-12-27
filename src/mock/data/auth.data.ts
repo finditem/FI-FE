@@ -1,5 +1,4 @@
-import type { GetUsersMeResponse } from "@/api/fetch/user/types/UserMeType";
-import type { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
+import type { GetUsersMeResponse, ApiBaseResponseType } from "@finditem/core/api";
 import type { ApiSignUpType } from "@/api/fetch/auth/types/ApiSingUpType";
 import type { SignUpResponseType } from "@/api/fetch/auth/types/SignUpResponseType";
 

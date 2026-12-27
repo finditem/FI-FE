@@ -16,7 +16,7 @@ import { ErrorBoundary } from "@/app/ErrorBoundary";
 import { MapErrorState, MapLoadingState } from "./_internal";
 import { MAP_MARKER_ICON } from "./_internal/MAP_MARKER_ICON";
 import { GetMarkerData, PlaceMarker } from "@/api/fetch/mapController";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 /**
  * 네이버 지도를 사용하는 모든 화면의 기반이 되는 Base 컴포넌트입니다.

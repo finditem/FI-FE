@@ -10,7 +10,7 @@ type PostDetailOnServerResult =
  * @remarks
  * - 결과는 React Query 캐시에 넣지 않고 props로만 내립니다. 캐시를 하이드레이트하면 로그인 흐름의
  *   캐시 비움과 맞물려 상세 트리가 흔들렸기 때문에(PR #1397), 본문 렌더와 클라이언트 쿼리를 분리했습니다.
- *   같은 이유로 `useServerPrefetchQuery` 대신 네이티브 fetch를 씁니다.
+ *   같은 이유로 캐시를 채우는 서버 프리패치 대신 네이티브 fetch를 씁니다.
  * - 쿠키 없이 호출하므로 `isMine`, `favoriteStatus` 같은 사용자별 값은 비어 있습니다. 개인화 값은
  *   클라이언트의 `useGetDetailPost` 결과로 교정해야 합니다.
  * - 백엔드가 404를 줄 때만 `notFound`로 봅니다. 서버 오류나 네트워크 실패는 `unavailable`로 돌려,

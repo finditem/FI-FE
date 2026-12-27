@@ -9,7 +9,7 @@ import type {
   NearbyPostFilter as NearbyPostFilterValue,
   PlaceType,
 } from "@/api/fetch/mapController";
-import { getDistanceMeters } from "@/utils";
+import { getDistanceMeters } from "@finditem/core/utils";
 import { PLACE_RADIUS_M } from "../HOME_CONST";
 import type { PlaceDetailTab } from "../../_types/PlaceDetailTab";
 import PlaceDetailTabs from "./_internal/PlaceDetailTabs/PlaceDetailTabs";

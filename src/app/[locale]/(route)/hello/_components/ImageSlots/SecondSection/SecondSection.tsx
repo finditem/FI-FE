@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import "./SecondSection.css";
 import { IMAGES } from "./SECOND_SECTION_IMAGES";
 import { useInView } from "../../../_hooks/useInView/useInView";

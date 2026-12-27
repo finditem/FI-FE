@@ -1,10 +1,9 @@
 import { MypagePostsResponseType } from "../types/MypagePostsResponseType";
-import { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
+import { ApiBaseResponseType, useAppInfiniteQuery } from "@finditem/core/api";
+import { useAuthStore } from "@finditem/core/store";
 import { CategoryType, PostType } from "@/types";
-import useAppInfiniteQuery from "@/api/_base/query/useAppInfiniteQuery";
 import { PostItem } from "../../post";
 import { InfiniteData, keepPreviousData } from "@tanstack/react-query";
-import { useAuthStore } from "@/store";
 import { SortFilterValue } from "@/components";
 
 interface useGetUserMeFavoritesProps {

@@ -1,7 +1,7 @@
 import { ButtonHTMLAttributes } from "react";
 import { SIZES } from "./constantKebabMenuButton";
 import Icon from "../../Icon/Icon";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 /**
  * 케밥 메뉴를 열거나 옵션을 띄울 때 쓰는 트리거 버튼입니다.

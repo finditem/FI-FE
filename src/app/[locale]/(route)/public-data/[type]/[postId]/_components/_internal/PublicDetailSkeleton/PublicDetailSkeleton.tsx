@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Button, Icon, DetailHeader, HeaderShare } from "@/components";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 interface PublicDetailSkeletonProps {
   isError?: boolean;

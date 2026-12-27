@@ -1,5 +1,4 @@
-import { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
-import { UserType } from "@/types";
+import { ApiBaseResponseType, type UserType } from "@finditem/core/api";
 
 export interface PatchUsersMeResponse extends ApiBaseResponseType<PatchUserMeType> {}
 

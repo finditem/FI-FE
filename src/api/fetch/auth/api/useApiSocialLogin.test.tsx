@@ -2,9 +2,8 @@ import { act, renderHook } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AxiosHeaders } from "axios";
 import { useApiSocialLogin } from "./useApiSocialLogin";
-import authApi from "@/api/_base/axios/authApi";
-import { startClientSession } from "@/api/_base/auth/authSession";
-import { useAuthStore } from "@/store/useAuthStore/useAuthStore";
+import { authApi, startClientSession } from "@finditem/core/api";
+import { useAuthStore } from "@finditem/core/store";
 import useFooterNav from "@/components/layout/Footer/_hooks/useFooterNav";
 import {
   MOCK_AUTH_SOCIAL_REQUEST,

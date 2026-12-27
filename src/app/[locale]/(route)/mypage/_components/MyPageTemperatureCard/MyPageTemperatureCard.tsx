@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import {
   FIRST_TEMPERATURE,
   MAX_TEMPERATURE,

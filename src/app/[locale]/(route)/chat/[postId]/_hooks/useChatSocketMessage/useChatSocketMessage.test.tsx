@@ -1,7 +1,7 @@
 import { renderHook } from "@testing-library/react";
 import { InfiniteData, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { WebSocketChatMessage } from "@/api/fetch/chatRoom/types/ChatRoomResponse";
-import type { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
+import type { ApiBaseResponseType } from "@finditem/core/api";
 import type { ChatMessageResponse } from "@/api/fetch/chatMessage/types/ChatMessageResponse";
 import type { ChatMessage } from "@/api/fetch/chatMessage/types/ChatMessageResponse";
 import {

@@ -1,9 +1,11 @@
-import { USERS_ME_QUERY_KEY } from "@/constants/USER_QUERY_KEYS";
-import useAppQuery from "@/api/_base/query/useAppQuery";
-import type { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
-import type { GetUsersMeResponse } from "../types/UserMeType";
+import {
+  USERS_ME_QUERY_KEY,
+  useAppQuery,
+  type ApiBaseResponseType,
+  type GetUsersMeResponse,
+} from "@finditem/core/api";
+import { useAuthStore } from "@finditem/core/store";
 import type { AxiosError } from "axios";
-import { useAuthStore } from "@/store/useAuthStore/useAuthStore";
 
 /**
  * 현재 세션의 사용자 정보를 조회합니다.

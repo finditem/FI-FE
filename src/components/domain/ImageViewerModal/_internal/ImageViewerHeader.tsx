@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components/common";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { downloadImage } from "../_utils/imageViewer";
 import type { Swiper as SwiperType } from "swiper";
 import { RefObject } from "react";

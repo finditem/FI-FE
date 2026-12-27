@@ -3,11 +3,7 @@ import { useTranslations } from "next-intl";
 import { useToast } from "@/context/ToastContext";
 import { useRouter } from "@/i18n/navigation";
 import { useApiLogout } from "@/api/fetch/auth";
-import {
-  expireSession,
-  isAuthenticationError,
-  resetClientSession,
-} from "@/api/_base/auth/authSession";
+import { expireSession, isAuthenticationError, resetClientSession } from "@finditem/core/api";
 import { unsubscribeWebPushBeforeLogout } from "./_internal/unsubscribeWebPushBeforeLogout/unsubscribeWebPushBeforeLogout";
 
 /**

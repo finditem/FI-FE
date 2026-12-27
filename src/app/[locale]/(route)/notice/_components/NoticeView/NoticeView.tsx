@@ -2,7 +2,7 @@
 
 import NoticeList from "../NoticeList/NoticeList";
 import { useGetNotices } from "@/api/fetch/notice";
-import { useInfiniteScroll } from "@/hooks";
+import { useInfiniteScroll } from "@finditem/core/react";
 import { Suspense } from "react";
 import NoticeListSkeleton from "./_internal/NoticeListSkeleton";
 
