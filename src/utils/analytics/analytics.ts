@@ -180,8 +180,19 @@ export type PoliceShortcutLocation = "home";
 export const trackClick112LostItem = (location: PoliceShortcutLocation) =>
   trackingEvent("click_112_lost_item", { location });
 
-/** 회원가입을 최종 완료했을 때 호출합니다. */
-export const trackSignUp = () => trackingEvent("sign_up");
+/** 가입 방식. 이메일 가입은 `email`, 소셜 가입은 로그인한 제공자입니다. */
+export type SignUpMethod = "email" | "kakao" | "apple";
+
+/**
+ * 회원가입을 최종 완료했을 때 호출합니다.
+ * @remarks
+ * - GA4 권장 이벤트 규격(sign_up 이벤트명 및 method 파라미터명)을 준수합니다.
+ * - 소셜 가입은 별도 가입 화면이 없어 신규 가입자가 약관 동의를 마친 시점에 호출합니다.
+ * - 호출 직후 화면이 이동하므로 전송이 끊기지 않도록 transport_type을 beacon으로 지정합니다.
+ * @param method - 가입 방식
+ */
+export const trackSignUp = (method: SignUpMethod) =>
+  trackingEvent("sign_up", { method, transport_type: "beacon" });
 
 /** 회원가입 폼으로 진입하는 링크/버튼을 클릭했을 때 호출합니다. */
 export const trackClickSignupStart = () => trackingEvent("click_signup_start");
