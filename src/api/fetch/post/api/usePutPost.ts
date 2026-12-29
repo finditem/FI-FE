@@ -1,53 +1,49 @@
 "use client";
 
 import { AxiosError } from "axios";
-import { useAppMutation, ApiBaseResponseType } from "@finditem/core/api";
+import { useAppMutation, ApiBaseResponseType, AppMutationOptions } from "@finditem/core/api";
 import { PostPostsWriteResponse } from "../types/PostWriteType";
-import {
-  PostEditLimitErrorResult,
-  POST_EDIT_LIMIT_COUNT,
-  POST_EDIT_RATE_LIMIT_CODE,
-} from "../types/PostEditLimitType";
-import { useToast } from "@/context/ToastContext";
-import { useRouter } from "@/i18n/navigation";
+import { PostEditLimitErrorResult } from "../types/PostEditLimitType";
 import { useQueryClient } from "@tanstack/react-query";
-import { useTranslations } from "next-intl";
 
-interface UsePutPostOptions {
-  /** 1분 내 수정 횟수 제한에 걸렸을 때 해제 시각(ISO 8601)과 함께 호출된다. */
-  onEditLimitExceeded?: (unlockAt: string) => void;
-}
+type PutPostError = AxiosError<ApiBaseResponseType<PostEditLimitErrorResult | null>>;
 
-export const usePutPost = (postId: number, options?: UsePutPostOptions) => {
-  const { addToast } = useToast();
-  const router = useRouter();
+/**
+ * 게시글을 수정합니다. 수정에 성공하면 그 게시글의 상세와 번역, 게시글 목록 캐시를 무효화합니다.
+ *
+ * @remarks
+ * 토스트와 화면 이동 같은 화면 반응은 이 훅에서 하지 않습니다. 쓰는 쪽이 `options`로 넘깁니다.
+ * 1분 내 수정 횟수 제한에 걸리면 에러 코드가 `POST_EDIT_RATE_LIMIT_CODE`이고, 남은 시간은 `result.retryAfterSeconds`에 있습니다.
+ *
+ * @param postId - 수정할 게시글의 id
+ * @param options - 수정 결과에 따라 실행할 화면 반응(`onSuccess`, `onError`, `onSettled`)
+ *
+ * @example
+ * ```tsx
+ * const { mutateAsync } = usePutPost(postId, {
+ *   onSuccess: ({ result }) => router.replace(`/list/${result.id}`),
+ * });
+ * ```
+ */
+export const usePutPost = (
+  postId: number,
+  options?: AppMutationOptions<FormData, PostPostsWriteResponse, PutPostError>
+) => {
   const queryClient = useQueryClient();
-  const t = useTranslations("usePutPost");
 
-  return useAppMutation<
-    FormData,
-    PostPostsWriteResponse,
-    AxiosError<ApiBaseResponseType<PostEditLimitErrorResult | null>>
-  >("auth", `/posts/${postId}`, "put", {
-    onSuccess: async (data) => {
-      Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["post-detail", postId] }),
-        queryClient.invalidateQueries({ queryKey: ["post-translation", postId] }),
-        queryClient.invalidateQueries({ queryKey: ["posts"] }),
-        queryClient.invalidateQueries({ queryKey: ["/users/me/posts"] }),
-      ]);
-      addToast(t("updateSuccess"), "success");
-      router.replace(`/list/${data.result.id}`);
-    },
-    onError: (error) => {
-      if (error.response?.data.code === POST_EDIT_RATE_LIMIT_CODE) {
-        const retryAfterSeconds = error.response.data.result?.retryAfterSeconds ?? 0;
-        const unlockAt = new Date(Date.now() + retryAfterSeconds * 1000).toISOString();
-        options?.onEditLimitExceeded?.(unlockAt);
-        addToast(t("limitExceededToast", { count: POST_EDIT_LIMIT_COUNT }), "warning");
-        return;
-      }
-      addToast(t("updateError"), "error");
-    },
-  });
+  return useAppMutation<FormData, PostPostsWriteResponse, PutPostError>(
+    "auth",
+    `/posts/${postId}`,
+    "put",
+    {
+      ...options,
+      onSuccess: (...args) => {
+        queryClient.invalidateQueries({ queryKey: ["post-detail", postId] });
+        queryClient.invalidateQueries({ queryKey: ["post-translation", postId] });
+        queryClient.invalidateQueries({ queryKey: ["posts"] });
+        queryClient.invalidateQueries({ queryKey: ["/users/me/posts"] });
+        return options?.onSuccess?.(...args);
+      },
+    }
+  );
 };

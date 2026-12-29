@@ -1,7 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { useToast } from "@/context/ToastContext";
-import { useTranslations } from "next-intl";
-import { useAppMutation } from "@finditem/core/api";
+import { useAppMutation, AppMutationOptions } from "@finditem/core/api";
 import {
   PostFavoritesWriteRequestBody,
   PostFavoritesWriteResponse,
@@ -12,10 +10,28 @@ type FavoriteOptimisticContext = {
   previous?: GetDetailPostResponse;
 };
 
-export const usePostFavorites = (id: number) => {
-  const { addToast } = useToast();
+/**
+ * 게시글 즐겨찾기를 등록합니다. 응답을 기다리지 않고 상세 캐시를 먼저 바꾸고, 실패하면 되돌립니다.
+ *
+ * @remarks
+ * 토스트 같은 화면 반응은 이 훅에서 하지 않습니다. 쓰는 쪽이 `options`로 넘깁니다.
+ * 캐시 무효화와 복구가 먼저 실행되고, 이어서 `options`의 콜백이 같은 인자로 호출됩니다.
+ *
+ * @param id - 즐겨찾기를 등록할 게시글의 id
+ * @param options - 등록 결과에 따라 실행할 화면 반응(`onSuccess`, `onError`, `onSettled`)
+ *
+ * @example
+ * ```tsx
+ * const { mutate } = usePostFavorites(postId, {
+ *   onError: () => addToast(t("addError"), "error"),
+ * });
+ * ```
+ */
+export const usePostFavorites = (
+  id: number,
+  options?: AppMutationOptions<PostFavoritesWriteRequestBody, PostFavoritesWriteResponse>
+) => {
   const queryClient = useQueryClient();
-  const t = useTranslations("usePostFavorites");
   const queryKey = ["post-detail", id] as const;
 
   return useAppMutation<PostFavoritesWriteRequestBody, PostFavoritesWriteResponse>(
@@ -45,24 +61,25 @@ export const usePostFavorites = (id: number) => {
 
         return { previous };
       },
-      onSuccess: async () => {
+      onSuccess: async (...args) => {
         await Promise.all([
           queryClient.invalidateQueries({ queryKey: ["/users/me/favorites"] }),
           queryClient.invalidateQueries({ queryKey: ["posts"] }),
         ]);
-        addToast(t("addSuccess"), "success");
+        await options?.onSuccess?.(...args);
       },
-      onError: (_error, _variables, context) => {
-        const typedContext = context as FavoriteOptimisticContext | undefined;
+      onError: (...args) => {
+        const typedContext = args[2] as FavoriteOptimisticContext | undefined;
 
         if (typedContext?.previous) {
           queryClient.setQueryData(queryKey, typedContext.previous);
         }
 
-        addToast(t("addError"), "error");
+        return options?.onError?.(...args);
       },
-      onSettled: () => {
+      onSettled: (...args) => {
         queryClient.invalidateQueries({ queryKey });
+        return options?.onSettled?.(...args);
       },
     }
   );

@@ -1,5 +1,8 @@
 import { useEffect } from "react";
 import { UseFormReturn } from "react-hook-form";
+import { useTranslations } from "next-intl";
+import { useRouter } from "@/i18n/navigation";
+import { useToast } from "@/context/ToastContext";
 import { useWriteStore } from "@/store";
 import {
   PostWriteFormValues,
@@ -7,6 +10,10 @@ import {
   postWriteSubmitSchema,
 } from "../../_types/PostWriteType";
 import { usePutPost } from "@/api/fetch/post";
+import {
+  POST_EDIT_LIMIT_COUNT,
+  POST_EDIT_RATE_LIMIT_CODE,
+} from "@/api/fetch/post/types/PostEditLimitType";
 import { PutPostEditRequest } from "@/api/fetch/post/types/PutPostEditType";
 import { resizeImage } from "@finditem/core/utils";
 import { buildPostDateTime } from "../../_utils/buildPostDateTime/buildPostDateTime";
@@ -14,11 +21,15 @@ import { buildPostDateTime } from "../../_utils/buildPostDateTime/buildPostDateT
 interface UsePostEditSubmitProps {
   postId: number;
   methods: UseFormReturn<PostWriteFormValues>;
+  /** 1분 내 수정 횟수 제한에 걸렸을 때 해제 시각(ISO 8601)과 함께 호출된다. */
   onEditLimitExceeded?: (unlockAt: string) => void;
 }
 
 const usePostEditSubmit = ({ postId, methods, onEditLimitExceeded }: UsePostEditSubmitProps) => {
   const { lat, lng, fullAddress, radius, postType, clearLocation } = useWriteStore();
+  const { addToast } = useToast();
+  const router = useRouter();
+  const t = useTranslations("usePutPost");
 
   const getSubmitValues = (values: PostWriteFormValues) =>
     postWriteSubmitSchema.safeParse({
@@ -43,7 +54,20 @@ const usePostEditSubmit = ({ postId, methods, onEditLimitExceeded }: UsePostEdit
   };
 
   const { mutateAsync: putPost, isPending: isPosting } = usePutPost(postId, {
-    onEditLimitExceeded,
+    onSuccess: ({ result }) => {
+      addToast(t("updateSuccess"), "success");
+      router.replace(`/list/${result.id}`);
+    },
+    onError: (error) => {
+      if (error.response?.data.code === POST_EDIT_RATE_LIMIT_CODE) {
+        const retryAfterSeconds = error.response.data.result?.retryAfterSeconds ?? 0;
+        const unlockAt = new Date(Date.now() + retryAfterSeconds * 1000).toISOString();
+        onEditLimitExceeded?.(unlockAt);
+        addToast(t("limitExceededToast", { count: POST_EDIT_LIMIT_COUNT }), "warning");
+        return;
+      }
+      addToast(t("updateError"), "error");
+    },
   });
 
   const toFormData = async (values: PostWriteSubmitValues): Promise<FormData> => {

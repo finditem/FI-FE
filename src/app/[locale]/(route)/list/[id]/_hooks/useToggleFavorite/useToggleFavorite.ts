@@ -1,7 +1,9 @@
 import { useMemo } from "react";
+import { useTranslations } from "next-intl";
 import { throttle } from "es-toolkit/compat";
 import { useGetUsersMe } from "@/api/fetch/user";
 import { useDeletePostFavorites, usePostFavorites } from "@/api/fetch/post";
+import { useToast } from "@/context/ToastContext";
 
 interface ToggleFavoriteProps {
   postId: number;
@@ -9,8 +11,17 @@ interface ToggleFavoriteProps {
 }
 
 export const useToggleFavorite = ({ postId, openGuestModal }: ToggleFavoriteProps) => {
-  const { mutate: postFavorite, isPending: postPending } = usePostFavorites(postId);
-  const { mutate: deleteFavorite, isPending: deletePending } = useDeletePostFavorites(postId);
+  const { addToast } = useToast();
+  const tAdd = useTranslations("usePostFavorites");
+  const tRemove = useTranslations("useDeletePostFavorites");
+  const { mutate: postFavorite, isPending: postPending } = usePostFavorites(postId, {
+    onSuccess: () => addToast(tAdd("addSuccess"), "success"),
+    onError: () => addToast(tAdd("addError"), "error"),
+  });
+  const { mutate: deleteFavorite, isPending: deletePending } = useDeletePostFavorites(postId, {
+    onSuccess: () => addToast(tRemove("removeSuccess"), "success"),
+    onError: () => addToast(tRemove("removeError"), "error"),
+  });
   const { data: me } = useGetUsersMe();
 
   const toggleFavorite = useMemo(
