@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Icon } from "@/components";
 import GuestLoginModal from "@/components/domain/GuestLoginModal/GuestLoginModal";
-import { PostDetailData } from "@/api/fetch/post";
+import { PostDetailData } from "@finditem/core/api";
 import { formatViewCount } from "@finditem/core/utils";
 import PostChipSection from "../PostChipSection/PostChipSection";
 import { useToggleFavorite } from "../../../_hooks/useToggleFavorite/useToggleFavorite";

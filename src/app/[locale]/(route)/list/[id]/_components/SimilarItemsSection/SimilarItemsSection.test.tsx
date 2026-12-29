@@ -1,9 +1,10 @@
 import { render, screen } from "@testing-library/react";
 import SimilarItemsSection from "./SimilarItemsSection";
-import { useGetSimilar } from "@/api/fetch/post";
+import { useGetSimilar } from "@finditem/core/api";
 import { MOCK_SIMILAR_POST_ITEMS } from "@/mock/data";
 
-jest.mock("@/api/fetch/post", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   useGetSimilar: jest.fn(),
 }));
 

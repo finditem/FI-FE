@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { PostListItem, LoadingState } from "@/components";
-import { PostItem } from "@/api/fetch/post";
+import { PostItem } from "@finditem/core/api";
 import PostSearchEmpty from "../PostSearchEmpty/PostSearchEmpty";
 
 const PostSearchView = ({ data, keyword }: { data: PostItem[]; keyword: string }) => {

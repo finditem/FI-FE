@@ -24,7 +24,8 @@ jest.mock("@/components/common", () => ({
 
 // roomId가 없는 경로(게시글 상세)에서만 쓰이는 게시글 상태 변경 mutation.
 const mutatePutStatus = jest.fn();
-jest.mock("@/api/fetch/post", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   usePutPostStatus: () => ({ mutate: mutatePutStatus, isPending: false }),
 }));
 

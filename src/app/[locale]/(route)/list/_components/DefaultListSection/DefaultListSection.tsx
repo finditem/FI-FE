@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useGetPosts } from "@/api/fetch/post";
+import { useGetPosts } from "@finditem/core/api";
 import { FilterSection, Tab } from "@/components";
 import { ItemStatus } from "@/types";
 import { ErrorBoundary } from "@/app/ErrorBoundary";

@@ -1,5 +1,4 @@
-import { ApiBaseResponseType } from "@finditem/core/api";
-import { PostItem } from "../../post";
+import { ApiBaseResponseType, PostItem } from "@finditem/core/api";
 
 export interface MypagePostsResponseType extends ApiBaseResponseType<MypagePostsType> {}
 

@@ -1,6 +1,6 @@
 import { RefObject, Suspense, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { PostItem } from "@/api/fetch/post";
+import { PostItem } from "@finditem/core/api";
 import { PostListItem, EmptyState, LoadingState } from "@/components";
 
 interface DefaultListProps {

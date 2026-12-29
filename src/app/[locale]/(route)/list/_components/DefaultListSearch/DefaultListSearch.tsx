@@ -8,7 +8,7 @@ import { useRouter } from "@/i18n/navigation";
 import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useGetSearchKeyword } from "@/api/fetch/post";
+import { useGetSearchKeyword } from "@finditem/core/api";
 import { ErrorBoundary } from "@/app/ErrorBoundary";
 import { InputSearch } from "@/components";
 import { useInfiniteScroll } from "@finditem/core/react";

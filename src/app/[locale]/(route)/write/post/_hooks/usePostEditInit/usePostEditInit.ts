@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { UseFormReturn } from "react-hook-form";
 import { useWriteStore } from "@/store";
-import { PostDetailData } from "@/api/fetch/post";
+import { PostDetailData } from "@finditem/core/api";
 import { PostWriteFormValues } from "../../_types/PostWriteType";
 
 interface UsePostEditInitProps {

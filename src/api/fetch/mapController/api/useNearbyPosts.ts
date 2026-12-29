@@ -1,8 +1,7 @@
 "use client";
 
-import { useAxios, useAppCompositeInfiniteQuery } from "@finditem/core/api";
+import { useAxios, useAppCompositeInfiniteQuery, type PostItem } from "@finditem/core/api";
 import { InfiniteData, keepPreviousData } from "@tanstack/react-query";
-import type { PostItem } from "@/api/fetch/post";
 import { NearbyPostFilter, NearbyPostResponse } from "../types/NearbyPostType";
 
 export type NearbyPostPageParam = undefined | { lastDistance: number; lastPostId: number };

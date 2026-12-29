@@ -9,7 +9,7 @@ import {
   PostWriteSubmitValues,
   postWriteSubmitSchema,
 } from "../../_types/PostWriteType";
-import { PostWriteRequest, usePostPosts } from "@/api/fetch/post";
+import { PostWriteRequest, usePostPosts } from "@finditem/core/api";
 import { buildPostDateTime } from "../../_utils/buildPostDateTime/buildPostDateTime";
 import {
   trackPostComplete,

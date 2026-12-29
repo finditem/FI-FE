@@ -1,6 +1,6 @@
-import { ApiBaseResponseType } from "@finditem/core/api";
+import { ApiBaseResponseType, PreferredLanguage } from "@finditem/core/api";
 
-export type PreferredLanguage = "KO" | "EN";
+export type { PreferredLanguage };
 
 export interface PreferredLanguageData {
   preferredLanguage: PreferredLanguage;

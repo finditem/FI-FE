@@ -1,5 +1,4 @@
-import { ApiBaseResponseType } from "@finditem/core/api";
-import { PostItem } from "@/api/fetch/post";
+import { ApiBaseResponseType, PostItem } from "@finditem/core/api";
 
 export type MapPostSummaryPostItem = PostItem;
 

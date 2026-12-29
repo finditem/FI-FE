@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button, ProfileAvatar } from "@/components";
 import { cn } from "@finditem/core/utils";
-import { ImageResponse, userInformation } from "@/api/fetch/post";
+import { ImageResponse, userInformation } from "@finditem/core/api";
 import ImageSection from "@/app/[locale]/(route)/list/[id]/_components/_internal/ImageSection/ImageSection";
 import PublicCallBottomSheet from "../PublicCallBottomSheet/PublicCallBottomSheet";
 import Image from "next/image";
