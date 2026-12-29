@@ -292,3 +292,12 @@ startTime`, 시작==종료면 24시간 운영
 - [x] `MainNaverMap`에서 장소 마커를 누르면 `marker-id`를 비워 장소 상세가 열리게 한다.
 - [x] 브라우저에서 세 경우를 확인한다.
 - [x] 회귀 테스트를 추가한다. 기능 PR과 분리해 `test/*` 브랜치로 올린다.
+
+## 빈 화면 문구가 필터와 맞지 않는 문제 (fix/home-empty-filter-text)
+
+`MainSearchEmpty`의 문구가 "분실물"로 고정되어 있어, 발견물 필터의 결과가 없을 때도 분실물이 없다고 나왔다.
+
+- [x] `MainSearchEmpty` 네임스페이스의 `emptyTitle`(ko, en)이 분류 필터 값에 따라 게시글, 분실물, 발견물로 바뀌게 한다.
+- [x] `MainSearchEmpty`가 `useHomeFilterQuery`의 `selectedPostFilter`를 메시지에 넘기게 한다.
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys`를 통과하는지 확인한다.
+- [ ] 회귀 테스트를 추가한다. 기능 PR과 분리해 `test/*` 브랜치로 올린다.
