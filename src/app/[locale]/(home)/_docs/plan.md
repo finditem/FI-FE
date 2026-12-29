@@ -282,3 +282,13 @@ startTime`, 시작==종료면 24시간 운영
 
 - [x] `useMainNaverMap`이 권한 `prompt`, Permissions API 미지원, 권한 조회 실패일 때도 `clearLatLng`로 성수역에서 시작하게 한다. 이번 세션에 위치를 받은 적이 있으면 초기화하지 않는다.
 - [x] `useMainNaverMap.test.tsx`에 회귀 테스트를 추가한다. 기능 PR과 분리해 `test/*` 브랜치로 올린다.
+
+## 칩과 마커 전환 시 이전 쿼리가 남는 문제 (fix/home-sheet-stale-params)
+
+바텀시트는 `search`, `marker-id`, `place`, `feed` 순서로 쿼리를 본다. 칩이나 마커를 바꿔 누를 때 이전 쿼리가 남으면 새로 고른 내용이 시트에 나오지 않는다.
+
+- [x] `MainSearchChipList`의 `MODE_KEYS`에 `marker-id`를 추가해, 게시글 마커를 누른 뒤에도 칩에 맞는 시트가 열리고 칩을 해제하면 메인 시트로 돌아가게 한다.
+- [x] `MainNaverMap`에서 게시글 마커를 누르면 `feed`, `post-type`, `category`를 비워, 이전 필터 때문에 빈 시트가 나오지 않게 한다.
+- [x] `MainNaverMap`에서 장소 마커를 누르면 `marker-id`를 비워 장소 상세가 열리게 한다.
+- [x] 브라우저에서 세 경우를 확인한다.
+- [x] 회귀 테스트를 추가한다. 기능 PR과 분리해 `test/*` 브랜치로 올린다.
