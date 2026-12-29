@@ -12,7 +12,7 @@ const MOCK_AUTH_REFRESH = {
 };
 
 const makeMockPostDetail = (
-  overrides: Partial<{ isMine: boolean; favoriteStatus: boolean }> = {}
+  overrides: Partial<{ isMine: boolean; favoriteStatus: boolean; postStatus: string }> = {}
 ) => ({
   isSuccess: true,
   code: "200",
@@ -105,14 +105,26 @@ const MOCK_USERS_ME = {
   result: { userId: 1, nickName: "나", profileImage: "", email: "test@test.com" },
 };
 
+const MOCK_EMPTY_POST_LIST = {
+  isSuccess: true,
+  code: "200",
+  message: "OK",
+  result: { hasNext: false, nextCursor: null, postList: [] },
+};
+
+const MOCK_MUTATION_SUCCESS = { isSuccess: true, code: "200", message: "OK", result: null };
+
+const MOCK_MUTATION_ERROR = { isSuccess: false, code: "500", message: "ERROR", result: null };
+
 type SetupOptions = {
   isMine?: boolean;
   favoriteStatus?: boolean;
+  postStatus?: "SEARCHING" | "FOUND";
 };
 
 async function setupDetailPageMocks(page: Page, options: SetupOptions = {}) {
   await setupUnreadNotificationMocks(page);
-  const { isMine = false, favoriteStatus = false } = options;
+  const { isMine = false, favoriteStatus = false, postStatus = "SEARCHING" } = options;
 
   await page.route("**/api/auth/refresh", (route) =>
     route.fulfill({
@@ -127,7 +139,7 @@ async function setupDetailPageMocks(page: Page, options: SetupOptions = {}) {
       return route.fulfill({
         status: 200,
         contentType: "application/json",
-        body: JSON.stringify(makeMockPostDetail({ isMine, favoriteStatus })),
+        body: JSON.stringify(makeMockPostDetail({ isMine, favoriteStatus, postStatus })),
       });
     }
     return route.continue();
@@ -180,6 +192,15 @@ async function setupDetailPageMocks(page: Page, options: SetupOptions = {}) {
 
   await page.route("https://oapi.map.naver.com/**", (route) => route.abort());
 }
+
+async function confirmPostDelete(page: Page) {
+  await page.getByTestId("post-detail-menu-button").click();
+  await page.getByTestId("post-menu-delete-button").click();
+  await expect(page.getByTestId("post-delete-modal-title")).toBeVisible();
+  await page.getByTestId("post-delete-confirm-button").click();
+}
+
+const getFavoriteCountButton = (page: Page) => page.getByRole("button", { name: /^즐겨찾기/ });
 
 test.describe("게시글 상세 페이지", () => {
   test("비로그인 상태에서 게시글 정보가 정상 렌더링된다", async ({ page }) => {
@@ -259,6 +280,7 @@ test.describe("게시글 상세 페이지", () => {
     await page.getByTestId("post-detail-favorite-button").click();
     /* 요청은 클릭 이후 비동기로 나가므로 route 핸들러가 실행될 때까지 기다린다 */
     await expect.poll(() => favoriteCalled).toBe(true);
+    await expect(page.getByText("즐겨찾기가 등록되었어요.")).toBeVisible();
   });
 
   test("로그인 상태에서 즐겨찾기를 제거할 수 있다", async ({ context, page }) => {
@@ -280,7 +302,59 @@ test.describe("게시글 상세 페이지", () => {
     await page.goto(`/list/${POST_ID}`);
     await page.getByTestId("post-detail-favorite-button").click();
     await expect.poll(() => deleteCalledMethod).toBe("DELETE");
+    await expect(page.getByText("즐겨찾기가 삭제되었어요.")).toBeVisible();
   });
+
+  for (const { action, favoriteStatus, optimisticCount, errorMessage } of [
+    {
+      action: "등록",
+      favoriteStatus: false,
+      optimisticCount: 6,
+      errorMessage: "즐겨찾기 등록에 실패했어요.",
+    },
+    {
+      action: "삭제",
+      favoriteStatus: true,
+      optimisticCount: 4,
+      errorMessage: "즐겨찾기 삭제에 실패했어요.",
+    },
+  ]) {
+    test(`즐겨찾기 ${action}에 실패하면 먼저 바뀐 개수가 되돌아가고 실패 토스트가 보인다`, async ({
+      context,
+      page,
+    }) => {
+      await context.addCookies([
+        { name: "refresh_token", value: "fake-token", domain: "localhost", path: "/" },
+      ]);
+      await setupDetailPageMocks(page, { favoriteStatus });
+
+      let failFavorite = () => {};
+      const favoriteResponseGate = new Promise<void>((resolve) => {
+        failFavorite = resolve;
+      });
+      await page.route(`**/api/posts/${POST_ID}/favorites`, async (route) => {
+        await favoriteResponseGate;
+        await route.fulfill({ status: 500, json: MOCK_MUTATION_ERROR });
+      });
+
+      await page.goto(`/list/${POST_ID}`);
+      await expect(getFavoriteCountButton(page)).toHaveText("즐겨찾기5회");
+      await expect(page.getByTestId("post-detail-favorite-button")).toBeVisible();
+
+      /*
+       * 요청이 끝나면 상세를 다시 조회한다. 그 응답이 오면 캐시 복구가 빠져도 개수가 맞아 보이므로,
+       * 재조회 응답을 막아 복구 자체를 검증한다.
+       */
+      await page.route(`**/api/posts/${POST_ID}`, () => {});
+
+      await page.getByTestId("post-detail-favorite-button").click();
+      await expect(getFavoriteCountButton(page)).toHaveText(`즐겨찾기${optimisticCount}회`);
+
+      failFavorite();
+      await expect(page.getByText(errorMessage)).toBeVisible();
+      await expect(getFavoriteCountButton(page)).toHaveText("즐겨찾기5회");
+    });
+  }
 
   test("본인 게시글에서 메뉴를 열면 수정·삭제·상태변경 항목이 표시된다", async ({
     context,
@@ -314,33 +388,125 @@ test.describe("게시글 상세 페이지", () => {
     await expect(page.getByTestId("post-block-button")).toBeVisible();
   });
 
-  test("본인 게시글 삭제 플로우가 정상 동작한다", async ({ context, page }) => {
+  test("본인 게시글을 삭제하면 성공 토스트가 보이고 목록으로 이동한다", async ({
+    context,
+    page,
+  }) => {
     await context.addCookies([
       { name: "refresh_token", value: "fake-token", domain: "localhost", path: "/" },
     ]);
     await setupDetailPageMocks(page, { isMine: true });
+    await page.route("**/api/posts/search**", (route) =>
+      route.fulfill({ json: MOCK_EMPTY_POST_LIST })
+    );
 
-    await page.route(`**/api/posts/${POST_ID}`, async (route) => {
-      if (route.request().method() === "DELETE") {
-        return route.fulfill({
-          status: 200,
-          contentType: "application/json",
-          body: JSON.stringify({ isSuccess: true, code: "200", message: "OK", result: null }),
-        });
-      }
-
-      return route.fallback();
+    let deleteBody: unknown = null;
+    await page.route(`**/api/posts/${POST_ID}`, (route) => {
+      if (route.request().method() !== "DELETE") return route.fallback();
+      deleteBody = route.request().postDataJSON();
+      return route.fulfill({ json: MOCK_MUTATION_SUCCESS });
     });
 
     await page.goto(`/list/${POST_ID}`);
+    await confirmPostDelete(page);
 
-    await page.getByTestId("post-detail-menu-button").click();
-    await expect(page.getByTestId("post-action-menu-container")).toBeVisible();
-    await page.getByTestId("post-menu-delete-button").click();
-
-    await expect(page.getByTestId("post-delete-modal-title")).toBeVisible();
-    await page.getByTestId("post-delete-confirm-button").click();
+    await expect(page.getByText("게시글 삭제가 완료되었어요")).toBeVisible();
+    await expect(page).toHaveURL(/\/list$/);
+    expect(deleteBody).toEqual({ postId: POST_ID });
   });
+
+  test("본인 게시글 삭제에 실패하면 실패 토스트가 보이고 상세 화면에 머문다", async ({
+    context,
+    page,
+  }) => {
+    await context.addCookies([
+      { name: "refresh_token", value: "fake-token", domain: "localhost", path: "/" },
+    ]);
+    await setupDetailPageMocks(page, { isMine: true });
+    await page.route(`**/api/posts/${POST_ID}`, (route) =>
+      route.request().method() === "DELETE"
+        ? route.fulfill({ status: 500, json: MOCK_MUTATION_ERROR })
+        : route.fallback()
+    );
+
+    await page.goto(`/list/${POST_ID}`);
+    await confirmPostDelete(page);
+
+    await expect(page.getByText("게시글 삭제에 실패했어요")).toBeVisible();
+    await expect(page).toHaveURL(new RegExp(`/list/${POST_ID}$`));
+  });
+
+  for (const { from, to, menuLabel, nextMenuLabel, successMessage, errorMessage } of [
+    {
+      from: "SEARCHING",
+      to: "FOUND",
+      menuLabel: "찾았어요 상태로 변경",
+      nextMenuLabel: "찾아요 상태로 변경",
+      successMessage: "게시글을 찾았어요 상태로 변경했어요",
+      errorMessage: "게시글을 찾았어요 상태로 변경하지 못했어요",
+    },
+    {
+      from: "FOUND",
+      to: "SEARCHING",
+      menuLabel: "찾아요 상태로 변경",
+      nextMenuLabel: "찾았어요 상태로 변경",
+      successMessage: "게시글을 찾아요 상태로 변경했어요",
+      errorMessage: "게시글을 찾아요 상태로 변경하지 못했어요",
+    },
+  ] as const) {
+    test(`게시글을 ${to} 상태로 바꾸면 성공 토스트가 보이고 바뀐 상태를 다시 불러온다`, async ({
+      context,
+      page,
+    }) => {
+      await context.addCookies([
+        { name: "refresh_token", value: "fake-token", domain: "localhost", path: "/" },
+      ]);
+      await setupDetailPageMocks(page, { isMine: true, postStatus: from });
+
+      let statusBody: unknown = null;
+      await page.route(`**/api/posts/${POST_ID}/status`, (route) => {
+        statusBody = route.request().postDataJSON();
+        return route.fulfill({ json: MOCK_MUTATION_SUCCESS });
+      });
+      await page.route(`**/api/posts/${POST_ID}`, (route) =>
+        statusBody
+          ? route.fulfill({ json: makeMockPostDetail({ isMine: true, postStatus: to }) })
+          : route.fallback()
+      );
+
+      await page.goto(`/list/${POST_ID}`);
+      await page.getByTestId("post-detail-menu-button").click();
+      await expect(page.getByTestId("post-menu-status-button")).toHaveText(menuLabel);
+      await page.getByTestId("post-menu-status-button").click();
+
+      await expect(page.getByText(successMessage)).toBeVisible();
+      expect(statusBody).toEqual({ postStatus: to });
+
+      await page.getByTestId("post-detail-menu-button").click();
+      await expect(page.getByTestId("post-menu-status-button")).toHaveText(nextMenuLabel);
+    });
+
+    test(`게시글을 ${to} 상태로 바꾸지 못하면 실패 토스트가 보이고 상태가 그대로다`, async ({
+      context,
+      page,
+    }) => {
+      await context.addCookies([
+        { name: "refresh_token", value: "fake-token", domain: "localhost", path: "/" },
+      ]);
+      await setupDetailPageMocks(page, { isMine: true, postStatus: from });
+      await page.route(`**/api/posts/${POST_ID}/status`, (route) =>
+        route.fulfill({ status: 500, json: MOCK_MUTATION_ERROR })
+      );
+
+      await page.goto(`/list/${POST_ID}`);
+      await page.getByTestId("post-detail-menu-button").click();
+      await page.getByTestId("post-menu-status-button").click();
+
+      await expect(page.getByText(errorMessage)).toBeVisible();
+      await page.getByTestId("post-detail-menu-button").click();
+      await expect(page.getByTestId("post-menu-status-button")).toHaveText(menuLabel);
+    });
+  }
 
   test("존재하지 않는 게시글 접근 시 스켈레톤 에러 상태를 보여준다", async ({ page }) => {
     await setupUnreadNotificationMocks(page);
