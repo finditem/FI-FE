@@ -3,9 +3,9 @@
 <g id="glass_back_5489_52443">
 <rect x="-20" y="-20" width="110" height="113" fill="white" fill-opacity="0"/>
 <g filter="url(#filter0_dd_5489_52443)">
-<ellipse cx="35" cy="52" rx="11" ry="9" fill="#1EB87B" fill-opacity="0.7" shape-rendering="crispEdges"/>
-<path d="M35 43.5C40.8975 43.5 45.5 47.3947 45.5 52C45.5 56.6053 40.8975 60.5 35 60.5C29.1025 60.5 24.5 56.6053 24.5 52C24.5 47.3947 29.1025 43.5 35 43.5Z" stroke="url(#paint0_linear_5489_52443)" shape-rendering="crispEdges"/>
+<ellipse cx="35" cy="52" rx="11" ry="9" fill="#1EB87B" fill-opacity="0.7"/>
 </g>
+<path d="M35 43.5C40.8975 43.5 45.5 47.3947 45.5 52C45.5 56.6053 40.8975 60.5 35 60.5C29.1025 60.5 24.5 56.6053 24.5 52C24.5 47.3947 29.1025 43.5 35 43.5Z" stroke="url(#paint0_linear_5489_52443)"/>
 </g>
 </g>
 <g clip-path="url(#glass_clip_5489_52443)">
