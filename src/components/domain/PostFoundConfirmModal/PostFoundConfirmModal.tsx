@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { usePutPostStatus } from "@/api/fetch/post";
 import usePostFindCompletion from "@/api/fetch/chatRoom/api/usePostFindCompletion";
+import { useToast } from "@/context/ToastContext";
 import { Button, Icon } from "@/components/common";
 import ModalLayout from "@/components/common/Modal/_internal/ModalLayout";
 
@@ -41,8 +42,13 @@ interface PostFoundConfirmModalProps {
 
 const PostFoundConfirmModal = ({ isOpen, onClose, postId, roomId }: PostFoundConfirmModalProps) => {
   const t = useTranslations("PostFoundConfirmModal");
+  const tStatus = useTranslations("usePutPostStatus");
+  const { addToast } = useToast();
   const router = useRouter();
-  const { mutate: putPostStatus, isPending: isPutPending } = usePutPostStatus(postId, false);
+  const { mutate: putPostStatus, isPending: isPutPending } = usePutPostStatus(postId, {
+    onSuccess: () => addToast(tStatus("changeToFoundSuccess"), "success"),
+    onError: () => addToast(tStatus("changeToFoundError"), "error"),
+  });
   // roomId가 있을 때만 사용하는 찾기 완료 처리. roomId가 없으면 호출되지 않는다.
   const { mutate: completeFind, isPending: isCompletePending } = usePostFindCompletion(
     roomId ?? 0,

@@ -4,9 +4,8 @@ import { useState, useEffect } from "react";
 import { InfiniteData, keepPreviousData } from "@tanstack/react-query";
 import { useAppInfiniteQuery } from "@finditem/core/api";
 import { useAuthStore } from "@finditem/core/store";
-import { SortFilterValue } from "@/components";
 import { ItemStatus, PostType } from "@/types";
-import { PostItem, PostSearchResponse } from "../types/PostItemType";
+import { PostItem, PostSearchResponse, SortFilterValue } from "../types/PostItemType";
 
 interface UseGetPostsParams {
   address?: string;

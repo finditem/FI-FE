@@ -1,6 +1,9 @@
 import { ApiBaseResponseType } from "@finditem/core/api";
 import { CategoryType, ItemStatus, PostType } from "@/types";
 
+/** 게시글 목록 정렬 기준. */
+export type SortFilterValue = "LATEST" | "OLDEST" | "MOST_FAVORITED" | "MOST_VIEWED";
+
 export interface GetListResponse extends ApiBaseResponseType<ListResult> {}
 
 export interface ListResult {
