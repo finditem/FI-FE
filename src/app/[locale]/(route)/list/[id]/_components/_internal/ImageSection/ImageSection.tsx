@@ -10,7 +10,7 @@ import { ImageViewerModal } from "@/components";
 import "swiper/css";
 import "swiper/css/pagination";
 import "./swiper-pagination.css";
-import { ImageResponse } from "@/api/fetch/post";
+import { ImageResponse } from "@finditem/core/api";
 
 interface ImageSectionProps {
   imageUrls: ImageResponse[];

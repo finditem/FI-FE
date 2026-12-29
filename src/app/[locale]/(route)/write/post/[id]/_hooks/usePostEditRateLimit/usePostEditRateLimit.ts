@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { PostEditRestriction } from "@/api/fetch/post/types/PostDetailType";
+import { PostEditRestriction } from "@finditem/core/api";
 
 const STORAGE_KEY_PREFIX = "post-edit-limit:";
 

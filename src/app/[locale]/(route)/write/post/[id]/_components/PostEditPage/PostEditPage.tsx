@@ -3,7 +3,7 @@
 import { useFormContext } from "react-hook-form";
 import { notFound } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useGetDetailPost } from "@/api/fetch/post";
+import { useGetDetailPost } from "@finditem/core/api";
 import { DetailHeader, WriteImageSection, WriteActionSection } from "@/components";
 import { PostWriteFormValues } from "../../../_types/PostWriteType";
 import usePostEditSubmit from "../../../_hooks/usePostEditSubmit/usePostEditSubmit";

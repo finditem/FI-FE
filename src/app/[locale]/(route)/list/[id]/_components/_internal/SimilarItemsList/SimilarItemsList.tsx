@@ -1,6 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
-import { SimilarDataItem } from "@/api/fetch/post";
+import { SimilarDataItem } from "@finditem/core/api";
 import useFormatDate from "@/hooks/useFormatDate/useFormatDate";
 import { Icon } from "@/components";
 

@@ -1,4 +1,4 @@
-import { GetDetailPostResponse, PostItem, SimilarDataItem } from "@/api/fetch/post";
+import { GetDetailPostResponse, PostItem, SimilarDataItem } from "@finditem/core/api";
 import { PostMetaDataItemWithLink } from "@/types";
 
 export const MOCK_POST_ITEM: PostItem = {

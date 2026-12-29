@@ -1,8 +1,7 @@
 import { MypagePostsResponseType } from "../types/MypagePostsResponseType";
-import { ApiBaseResponseType, useAppInfiniteQuery } from "@finditem/core/api";
+import { ApiBaseResponseType, useAppInfiniteQuery, PostItem } from "@finditem/core/api";
 import { useAuthStore } from "@finditem/core/store";
 import { CategoryType, PostType } from "@/types";
-import { PostItem } from "../../post";
 import { InfiniteData, keepPreviousData } from "@tanstack/react-query";
 import { SortFilterValue } from "@/components";
 

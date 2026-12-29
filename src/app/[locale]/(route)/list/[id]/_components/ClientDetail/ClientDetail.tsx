@@ -7,7 +7,7 @@ import { useAddToHomeScreen } from "@/hooks";
 import { useWriteFlowStore } from "@/store";
 import { CommentList, AddToHomeScreenPWA } from "@/components";
 import { ErrorBoundary } from "@/app/ErrorBoundary";
-import { useGetDetailPost, useGetPostTranslation } from "@/api/fetch/post";
+import { useGetDetailPost, useGetPostTranslation, type PostDetailData } from "@finditem/core/api";
 import { useGetPreferredLanguage } from "@/api/fetch/user";
 import {
   useDeleteComment,
@@ -18,7 +18,6 @@ import PostDetail from "../PostDetail/PostDetail";
 import PostDetailTopHeader from "../PostDetailTopHeader/PostDetailTopHeader";
 import SimilarItemsSection from "../SimilarItemsSection/SimilarItemsSection";
 import PostInputComment from "../PostInputComment/PostInputComment";
-import type { PostDetailData } from "@/api/fetch/post/types/PostDetailType";
 import { DetailHeaderPlaceholder, DetailSkeleton, ErrorSimilarSection } from "../_internal";
 import { useHandleReplySubmit } from "../../_hooks/useHandleReplySubmit/useHandleReplySubmit";
 import { useToggleCommentLike } from "../../_hooks/usePostCommentLike/usePostCommentLike";

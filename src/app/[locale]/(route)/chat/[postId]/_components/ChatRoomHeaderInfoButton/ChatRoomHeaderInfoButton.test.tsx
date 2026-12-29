@@ -52,6 +52,7 @@ jest.mock("@finditem/core/api", () => ({
       },
     };
   }),
+  useGetDetailPost: (...args: any[]) => mockUseGetDetailPost(...args),
 }));
 
 jest.mock("@/api/fetch/report/api/useReport", () => {
@@ -139,10 +140,6 @@ jest.mock("@/components/domain", () => ({
 
 const mockUseGetDetailPost = jest.fn((..._args: unknown[]) => ({
   data: { result: { isMine: false } },
-}));
-
-jest.mock("@/api/fetch/post", () => ({
-  useGetDetailPost: (...args: any[]) => mockUseGetDetailPost(...args),
 }));
 
 describe("ChatRoomHeaderInfoButton", () => {

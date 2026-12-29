@@ -9,12 +9,12 @@ import {
   PostWriteSubmitValues,
   postWriteSubmitSchema,
 } from "../../_types/PostWriteType";
-import { usePutPost } from "@/api/fetch/post";
 import {
+  usePutPost,
   POST_EDIT_LIMIT_COUNT,
   POST_EDIT_RATE_LIMIT_CODE,
-} from "@/api/fetch/post/types/PostEditLimitType";
-import { PutPostEditRequest } from "@/api/fetch/post/types/PutPostEditType";
+  PutPostEditRequest,
+} from "@finditem/core/api";
 import { resizeImage } from "@finditem/core/utils";
 import { buildPostDateTime } from "../../_utils/buildPostDateTime/buildPostDateTime";
 

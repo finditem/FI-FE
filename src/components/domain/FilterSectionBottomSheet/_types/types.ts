@@ -14,7 +14,7 @@ export type FilterTab = "date" | "region" | "category" | "sort" | "status" | "fi
 
 export type CategoryFilterValue = CategoryType | undefined;
 
-export type { SortFilterValue } from "@/api/fetch/post/types/PostItemType";
+export type { SortFilterValue } from "@finditem/core/api";
 
 export type StatusFilterValue = PostType | undefined;
 

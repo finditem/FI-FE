@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import PostDetailTopHeader from "./PostDetailTopHeader";
 import { useToggleFavorite } from "../../_hooks/useToggleFavorite/useToggleFavorite";
-import { useGetMetaData } from "@/api/fetch/post";
+import { useGetMetaData } from "@finditem/core/api";
 
 jest.mock("next/navigation", () => ({
   useRouter: () => ({
@@ -20,7 +20,8 @@ jest.mock("next/image", () => ({
 
 jest.mock("../../_hooks/useToggleFavorite/useToggleFavorite");
 
-jest.mock("@/api/fetch/post", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   useGetMetaData: jest.fn(),
 }));
 

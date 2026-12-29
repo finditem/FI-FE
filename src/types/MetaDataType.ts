@@ -1,4 +1,4 @@
-import { PostMetaDataItem } from "@/api/fetch/post";
+import { PostMetaDataItem } from "@finditem/core/api";
 
 /**
  * 공유 및 메타데이터와 관련된 타입 정의입니다.
