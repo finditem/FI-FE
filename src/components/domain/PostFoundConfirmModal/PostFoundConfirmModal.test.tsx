@@ -8,6 +8,10 @@ jest.mock("next/navigation", () => ({
   useRouter: () => ({ push: mockPush }),
 }));
 
+jest.mock("@/context/ToastContext", () => ({
+  useToast: () => ({ addToast: jest.fn() }),
+}));
+
 jest.mock("@/components/common/Modal/_internal/ModalLayout", () => ({
   __esModule: true,
   default: ({ isOpen, children }: any) => (isOpen ? <div role="dialog">{children}</div> : null),

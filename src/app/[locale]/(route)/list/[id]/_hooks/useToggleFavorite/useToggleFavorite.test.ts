@@ -11,6 +11,10 @@ jest.mock("@/api/fetch/post", () => ({
   useDeletePostFavorites: () => ({ mutate: mockDeleteFavorite, isPending: false }),
 }));
 
+jest.mock("@/context/ToastContext", () => ({
+  useToast: () => ({ addToast: jest.fn() }),
+}));
+
 jest.mock("@/api/fetch/user", () => ({
   useGetUsersMe: () => mockUseGetUsersMe(),
 }));
