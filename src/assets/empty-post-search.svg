@@ -1,4 +1,7 @@
 <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g mask="url(#glass_mask_5479_50365)">
+<g id="glass_back_5479_50365">
+<rect x="-20" y="-20" width="120" height="120" fill="white" fill-opacity="0"/>
 <g filter="url(#filter0_dd_5479_50365)">
 <rect x="12" y="4" width="51" height="62" rx="10" fill="#1EB87B" fill-opacity="0.7" shape-rendering="crispEdges"/>
 <rect x="12.5" y="4.5" width="50" height="61" rx="9.5" stroke="url(#paint0_linear_5479_50365)" shape-rendering="crispEdges"/>
@@ -16,8 +19,25 @@
 <path d="M62.9824 57.4687C62.0195 56.5058 62.0195 54.9448 62.9824 53.9822C63.945 53.0193 65.506 53.0193 66.4689 53.9822L75.2669 62.7801C76.2297 63.743 76.2297 65.304 75.2669 66.2666C74.3042 67.2295 72.7432 67.2295 71.7804 66.2666L62.9824 57.4687Z" fill="#1EB87B" fill-opacity="0.7" shape-rendering="crispEdges"/>
 <path d="M63.1021 54.1018C63.9985 53.2052 65.4525 53.2052 66.3491 54.1018L75.147 62.8997C76.0436 63.7963 76.0436 65.2503 75.147 66.1468C74.2505 67.0434 72.7966 67.0434 71.8999 66.1468L63.1021 57.3489C62.2054 56.4523 62.2054 54.9983 63.1021 54.1018Z" stroke="url(#paint1_linear_5479_50365)" stroke-width="0.338983" shape-rendering="crispEdges"/>
 </g>
-<foreignObject x="32.2958" y="23.2955" width="45.409" height="45.4093"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(5.18px);clip-path:url(#bgblur_0_5479_50365_clip_path);height:100%;width:100%"></div></foreignObject><path data-figma-bg-blur-radius="10.36" d="M66.6668 46.0001C66.6668 39.5568 61.4435 34.3334 55.0002 34.3334C48.5568 34.3334 43.3335 39.5568 43.3335 46.0001C43.3335 52.4434 48.5568 57.6668 55.0002 57.6668C61.4435 57.6668 66.6668 52.4434 66.6668 46.0001Z" fill="#7AE7BB" fill-opacity="0.5" stroke="white" stroke-width="1.35593" stroke-linejoin="round"/>
+</g>
+</g>
+<g clip-path="url(#glass_clip_5479_50365)">
+<use href="#glass_back_5479_50365" filter="url(#glass_blur_5479_50365)"/>
+</g>
+<path d="M66.6668 46.0001C66.6668 39.5568 61.4435 34.3334 55.0002 34.3334C48.5568 34.3334 43.3335 39.5568 43.3335 46.0001C43.3335 52.4434 48.5568 57.6668 55.0002 57.6668C61.4435 57.6668 66.6668 52.4434 66.6668 46.0001Z" fill="#7AE7BB" fill-opacity="0.5" stroke="white" stroke-width="1.35593" stroke-linejoin="round"/>
 <defs>
+<clipPath id="glass_clip_5479_50365">
+<path d="M66.6668 46.0001C66.6668 39.5568 61.4435 34.3334 55.0002 34.3334C48.5568 34.3334 43.3335 39.5568 43.3335 46.0001C43.3335 52.4434 48.5568 57.6668 55.0002 57.6668C61.4435 57.6668 66.6668 52.4434 66.6668 46.0001Z"/>
+</clipPath>
+<mask id="glass_mask_5479_50365" maskUnits="userSpaceOnUse" x="-20" y="-20" width="120" height="120">
+<rect x="-20" y="-20" width="120" height="120" fill="white"/>
+<g fill="black">
+<path d="M66.6668 46.0001C66.6668 39.5568 61.4435 34.3334 55.0002 34.3334C48.5568 34.3334 43.3335 39.5568 43.3335 46.0001C43.3335 52.4434 48.5568 57.6668 55.0002 57.6668C61.4435 57.6668 66.6668 52.4434 66.6668 46.0001Z"/>
+</g>
+</mask>
+<filter id="glass_blur_5479_50365" x="-20" y="-20" width="120" height="120" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feGaussianBlur stdDeviation="5.18"/>
+</filter>
 <filter id="filter0_dd_5479_50365" x="4" y="0" width="67" height="78" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
@@ -95,8 +115,7 @@
 <feBlend mode="normal" in2="effect1_dropShadow_5479_50365" result="effect2_dropShadow_5479_50365"/>
 <feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_5479_50365" result="shape"/>
 </filter>
-<clipPath id="bgblur_0_5479_50365_clip_path" transform="translate(-32.2958 -23.2955)"><path d="M66.6668 46.0001C66.6668 39.5568 61.4435 34.3334 55.0002 34.3334C48.5568 34.3334 43.3335 39.5568 43.3335 46.0001C43.3335 52.4434 48.5568 57.6668 55.0002 57.6668C61.4435 57.6668 66.6668 52.4434 66.6668 46.0001Z"/>
-</clipPath><linearGradient id="paint0_linear_5479_50365" x1="12" y1="4" x2="63.9468" y2="4.80368" gradientUnits="userSpaceOnUse">
+<linearGradient id="paint0_linear_5479_50365" x1="12" y1="4" x2="63.9468" y2="4.80368" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="0.572116" stop-color="white" stop-opacity="0.3"/>
 <stop offset="1" stop-color="white"/>
