@@ -207,6 +207,24 @@ describe("<BaseNaverMap />", () => {
     );
   });
 
+  // jsdom은 레이아웃을 계산하지 않아 클릭 영역을 직접 잴 수 없으므로, 컨테이너 크기를 0으로 만드는 클래스를 확인한다.
+  it("장소 마커와 사용자 위치 마커를 absolute로 띄워 옆 마커의 클릭을 가로채지 않게 합니다.", () => {
+    const placeMarkerData = [
+      { placeId: 1, latitude: 37.5, longitude: 127.0, type: "CAFE", thumbnailUrl: "/a.jpg" },
+    ] as any;
+    render(
+      <BaseNaverMap
+        center={center}
+        placeMarkerData={placeMarkerData}
+        userLocation={{ lat: 37.5, lng: 127.0 }}
+      />
+    );
+
+    const overlays = screen.getAllByTestId("custom-overlay");
+    expect(overlays).toHaveLength(2);
+    overlays.forEach((overlay) => expect(overlay.firstElementChild).toHaveClass("absolute"));
+  });
+
   it("userLocation이 없으면 사용자 위치 마커를 렌더링하지 않습니다.", () => {
     const { container } = render(<BaseNaverMap center={center} />);
     expect(container.querySelector('img[src*="user-location"]')).not.toBeInTheDocument();
