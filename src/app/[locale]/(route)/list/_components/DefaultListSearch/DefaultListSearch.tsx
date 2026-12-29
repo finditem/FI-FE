@@ -1,6 +1,7 @@
 "use client";
 "use no memo";
 
+import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "@/i18n/navigation";
@@ -11,7 +12,7 @@ import { useGetSearchKeyword } from "@/api/fetch/post";
 import { ErrorBoundary } from "@/app/ErrorBoundary";
 import { InputSearch } from "@/components";
 import { useInfiniteScroll } from "@finditem/core/react";
-import { trackClickSearchBar, trackSearch } from "@/utils/analytics/analytics";
+import { trackClickSearchBar, trackSearch, trackSearchResults } from "@/utils/analytics/analytics";
 import { PostSearchView } from "../_internal";
 
 const postSearchSchema = z.object({
@@ -40,6 +41,8 @@ const DefaultListSearch = () => {
 
   const {
     data: listData,
+    isSuccess,
+    isPlaceholderData,
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
@@ -52,6 +55,12 @@ const DefaultListSearch = () => {
     isFetchingNextPage,
   });
 
+  // 이전 검색어의 결과가 placeholder로 남아 있는 동안은 보내지 않는다.
+  useEffect(() => {
+    if (!keyword || !isSuccess || isPlaceholderData) return;
+    trackSearchResults("item", keyword, (listData?.length ?? 0) > 0);
+  }, [keyword, isSuccess, isPlaceholderData, listData?.length]);
+
   const handleSearchSubmit = () => {
     const raw = methods.getValues("postSearch");
     const result = postSearchSchema.shape.postSearch.safeParse(raw);
@@ -59,7 +68,7 @@ const DefaultListSearch = () => {
 
     if (!value || value === keyword) return;
 
-    trackSearch(value);
+    trackSearch(value, "item");
     const params = new URLSearchParams({ search: "post", keyword: value });
     router.replace(`/list?${params.toString()}`);
   };

@@ -62,7 +62,6 @@ const PostDetailNaverMap = () => {
         showCenterMarker
         radius={rawData.radius}
         minZoom={12}
-        draggable
       >
         <div
           className={cn(

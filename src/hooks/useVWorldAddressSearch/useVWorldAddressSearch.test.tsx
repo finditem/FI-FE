@@ -1,4 +1,4 @@
-import { renderHook, waitFor } from "@testing-library/react";
+import { act, renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import useVWorldAddressSearch from "./useVWorldAddressSearch";
 
@@ -119,6 +119,27 @@ describe("useVWorldAddressSearch", () => {
       await waitFor(() => {
         expect(global.fetch).toHaveBeenCalledWith(expect.stringContaining("/api/vworld?query="));
       });
+
+      jest.useRealTimers();
+    });
+
+    it("디바운스가 끝나기 전까지 isDebouncing이 true다", () => {
+      jest.useFakeTimers();
+
+      const { result, rerender } = renderHook(({ query }) => useVWorldAddressSearch(query), {
+        wrapper: createWrapper(),
+        initialProps: { query: "" },
+      });
+
+      expect(result.current.isDebouncing).toBe(false);
+      rerender({ query: "서울" });
+      expect(result.current.isDebouncing).toBe(true);
+
+      act(() => {
+        jest.advanceTimersByTime(300);
+      });
+
+      expect(result.current.isDebouncing).toBe(false);
 
       jest.useRealTimers();
     });
