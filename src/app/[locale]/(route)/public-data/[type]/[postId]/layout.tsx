@@ -45,7 +45,7 @@ const layout = async ({ children, params }: LayoutProps) => {
         data={buildBreadcrumbJsonLd(
           [
             { name: t("home"), href: "/" },
-            { name: t("publicData"), href: "/public-data" },
+            { name: t("publicData"), href: "/list?source=police" },
             { name: title, href: `/public-data/${type}/${postId}` },
           ],
           locale

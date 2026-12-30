@@ -24,6 +24,8 @@ export { parseYmd } from "./parseYmd/parseYmd";
 export { formatYmd } from "./formatYmd/formatYmd";
 export { getDateRangeLabel } from "./getDateRangeLabel/getDateRangeLabel";
 export { applyFiltersToUrl } from "./applyFiltersToUrl/applyFiltersToUrl";
+export { buildPostSearchQuery } from "./buildPostSearchQuery/buildPostSearchQuery";
+export { buildPublicDataUrl } from "./buildPublicDataUrl/buildPublicDataUrl";
 export { parseNumber } from "./parseNumber/parseNumber";
 export {
   normalizedFilterValues,

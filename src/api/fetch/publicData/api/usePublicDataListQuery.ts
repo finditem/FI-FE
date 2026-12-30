@@ -1,9 +1,9 @@
 "use client";
 
 import { useParams, useSearchParams } from "next/navigation";
-import { InfiniteData } from "@tanstack/react-query";
+import { InfiniteData, keepPreviousData } from "@tanstack/react-query";
 import { PublicDataResponse } from "@/types";
-import { PUBLIC_CATEGORY_CODES } from "@/constants";
+import { buildPublicDataUrl } from "@/utils/buildPublicDataUrl/buildPublicDataUrl";
 import useAppInfiniteQuery from "@/api/_base/query/useAppInfiniteQuery";
 
 export const usePublicDataListQuery = () => {
@@ -17,35 +17,15 @@ export const usePublicDataListQuery = () => {
   const region = searchParams.get("region") || "";
   const keyword = searchParams.get("keyword") || "";
 
-  const isLost = type === "lost";
-  const apiEndpoint = isLost ? "/public/lost" : "/public/found";
-
-  const params = new URLSearchParams();
-  if (categoryValue) {
-    const categoryConfig = PUBLIC_CATEGORY_CODES.find((c) => c.value === categoryValue);
-    if (categoryConfig) {
-      params.append("PRDT_CL_CD_01", categoryConfig.value);
-    }
-  }
-
-  if (region) {
-    params.append(isLost ? "LST_LCT_CD" : "N_FD_LCT_CD", region);
-  }
-
-  if (keyword) {
-    params.append("PRDT_NM", keyword);
-  }
-
-  params.append("numOfRows", "10");
-
-  const queryStr = params.toString();
-  const url = queryStr ? `${apiEndpoint}?${queryStr}` : apiEndpoint;
+  const url = buildPublicDataUrl({ type, category: categoryValue, region, keyword });
 
   return useAppInfiniteQuery<PublicDataResponse, Error, InfiniteData<PublicDataResponse>>(
     "public",
     ["publicDataList", type, categoryValue, region, keyword],
     url,
     {
+      // 필터를 바꾸는 동안 목록이 로딩 화면으로 접혔다 펴지지 않도록 직전 결과를 보여 준다.
+      placeholderData: keepPreviousData,
       pageParamName: "pageNo",
       initialPageParam: 1,
       getNextPageParam: (lastPage) => {

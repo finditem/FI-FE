@@ -1,54 +1,23 @@
-import { Suspense } from "react";
-import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
-import { buildCanonicalAlternates } from "@/utils/buildCanonicalAlternates/buildCanonicalAlternates";
-import { PublicDataView, PublicDetailHeader } from "./_components";
+import { redirect } from "@/i18n/navigation";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ type?: string; keyword?: string }>;
+  searchParams: Promise<{ type?: string }>;
 }
 
-export async function generateMetadata({ params, searchParams }: PageProps): Promise<Metadata> {
+// 경찰청 목록은 게시글 목록의 경찰청 보기(/list?source=police)로 합쳐졌다.
+// 북마크와 검색엔진에 옛 주소가 남아 있으므로 화면은 지우되 주소는 이동시킨다.
+const page = async ({ params, searchParams }: PageProps) => {
   const { locale } = await params;
-  const { type, keyword } = await searchParams;
-  const t = await getTranslations("PublicDataPage");
-
-  // type 쿼리 변형이 같은 화면이므로 canonical을 /public-data로 모은다.
-  const alternates = buildCanonicalAlternates("/public-data", locale);
-
-  if (keyword) {
-    return {
-      title: t("searchTitle", { keyword }),
-      description: t("searchDescription", { keyword }),
-      alternates,
-      robots: { index: false, follow: true },
-    };
-  }
-
-  const postType = type === "found" ? t("postTypeFound") : t("postTypeLost");
-  const postDescription = type === "found" ? t("postDescriptionFound") : t("postDescriptionLost");
-
-  return {
-    title: t("listTitle", { postType }),
-    description: t("listDescription", { postDescription }),
-    alternates,
-  };
-}
-
-const page = async ({ searchParams }: PageProps) => {
   const { type } = await searchParams;
-  const t = await getTranslations("PublicDataPage");
-  const postType = type === "found" ? t("postTypeFound") : t("postTypeLost");
 
-  return (
-    <Suspense fallback={null}>
-      <h1 className="sr-only">{t("listTitle", { postType })}</h1>
-      <PublicDetailHeader />
-
-      <PublicDataView />
-    </Suspense>
-  );
+  redirect({
+    href: {
+      pathname: "/list",
+      query: { type: type === "found" ? "found" : "lost", source: "police" },
+    },
+    locale,
+  });
 };
 
 export default page;

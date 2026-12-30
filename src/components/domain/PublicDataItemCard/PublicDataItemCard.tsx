@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useSearchParams } from "next/navigation";
@@ -34,7 +35,17 @@ const PublicDataItemCard = ({ item }: PublicDataItemCardProps) => {
       >
         <div className="min-w-0 flex-1">
           <div className="mb-2 flex gap-2">
-            <Chip label={t("policeChipLabel")} type="brandSubtle" />
+            {/* 찾길 v2.0 시안: 경찰청 배지는 경찰 마크와 파란 글자로 찾길 게시글과 구분한다. #106fff는 토큰이 없다. */}
+            <span className="flex h-6 items-center gap-1 rounded-full bg-blue-25 px-2 text-caption1-semibold text-[#106fff]">
+              <Image
+                src="/public-data/police-emblem.png"
+                alt=""
+                aria-hidden
+                width={14}
+                height={14}
+              />
+              {t("policeChipLabel")}
+            </span>
             <Chip label={item.prdtClNm} type="neutralStrong" />
           </div>
 

@@ -7,8 +7,8 @@ import { Button, PopupLayout, FilterTab } from "@/components";
 import { FILTER_CHIP_SIZE_STYLE } from "@/components/common/Buttons/Filter/constantFilter";
 import { cn } from "@/utils";
 import { PUBLIC_CATEGORY_CODES, PUBLIC_REGION_CODES } from "@/constants";
-import { PublicFilterStateType } from "../../../_types/PublicFilterStateType";
-import usePublicDefaultTabs from "../../../_hooks/usePublicDefaultTabs/usePublicDefaultTabs";
+import { PublicFilterStateType } from "./_types/PublicFilterStateType";
+import usePublicDefaultTabs from "./_hooks/usePublicDefaultTabs/usePublicDefaultTabs";
 
 interface PublicDataFilterBottomSheetProps {
   isOpen: boolean;
@@ -17,6 +17,8 @@ interface PublicDataFilterBottomSheetProps {
   setSelectedTab: (tab: FilterTab) => void;
   filters: PublicFilterStateType;
   setFilters: Dispatch<SetStateAction<PublicFilterStateType>>;
+  /** 적용해도 스크롤을 맨 위로 올리지 않는다. 게시글 목록처럼 화면이 스크롤 위치를 직접 정할 때 켠다. (default: false) */
+  keepScroll?: boolean;
 }
 
 const PublicDataFilterBottomSheet = ({
@@ -26,6 +28,7 @@ const PublicDataFilterBottomSheet = ({
   setSelectedTab,
   filters,
   setFilters,
+  keepScroll = false,
 }: PublicDataFilterBottomSheetProps) => {
   const t = useTranslations("PublicDataFilterBottomSheet");
   const tCodes = useTranslations("PublicDataCodes");
@@ -46,7 +49,9 @@ const PublicDataFilterBottomSheet = ({
     } else {
       params.delete("category");
     }
-    router.replace(params.toString() ? `${pathname}?${params.toString()}` : pathname);
+    router.replace(params.toString() ? `${pathname}?${params.toString()}` : pathname, {
+      scroll: !keepScroll,
+    });
     setIsOpen(false);
   };
 
@@ -54,12 +59,13 @@ const PublicDataFilterBottomSheet = ({
     <PopupLayout
       isOpen={isOpen}
       onClose={() => setIsOpen(false)}
-      className="flex min-h-[530px] flex-col justify-between gap-5 py-10"
+      // 게시글 필터 시트(FilterBottomSheet)와 같은 찾길 v2.0 시안 값. PopupLayout 기본값을 덮어쓰려고 !를 쓴다.
+      className="flex min-h-[550px] flex-col justify-between gap-5 !rounded-t-3xl !px-5 py-10 tablet:!px-20"
     >
       <div className="w-full gap-6 flex-col-center">
         <h2 className="text-h2-medium text-layout-header-default">{t("filterTitle")}</h2>
 
-        <section role="tablist" className="w-full flex-center">
+        <section role="tablist" className="w-full gap-1 flex-center">
           {publicDefaultTabs.map((tab) => {
             const isSelected = selectedTab === tab.value;
 
@@ -70,10 +76,10 @@ const PublicDataFilterBottomSheet = ({
                 aria-selected={isSelected}
                 aria-label={t("tabFilterAriaLabel", { label: tab.label })}
                 className={cn(
-                  "min-h-[60px] flex-1 text-[20px] font-semibold",
+                  "min-h-[60px] flex-1",
                   isSelected
-                    ? "border-b-2 border-brand-normal-default text-brand-normal-default"
-                    : "text-system-unselected"
+                    ? "border-b-2 border-[rgba(30,184,123,0.7)] text-h3-semibold text-brand-normal-default"
+                    : "text-h3-medium text-system-unselected"
                 )}
                 onClick={() => setSelectedTab(tab.value as FilterTab)}
               >

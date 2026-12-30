@@ -11,6 +11,7 @@ export * from "./types/PutPostStatusType";
 export * from "./types/PostTranslationType";
 
 export { useGetPosts } from "./api/useGetPosts";
+export { useGetPostCount } from "./api/useGetPostCount";
 export { useGetMetaData } from "./api/useGetMetaData";
 export { usePostPosts } from "./api/usePostPosts";
 export { useDeleteDetailPost } from "./api/useDeleteDetailPost";

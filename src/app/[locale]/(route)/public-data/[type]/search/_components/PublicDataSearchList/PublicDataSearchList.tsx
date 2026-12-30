@@ -2,12 +2,11 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import { useTranslations } from "next-intl";
-import { PublicDataItemCard } from "../../../../_components/_internal";
-import { EmptyState, LoadingState } from "@/components";
+import { EmptyState, LoadingState, PublicDataItemCard } from "@/components";
 import { useInfiniteScroll } from "@/hooks";
 import { PublicDataItem, PublicDataResponse } from "@/types";
 import { useToast } from "@/context/ToastContext";
-import { usePublicDataListQuery } from "../../../../_hooks/usePublicDataListQuery/usePublicDataListQuery";
+import { usePublicDataListQuery } from "@/api/fetch/publicData";
 
 const PublicDataSearchList = () => {
   const t = useTranslations("PublicDataSearchList");

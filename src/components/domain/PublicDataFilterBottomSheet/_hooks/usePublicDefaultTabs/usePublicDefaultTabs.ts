@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { PUBLIC_DEFAULT_TABS } from "../../_components/PUBLIC_DATA_CONST";
+import { PUBLIC_DEFAULT_TABS } from "../../_constants/PUBLIC_DATA_FILTER";
 
 const usePublicDefaultTabs = () => {
   const t = useTranslations("PublicDefaultTabs");

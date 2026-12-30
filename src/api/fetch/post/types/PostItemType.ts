@@ -29,6 +29,8 @@ export interface PostItem {
 
 export type PostSearchResult = {
   postList: PostItem[];
+  /** 조건에 맞는 전체 게시글 수. 페이지 크기와 상관없이 같은 값이 온다. */
+  postCount: number;
   nextCursor: string | null;
   hasNext: boolean;
 };

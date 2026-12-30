@@ -47,6 +47,8 @@ interface FilterBottomSheetProps {
   setFilters: Dispatch<SetStateAction<FiltersStateType>>;
   /** 페이지 유형에 따른 탭 구성을 결정하는 타입 ('LIST' | 'MY_POSTS' | 'MY_FAVORITES' | 'PUBLIC_DATA') */
   pageType?: tabsType;
+  /** 적용해도 스크롤을 맨 위로 올리지 않는다. 게시글 목록처럼 화면이 스크롤 위치를 직접 정할 때 켠다. (default: false) */
+  keepScroll?: boolean;
 }
 
 /**
@@ -72,6 +74,7 @@ const FilterBottomSheet = ({
   filters,
   setFilters,
   pageType = "LIST",
+  keepScroll = false,
 }: FilterBottomSheetProps) => {
   const t = useTranslations("FilterBottomSheet");
   const TABS = useFilterTabs();
@@ -93,7 +96,7 @@ const FilterBottomSheet = ({
       searchParams: new URLSearchParams(searchParams.toString()),
     });
 
-    router.replace(qs ? `${pathname}?${qs}` : pathname);
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: !keepScroll });
     setIsOpen(false);
   };
 
@@ -105,12 +108,13 @@ const FilterBottomSheet = ({
     <PopupLayout
       isOpen={isOpen}
       onClose={() => setIsOpen(false)}
-      className="flex h-[574px] flex-col py-10"
+      // 찾길 v2.0 필터 시안: 높이 550, 좌우 20, 위 모서리 24. PopupLayout 기본값을 덮어쓰려고 !를 쓴다.
+      className="flex h-[550px] flex-col !rounded-t-3xl !px-5 py-10 tablet:!px-20"
     >
       <div className="w-full gap-6 flex-col-center">
         <h2 className="text-h2-medium text-layout-header-default">{t("title")}</h2>
 
-        <section role="tablist" className="w-full flex-center">
+        <section role="tablist" className="w-full gap-1 flex-center">
           {currentTabs.map((tab) => {
             const isSelected = selectedTab === tab.value;
 
@@ -122,10 +126,10 @@ const FilterBottomSheet = ({
                   aria-selected={isSelected}
                   aria-label={t("tabAriaLabel", { label: tab.label })}
                   className={cn(
-                    "min-h-[60px] flex-1 text-[20px] font-semibold",
+                    "min-h-[60px] flex-1",
                     isSelected
-                      ? "border-b-2 border-brand-normal-default text-brand-normal-default"
-                      : "text-system-unselected"
+                      ? "border-b-2 border-[rgba(30,184,123,0.7)] text-h3-semibold text-brand-normal-default"
+                      : "text-h3-medium text-system-unselected"
                   )}
                   onClick={() => setSelectedTab(tab.value)}
                 >
@@ -146,7 +150,7 @@ const FilterBottomSheet = ({
                 className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400"
               />
               <input
-                className="h-12 w-full rounded-full px-5 pl-10 bg-fill-neutral-subtle-default"
+                className="h-10 w-full rounded-full bg-flatGray-25/70 px-5 pl-10"
                 placeholder={t("regionPlaceholder")}
                 value={filters.region}
                 onChange={(e) => setFilters((prev) => ({ ...prev, region: e.target.value }))}
@@ -174,7 +178,7 @@ const FilterBottomSheet = ({
                     >
                       <button
                         type="button"
-                        className="w-full px-4 py-5 text-left text-body2-medium text-neutral-strong-default"
+                        className="w-full py-5 text-left text-body2-medium text-neutral-strong-default"
                         onClick={() => handleRegionSelect(item)}
                       >
                         {highlightText(address, filters.region.trim())}
