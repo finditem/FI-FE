@@ -1,4 +1,4 @@
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { ChatChipMode } from "../CHATROOM_CONST";
 import { ItemStatus, PostType } from "@/types";
 import useChatChipMode from "../../_hooks/useChatChipMode/useChatChipMode";

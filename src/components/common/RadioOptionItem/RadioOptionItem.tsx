@@ -1,5 +1,5 @@
 import { InputHTMLAttributes, ReactNode } from "react";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 /**
  * 라디오 그룹의 개별 옵션 아이템 컴포넌트입니다.

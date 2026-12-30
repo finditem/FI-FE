@@ -1,4 +1,4 @@
-import useAppMutation from "@/api/_base/query/useAppMutation";
+import { useAppMutation } from "@finditem/core/api";
 import { PostPushSubscribeRequest, PostPushSubscribeResponse } from "../types/webPushType";
 
 export const usePostPushSubscribe = () => {

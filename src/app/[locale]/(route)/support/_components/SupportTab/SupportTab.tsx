@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import { useSupportTabQuery, useSupportTabs } from "./_internal";
 
 const SupportTab = () => {

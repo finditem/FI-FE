@@ -5,7 +5,8 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button, Icon, RadioOptionItem } from "@/components/common";
 import { PopupLayout } from "@/components/domain";
-import { CategoryType, InquiryTargetType, NoticeCategory } from "@/types";
+import { CategoryType, NoticeCategory } from "@/types";
+import { InquiryTargetType } from "@finditem/core/api";
 import {
   CATEGORY_OPTIONS,
   CATEGORY_SELECT_ICON_MAP,

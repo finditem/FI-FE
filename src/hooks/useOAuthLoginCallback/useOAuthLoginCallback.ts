@@ -4,9 +4,10 @@ import { useSearchParams } from "next/navigation";
 import { hasLocale, useLocale } from "next-intl";
 import { reloadWithLocale, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { useAgreeStore } from "@/store";
+import { useAgreeStore } from "@finditem/core/store";
 import { usePatchKakaoTerms } from "@/api/fetch/user";
-import { isValidCallbackUrl, verifyOAuthState } from "@/utils";
+import { isValidCallbackUrl, verifyOAuthState } from "@finditem/core/utils";
+import { trackSignUp } from "@/utils/analytics/analytics";
 
 type OAuthProvider = "kakao" | "apple";
 
@@ -119,7 +120,8 @@ const useOAuthLoginCallback = <TResponse extends OAuthLoginResponse>({
       contentPolicyAgreed: values.contentPolicyAgreed,
       marketingConsent: values.marketingConsent,
     };
-    patchTermsMutate(payload);
+    // 약관 동의 화면은 신규 가입자에게만 열리므로 동의가 끝난 시점을 소셜 가입 완료로 본다.
+    patchTermsMutate(payload, { onSuccess: () => trackSignUp(provider) });
   };
 
   return {

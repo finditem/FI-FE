@@ -1,4 +1,4 @@
-import useAppQuery from "@/api/_base/query/useAppQuery";
+import { useAppQuery } from "@finditem/core/api";
 import { PreferredLanguageResponse } from "../types/PreferredLanguageType";
 
 export const PREFERRED_LANGUAGE_QUERY_KEY = ["preferred-language"] as const;

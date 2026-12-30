@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import { useTranslations } from "next-intl";
+import { useInfiniteScroll } from "@finditem/core/react";
 import { EmptyState, LoadingState, PublicDataItemCard } from "@/components";
-import { useInfiniteScroll } from "@/hooks";
 import { PublicDataItem, PublicDataResponse } from "@/types";
 import { useToast } from "@/context/ToastContext";
 import { usePublicDataListQuery } from "@/api/fetch/publicData";

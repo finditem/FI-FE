@@ -5,7 +5,7 @@ import PopupLayout from "./PopupLayout";
 const mockUseModalLockAndEsc = jest.fn();
 const mockUseModalBackdrop = jest.fn();
 
-jest.mock("@/hooks", () => ({
+jest.mock("@finditem/core/react", () => ({
   useModalLockAndEsc: (...args: any[]) => mockUseModalLockAndEsc(...args),
   useModalBackdrop: (args: { onClose?: () => void }) => {
     const handler = (e: React.MouseEvent<HTMLDivElement>) => {

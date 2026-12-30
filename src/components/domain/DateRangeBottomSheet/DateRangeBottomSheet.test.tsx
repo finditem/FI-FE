@@ -1,7 +1,7 @@
 import React from "react";
 import { render, screen, fireEvent } from "@testing-library/react";
 import DateRangeBottomSheet from "./DateRangeBottomSheet";
-import { parseYmd } from "@/utils";
+import { parseYmd } from "@finditem/core/utils";
 
 const mockRouterReplace = jest.fn();
 const mockAddToast = jest.fn();
@@ -64,8 +64,9 @@ jest.mock("../../../utils/applyFiltersToUrl/applyFiltersToUrl", () => ({
   applyFiltersToUrl: (...args: any[]) => mockApplyFiltersToUrl.apply(null, args),
 }));
 
-jest.mock("@/utils", () => ({
+jest.mock("@finditem/core/utils", () => ({
   cn: (...args: any[]) => args.filter(Boolean).join(" "),
+  ...jest.requireActual("@finditem/core/utils"),
   parseYmd: jest.fn(() => null),
 }));
 

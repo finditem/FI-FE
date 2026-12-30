@@ -1,4 +1,4 @@
-import type { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
+import type { ApiBaseResponseType } from "@finditem/core/api";
 import type { ReviewHelpType } from "./ReviewCreateType";
 
 export type ReviewListType = "RECEIVED" | "SENT";

@@ -1,4 +1,4 @@
-import useAppQuery from "@/api/_base/query/useAppQuery";
+import { useAppQuery } from "@finditem/core/api";
 import { PostTranslationResponse } from "../types/PostTranslationType";
 
 interface UseGetPostTranslationParams {

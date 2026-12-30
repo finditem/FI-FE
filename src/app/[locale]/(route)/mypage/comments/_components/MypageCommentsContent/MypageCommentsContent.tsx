@@ -4,7 +4,7 @@ import { useGetUserComments } from "@/api/fetch/user/api/useGetUserComments";
 import { useFilterParams } from "@/hooks";
 import { LoadingState, CommentCard, MypageEmptyUI } from "@/components";
 import { useToast } from "@/context/ToastContext";
-import { useInfiniteScroll } from "@/hooks";
+import { useInfiniteScroll } from "@finditem/core/react";
 import { useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";

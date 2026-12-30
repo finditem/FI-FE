@@ -1,7 +1,7 @@
 "use client";
 
 import { Button, Chip, Icon } from "@/components";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import {
   FaqItemView,
   useFaqItems,

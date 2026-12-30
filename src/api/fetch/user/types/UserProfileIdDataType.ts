@@ -1,4 +1,4 @@
-import { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
+import { ApiBaseResponseType } from "@finditem/core/api";
 import { ReviewListItem } from "@/api/fetch/review";
 import { CategoryType, ItemStatus, PostType } from "@/types";
 

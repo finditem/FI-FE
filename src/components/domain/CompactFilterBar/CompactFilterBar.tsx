@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components/common";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 export interface AppliedFilterItem {
   /** 어떤 필터인지. 해제할 때 어느 값을 지울지 고르는 데 쓴다. */

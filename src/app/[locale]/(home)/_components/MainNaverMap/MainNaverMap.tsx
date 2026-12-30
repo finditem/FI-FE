@@ -15,6 +15,8 @@ import { useSearchParams } from "next/navigation";
 import { useRouter } from "@/i18n/navigation";
 import { useEffect, useRef } from "react";
 import {
+  CATEGORY,
+  FEED_PARAM,
   MARKER_ID,
   PLACE_FILTER_PARAM,
   PLACE_FILTER_TO_CATEGORY,
@@ -22,6 +24,7 @@ import {
   PLACE_ID_PARAM,
   PLACE_RADIUS_M,
   PLACE_SELECTED_MAP_ZOOM,
+  POST_TYPE,
 } from "../HOME_CONST";
 import type { PlaceFilterValue } from "../HOME_CONST";
 import { useMainNaverMapStore } from "@/store";
@@ -68,7 +71,8 @@ const MainNaverMap = () => {
     triggerZoomReset();
     setLatLng(position);
     const params = new URLSearchParams(searchParams.toString());
-    params.delete("search");
+    // 이전 칩이나 시트의 필터가 남으면 누른 마커의 게시글이 걸러져 빈 시트가 나온다.
+    ["search", FEED_PARAM, POST_TYPE, CATEGORY].forEach((key) => params.delete(key));
     params.set(MARKER_ID, String(postId));
     router.push(`/?${params.toString()}`, { scroll: false });
     triggerMarkerSheetSnap();
@@ -77,6 +81,8 @@ const MainNaverMap = () => {
   const handlePlaceMarkerClick = (placeId: number, position: { lat: number; lng: number }) => {
     setLatLng(position);
     const params = new URLSearchParams(searchParams.toString());
+    // 바텀시트는 marker-id를 place-id보다 먼저 보므로, 남아 있으면 장소 상세가 열리지 않는다.
+    params.delete(MARKER_ID);
     params.set(PLACE_ID_PARAM, String(placeId));
     router.replace(`/?${params.toString()}`, { scroll: false });
     triggerMarkerSheetSnap();

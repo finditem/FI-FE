@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { keepPreviousData } from "@tanstack/react-query";
-import useAppQuery from "@/api/_base/query/useAppQuery";
-import { useAuthStore } from "@/store";
+import { useAppQuery } from "@finditem/core/api";
+import { useAuthStore } from "@finditem/core/store";
 import {
   buildPostSearchQuery,
   type PostSearchQueryParams,

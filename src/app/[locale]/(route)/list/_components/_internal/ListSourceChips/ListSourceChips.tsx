@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import type { ListSource } from "../../../_types/ListSource";
 
 interface ListSourceChipsProps {

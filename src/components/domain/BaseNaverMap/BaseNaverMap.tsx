@@ -16,7 +16,7 @@ import { ErrorBoundary } from "@/app/ErrorBoundary";
 import { MapErrorState, MapLoadingState } from "./_internal";
 import { MAP_MARKER_ICON } from "./_internal/MAP_MARKER_ICON";
 import { GetMarkerData, PlaceMarker } from "@/api/fetch/mapController";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 /**
  * 네이버 지도를 사용하는 모든 화면의 기반이 되는 Base 컴포넌트입니다.
@@ -85,10 +85,14 @@ const CIRCLE_STYLE = {
 /**
  * 네이버 `CustomOverlay`는 내용의 왼쪽 위를 좌표에 맞춥니다.
  * 카카오 `CustomOverlayMap`처럼 내용의 가운데가 좌표에 오도록 옮깁니다.
+ *
+ * @remarks
+ * 내용을 `absolute`로 띄워 라이브러리가 만든 바깥 컨테이너의 크기를 0으로 둡니다. `translate`는 보이는 위치만
+ * 옮기므로, 띄우지 않으면 컨테이너가 좌표 오른쪽 아래에 투명하게 남아 그 자리의 다른 마커 클릭을 가로챕니다.
  */
 const CenteredOverlay = ({ position, children }: { position: LatLng; children: ReactNode }) => (
   <CustomOverlay position={position}>
-    <div className="-translate-x-1/2 -translate-y-1/2">{children}</div>
+    <div className="absolute left-0 top-0 w-max -translate-x-1/2 -translate-y-1/2">{children}</div>
   </CustomOverlay>
 );
 

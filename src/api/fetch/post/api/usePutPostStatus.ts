@@ -1,6 +1,6 @@
 "use client";
 
-import useAppMutation from "@/api/_base/query/useAppMutation";
+import { useAppMutation } from "@finditem/core/api";
 import { useToast } from "@/context/ToastContext";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";

@@ -1,0 +1,107 @@
+name: Vercel Deploy
+
+# Vercel 팀이 Pro로 바뀐 뒤 Viewer 팀원이 작성한 커밋은 Vercel Git 연동이 배포를 만들지 못해
+# GitHub 상태가 "Deployment failed."로 끝난다. 그래서 vercel.json의 git.deploymentEnabled로 Git 연동 배포를 끄고,
+# 배포 권한이 있는 팀원의 토큰(VERCEL_TOKEN)으로 여기서 배포한다. infra-support 저장소와 같은 방식이다.
+#
+# - PR: 미리보기로 배포하고 주소를 PR 코멘트로 남긴다.
+# - main 푸시: 프로덕션으로 배포한다(Vercel 프로젝트의 프로덕션 브랜치가 main이다).
+# - release 푸시: 미리보기로 배포하고 release.finditem.kr을 새 배포에 연결한다.
+# - 수동 실행(workflow_dispatch): 실행한 브랜치를 위 규칙대로 배포한다.
+#
+# VERCEL_TOKEN은 Actions 시크릿과 Dependabot 시크릿 양쪽에 있어야 한다.
+# Dependabot이 연 PR에는 Actions 시크릿이 전달되지 않아서, 한쪽에만 있으면 dependabot PR의 배포가 실패한다.
+#
+# 잡 이름은 Vercel Git 연동이 쓰던 상태 이름(Vercel)과 같게 둔다. develop, release 룰셋의 필수 체크가 이 이름을 본다.
+# 룰셋의 필수 체크 출처는 Vercel 앱이 아니라 GitHub Actions로 지정해야 이 잡의 결과가 인정된다.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches:
+      - main
+      - release
+  workflow_dispatch:
+
+concurrency:
+  group: vercel-deploy-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  deploy:
+    name: Vercel
+    runs-on: ubuntu-latest
+    # 포크 PR에는 시크릿이 전달되지 않아 배포할 수 없다.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    env:
+      VERCEL_ORG_ID: team_W6ekD0dGI967teo2LRpcPKoh
+      VERCEL_PROJECT_ID: prj_1mZfntoCuQYyUwSHX9DilEPiy1gK
+      # PR은 병합 미리보기 커밋이 아니라 브랜치의 최신 커밋을 배포한다. Git 연동 배포와 같은 기준이다.
+      DEPLOY_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      DEPLOY_BRANCH: ${{ github.head_ref || github.ref_name }}
+      IS_PRODUCTION: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.DEPLOY_SHA }}
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@69
+
+      # 빌드는 CI가 아니라 Vercel 서버에서 한다(vercel build, --prebuilt를 쓰지 않는다).
+      # 일부 환경 변수가 sensitive라 vercel pull로 값을 받을 수 없어서, CI에서 빌드하면 값이 빈 채로 번들에 들어간다.
+      # 체크아웃이 detached HEAD라 CLI가 브랜치를 알 수 없으므로 githubCommitRef로 브랜치를 직접 알려준다.
+      # 이 값이 있어야 release 브랜치 전용 환경 변수와 브랜치 도메인이 적용된다.
+      - name: Deploy
+        id: deploy
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          PROD_FLAG: ${{ env.IS_PRODUCTION == 'true' && '--prod' || '' }}
+        run: |
+          url=$(vercel deploy --yes --archive=tgz $PROD_FLAG \
+            --meta githubDeployment=1 \
+            --meta githubCommitRef="$DEPLOY_BRANCH" \
+            --meta githubCommitSha="$DEPLOY_SHA" \
+            --token="$VERCEL_TOKEN")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "배포(${DEPLOY_BRANCH}): $url" >> "$GITHUB_STEP_SUMMARY"
+
+      # 브랜치 도메인이 자동으로 붙지 않는 경우에 대비해 release 배포에는 도메인을 직접 연결한다.
+      # 이미 연결돼 있으면 같은 결과로 끝난다.
+      - name: Alias release domain
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/release'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          URL: ${{ steps.deploy.outputs.url }}
+        run: vercel alias set "$URL" release.finditem.kr --token="$VERCEL_TOKEN" --scope=finditem1
+
+      # Vercel Git 연동이 남기던 미리보기 코멘트를 대신한다. PR마다 코멘트 하나를 두고 푸시할 때마다 고쳐 쓴다.
+      # 코멘트 실패로 배포 체크가 실패하지 않도록 continue-on-error를 둔다.
+      - name: Comment preview URL
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          URL: ${{ steps.deploy.outputs.url }}
+        run: |
+          marker="<!-- vercel-deploy:finditem -->"
+          body="${marker}
+          미리보기 배포: ${URL} (커밋 ${DEPLOY_SHA:0:7})"
+          comment_id=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments" --paginate \
+            --jq ".[] | select(.body | startswith(\"${marker}\")) | .id" | head -n 1)
+          if [ -n "$comment_id" ]; then
+            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${comment_id}" -f body="$body" > /dev/null
+          else
+            gh api "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments" -f body="$body" > /dev/null
+          fi

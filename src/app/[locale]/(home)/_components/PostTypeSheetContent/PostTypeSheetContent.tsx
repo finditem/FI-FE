@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { PostListItem } from "@/components";
 import { useSearchLocation } from "@/api/fetch/mapController";
-import { useInfiniteScroll } from "@/hooks";
+import { useInfiniteScroll } from "@finditem/core/react";
 import { useMainNaverMapStore } from "@/store";
 import HomeFilterSection from "../HomeFilterSection/HomeFilterSection";
 import PostFeedSkeleton from "./_internal/PostFeedSkeleton/PostFeedSkeleton";

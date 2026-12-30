@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/common";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 /**
  * 게시글 작성 폼 하단에 고정되는 제출(작성 완료) 영역입니다.

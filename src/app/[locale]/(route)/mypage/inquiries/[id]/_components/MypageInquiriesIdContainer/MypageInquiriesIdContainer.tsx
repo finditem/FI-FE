@@ -1,6 +1,6 @@
 "use client";
 
-import { useGetUserInquiryById } from "@/api/fetch/inquiry";
+import { useGetUserInquiryById } from "@finditem/core/api";
 import { LoadingState, Chip, ImageViewerModal } from "@/components";
 import { useToast } from "@/context/ToastContext";
 import { useEffect, useState } from "react";

@@ -51,6 +51,9 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "@types/react-dom"
         update-types: ["version-update:semver-major"]
+      # 공유 패키지 전환 기간에는 core 버전을 통합 브랜치의 버전 교체 PR로만 올린다.
+      # Dependabot이 develop에 따로 PR을 열면 core 버전이 두 경로로 바뀌므로 전환이 끝나면 이 항목을 지운다.
+      - dependency-name: "@finditem/*"
 
   - package-ecosystem: "github-actions"
     directory: "/"

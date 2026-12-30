@@ -1,4 +1,4 @@
-import authApi from "@/api/_base/axios/authApi";
+import { authApi } from "@finditem/core/api";
 import { isWebPushSupported } from "../isWebPushSupported/isWebPushSupported";
 
 /**

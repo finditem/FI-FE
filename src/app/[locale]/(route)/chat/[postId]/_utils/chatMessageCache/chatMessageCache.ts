@@ -1,6 +1,6 @@
 import { QueryClient, InfiniteData } from "@tanstack/react-query";
 import { ChatMessage } from "@/api/fetch/chatMessage/types/ChatMessageResponse";
-import { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
+import { ApiBaseResponseType } from "@finditem/core/api";
 import { ChatMessageResponse } from "@/api/fetch/chatMessage/types/ChatMessageResponse";
 
 export const addMessageToCache = (

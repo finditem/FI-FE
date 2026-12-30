@@ -3,7 +3,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { PostItem } from "@/api/fetch/post";
 import { PostListItem, LoadingState } from "@/components";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 interface DefaultListProps {
   listData?: PostItem[];

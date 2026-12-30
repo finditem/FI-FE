@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Button, Icon } from "@/components";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { BUTTON_DEFAULT_STYLE } from "../HOME_CONST";

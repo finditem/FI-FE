@@ -2,10 +2,10 @@
 
 import { Dispatch, SetStateAction } from "react";
 import { useTranslations } from "next-intl";
-import { cn, fileInputHandler } from "@/utils";
+import { cn, fileInputHandler } from "@finditem/core/utils";
 import Image from "next/image";
 import { handleClick, getImageButtonState } from "./_utils";
-import { useObjectURLs } from "@/hooks";
+import { useObjectURLs } from "@finditem/core/react";
 import { Icon } from "@/components/common";
 import { SelectedImage } from "@/types/SelectedImage";
 

@@ -13,11 +13,15 @@ jest.mock("@/hooks", () => ({
   }),
 }));
 
+jest.mock("@finditem/core/utils", () => ({
+  ...jest.requireActual("@finditem/core/utils"),
+  normalizeEnumValue: (v: unknown) => v,
+  getDateRangeLabel: () => "기간",
+}));
+
 jest.mock("@/utils", () => ({
   filterSelectionState: () => ({ isDateSelected: false, isSimpleSortSelected: false }),
   normalizedFilterValues: () => ({ normalizedSimpleSort: "LATEST" }),
-  normalizeEnumValue: (v: unknown) => v,
-  getDateRangeLabel: () => "기간",
 }));
 
 jest.mock("@/utils/deriveFilterParams/deriveFilterParams", () => ({

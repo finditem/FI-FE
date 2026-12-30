@@ -1,7 +1,7 @@
 "use client";
 
 import { keepPreviousData } from "@tanstack/react-query";
-import useAppQuery from "@/api/_base/query/useAppQuery";
+import { useAppQuery } from "@finditem/core/api";
 import { PublicDataResponse } from "@/types";
 import {
   buildPublicDataUrl,

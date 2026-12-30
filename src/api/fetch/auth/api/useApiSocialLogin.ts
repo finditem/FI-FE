@@ -1,11 +1,9 @@
-import useAppMutation from "@/api/_base/query/useAppMutation";
-import type { ApiBaseResponseType } from "@/api/_base/types/ApiBaseResponseType";
+import { useAppMutation, type ApiBaseResponseType, completeLogin } from "@finditem/core/api";
 import { useToast } from "@/context/ToastContext";
 import { useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import type { AxiosError } from "axios";
 import { useQueryClient } from "@tanstack/react-query";
-import { completeLogin } from "@/api/_base/auth/completeLogin";
 
 type SocialProvider = "kakao" | "apple";
 

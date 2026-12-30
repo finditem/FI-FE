@@ -3,8 +3,8 @@
 import { useParams, useSearchParams } from "next/navigation";
 import { InfiniteData, keepPreviousData } from "@tanstack/react-query";
 import { PublicDataResponse } from "@/types";
+import { useAppInfiniteQuery } from "@finditem/core/api";
 import { buildPublicDataUrl } from "@/utils/buildPublicDataUrl/buildPublicDataUrl";
-import useAppInfiniteQuery from "@/api/_base/query/useAppInfiniteQuery";
 
 export const usePublicDataListQuery = () => {
   const searchParams = useSearchParams();

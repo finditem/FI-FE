@@ -11,8 +11,8 @@ jest.mock("next/image", () => ({
 
 const mockUseObjectURLs = jest.fn((_files: File[]) => [] as string[]);
 
-jest.mock("@/hooks", () => ({
-  ...jest.requireActual("@/hooks"),
+jest.mock("@finditem/core/react", () => ({
+  ...jest.requireActual("@finditem/core/react"),
   useObjectURLs: (files: File[]) => mockUseObjectURLs(files),
 }));
 
@@ -21,8 +21,8 @@ jest.mock("@/components/common/Icon/Icon", () => ({
   default: ({ name }: { name: string }) => <span data-testid={`icon-${name}`} />,
 }));
 
-jest.mock("@/utils", () => {
-  const actual = jest.requireActual("@/utils");
+jest.mock("@finditem/core/utils", () => {
+  const actual = jest.requireActual("@finditem/core/utils");
   return {
     ...actual,
     fileInputHandler: jest.fn(),

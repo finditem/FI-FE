@@ -38,8 +38,9 @@ jest.mock("next/navigation", () => ({
 const mockMutate = jest.fn();
 let onSuccessCallback: (() => void) | undefined;
 
-jest.mock("@/api/_base/query/useAppMutation", () => {
-  return jest.fn((apiType: string, url: string, method: string, options?: any) => {
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
+  useAppMutation: jest.fn((apiType: string, url: string, method: string, options?: any) => {
     onSuccessCallback = options?.onSuccess;
     return {
       mutate: (variables?: any, mutationOptions?: any) => {
@@ -50,8 +51,8 @@ jest.mock("@/api/_base/query/useAppMutation", () => {
         }
       },
     };
-  });
-});
+  }),
+}));
 
 jest.mock("@/api/fetch/report/api/useReport", () => {
   return jest.fn(() => ({
@@ -94,7 +95,8 @@ jest.mock("@/components/common", () => ({
     isOpen ? <div data-testid={dialogTestId}>{children}</div> : null,
 }));
 
-jest.mock("@/utils", () => ({
+jest.mock("@finditem/core/utils", () => ({
+  ...jest.requireActual("@finditem/core/utils"),
   cn: (...args: any[]) => args.filter(Boolean).join(" "),
 }));
 
@@ -108,8 +110,8 @@ jest.mock("@/components/layout", () => ({
   ),
 }));
 
-jest.mock("@/hooks", () => ({
-  ...jest.requireActual("@/hooks"),
+jest.mock("@finditem/core/react", () => ({
+  ...jest.requireActual("@finditem/core/react"),
   useModalBackdrop: () => () => {},
   useModalLockAndEsc: () => {},
 }));

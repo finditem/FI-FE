@@ -6,7 +6,8 @@ jest.mock("@/components/common", () => ({
   Icon: ({ name, className }: any) => <svg data-testid={`icon-${name}`} className={className} />,
 }));
 
-jest.mock("@/utils", () => ({
+jest.mock("@finditem/core/utils", () => ({
+  ...jest.requireActual("@finditem/core/utils"),
   cn: (...args: any[]) => args.filter(Boolean).join(" "),
 }));
 

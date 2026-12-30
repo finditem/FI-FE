@@ -4,7 +4,7 @@ import { ReactNode } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components/common";
-import { cn } from "@/utils";
+import { cn } from "@finditem/core/utils";
 
 /**
  * 상세·작성 등 화면 상단에 두는 고정 헤더입니다.

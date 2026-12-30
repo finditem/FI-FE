@@ -1,8 +1,9 @@
 "use client";
 
-import { InquiriesCommentType } from "@/api/fetch/inquiry";
+import { InquiriesCommentType } from "@finditem/core/api";
 import { Chip, ProfileAvatar, ImageViewerModal } from "@/components";
-import { cn, formatDate } from "@/utils";
+import { cn } from "@finditem/core/utils";
+import { formatDate } from "@finditem/core/utils";
 import Image from "next/image";
 import { useState } from "react";
 import { useFormatDate } from "@/hooks";

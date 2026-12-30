@@ -4,7 +4,7 @@ import { useId } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { cn, formatCappedNumber } from "@/utils";
+import { cn, formatCappedNumber } from "@finditem/core/utils";
 
 type ListTabKey = "lost" | "found";
 
