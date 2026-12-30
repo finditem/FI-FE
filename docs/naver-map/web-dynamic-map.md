@@ -202,6 +202,12 @@ new naver.maps.Marker({
 
 HTML 형태의 `content`는 문자열이다. React 엘리먼트를 넣을 수 없으므로, 현재 `CustomOverlayMap`으로 구현한 장소 마커나 사용자 위치 마커처럼 React 컴포넌트를 지도 위에 올려야 하는 경우는 `naver.maps.OverlayView`를 상속한 커스텀 오버레이를 만들거나 `react-naver-maps`의 오버레이 컴포넌트를 쓴다.
 
+#### `CustomOverlay`의 투명한 클릭 영역
+
+`react-naver-maps`의 `CustomOverlay`는 내용을 `position: absolute`인 컨테이너로 감싸고, 컨테이너의 왼쪽 위를 좌표에 맞춘다. 내용의 가운데를 좌표에 맞추려고 `translate(-50%, -50%)`만 걸면 보이는 위치만 옮겨지고 컨테이너는 제자리에 남는다. 이 투명한 영역이 좌표 오른쪽 아래를 덮어, 그 자리에 있는 다른 마커가 눌리지 않는다.
+
+`BaseNaverMap`의 `CenteredOverlay`는 내용을 `absolute`로 띄워 컨테이너 크기를 0으로 만든다. React 컴포넌트를 지도에 올릴 때는 `CustomOverlay`를 직접 쓰지 말고 `CenteredOverlay`를 쓴다.
+
 ### Circle
 
 카카오 `Circle`과 옵션이 거의 같아서 마이그레이션 비용이 가장 낮다.

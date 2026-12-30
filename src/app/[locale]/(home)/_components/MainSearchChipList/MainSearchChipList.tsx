@@ -12,6 +12,7 @@ import {
   FEED_PARAM,
   FEED_PARAM_VALUE,
   MAIN_SEARCH_CHIPS,
+  MARKER_ID,
   MainSearchChipType,
   PLACE_FILTER_PARAM,
   PLACE_ID_PARAM,
@@ -41,7 +42,7 @@ const CHIP_TO_MAP_CATEGORY: Record<MainSearchChipType, MapCategory> = {
 };
 
 /** 칩이 여는 바텀시트 모드를 결정하는 파라미터들. 칩 전환 시 함께 비운다. */
-const MODE_KEYS = [FEED_PARAM, POST_TYPE, PLACE_FILTER_PARAM, PLACE_ID_PARAM, CATEGORY];
+const MODE_KEYS = [MARKER_ID, FEED_PARAM, POST_TYPE, PLACE_FILTER_PARAM, PLACE_ID_PARAM, CATEGORY];
 
 const isChipSelected = (
   mode: (typeof CHIP_TO_MODE)[MainSearchChipType],
@@ -62,7 +63,8 @@ const isChipSelected = (
  * - 분실물/발견물은 `?feed=post`(시트 열림) + `?post-type`(타입 필터)을 함께 세팅합니다. 시트 안
  *   필터 행의 "모두보기" 첫 클릭은 `?post-type`만 지워 전체 피드로 두고, 재클릭 시(타입/카테고리
  *   필터 없음) `?feed=post`도 지워져 피드 시트가 닫힙니다.
- * - 다른 칩으로 전환하면 이전 모드 쿼리와 `?category` 하위 필터를 함께 비웁니다.
+ * - 칩을 누르면 이전 모드 쿼리와 `?category` 하위 필터를 함께 비웁니다. 바텀시트는 `?marker-id`를
+ *   칩 모드보다 먼저 보므로, 선택된 게시글 마커도 함께 비워야 칩에 맞는 시트가 열립니다.
  */
 const MainSearchChipList = () => {
   const t = useTranslations("MainSearchChipList");
