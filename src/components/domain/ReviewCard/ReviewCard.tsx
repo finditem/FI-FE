@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useHideReview } from "@/api/fetch/review";
 import { Button, Chip, KebabMenuButton, ProfileAvatar } from "@/components";
+import { useToast } from "@/context/ToastContext";
 import useFormatDate from "@/hooks/useFormatDate/useFormatDate";
 import { useClickOutside } from "@finditem/core/react";
 import type { ReviewCardData } from "@/types";
@@ -25,15 +26,19 @@ interface ReviewCardProps {
  */
 const ReviewCard = ({ data, showHideMenu = true, onHidden }: ReviewCardProps) => {
   const t = useTranslations("ReviewCard");
+  const tHide = useTranslations("useHideReview");
+  const { addToast } = useToast();
   const formatDate = useFormatDate();
   const [isKebabMenuOpen, setIsKebabMenuOpen] = useState(false);
   const kebabMenuRef = useClickOutside(() => setIsKebabMenuOpen(false));
   const { avatarUrl, nickname, location, createdAt, content, tagLabel, extraTagCount } = data;
   const { mutate: hideReview, isPending: isHiding } = useHideReview(data.id, {
     onSuccess: () => {
+      addToast(tHide("hideSuccess"), "success");
       setIsKebabMenuOpen(false);
       onHidden?.(data.id);
     },
+    onError: () => addToast(tHide("hideError"), "error"),
   });
 
   return (
