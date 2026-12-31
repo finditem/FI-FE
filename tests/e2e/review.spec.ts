@@ -120,10 +120,16 @@ const hideFirstReview = async (page: Page) => {
 /** 후기 작성 화면에서 필수 항목과 내용을 채우고 등록 버튼을 누릅니다. */
 const submitReview = async (page: Page) => {
   await page.goto(`/write/review/${ROOM_ID}`, GOTO_OPTS);
-  await page.getByRole("radio", { name: "감사" }).click({ timeout: 30_000 });
+  const feeling = page.getByRole("radio", { name: "감사" });
+  await expect(feeling).toBeVisible({ timeout: 30_000 });
+  // 하이드레이션 전에 누른 클릭은 무시되므로, 선택이 적용될 때까지 다시 누른다.
+  await expect(async () => {
+    await feeling.click();
+    await expect(feeling).toBeChecked({ timeout: 500 });
+  }).toPass({ timeout: 15_000 });
   await page.getByText("친절하고 따뜻하게 대해주셨어요.").click();
   await page.getByPlaceholder("어떤 점이 고마웠는지 알려주세요. (최대 300자)").fill(REVIEW_CONTENT);
-  await page.getByRole("button", { name: "후기 남기기" }).click();
+  await page.getByRole("button", { name: "후기 남기기" }).click({ timeout: 15_000 });
 };
 
 test.describe("찾길 후기", () => {
