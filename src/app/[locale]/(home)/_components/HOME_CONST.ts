@@ -23,7 +23,7 @@ export const LOST_FIND_ACTION_DATA = [
 ] as const;
 
 export const POLICE_BANNER = {
-  href: "/public-data?type=lost",
+  href: "/list?type=lost&source=police",
 } as const;
 
 export const SUPPORT_MENU_ITEMS = [

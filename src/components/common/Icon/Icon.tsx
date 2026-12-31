@@ -2,12 +2,18 @@
 
 import { lazy, Suspense, useSyncExternalStore } from "react";
 import type { ComponentType, SVGProps } from "react";
+import LoadingSvg from "@/assets/loading.svg";
 import { iconImports, spriteIconNames } from "./index";
 import type { IconName } from "./index";
 
 type SvgComponent = ComponentType<SVGProps<SVGSVGElement>>;
 
 const lazyIconCache = new Map<keyof typeof iconImports, SvgComponent>();
+
+// 로딩 스피너는 데이터가 오기 전에만 보이는 아이콘이라, 동적 import로 그리면 하이드레이션과 청크 도착을
+// 기다리는 동안 빈 칸만 보이다가 로딩이 끝난다. 그래서 이 아이콘만 번들에 넣어 서버 렌더부터 바로 그린다.
+// foreignObject를 써서 스프라이트에는 넣을 수 없다.
+const eagerIcons: Partial<Record<IconName, SvgComponent>> = { Loading: LoadingSvg };
 
 const emptySubscribe = () => () => {};
 
@@ -89,7 +95,11 @@ function LazyIcon({
   size,
   ariaProps,
   ...props
-}: { name: keyof typeof iconImports; size: number; ariaProps: AriaProps } & SVGProps<SVGSVGElement>) {
+}: {
+  name: keyof typeof iconImports;
+  size: number;
+  ariaProps: AriaProps;
+} & SVGProps<SVGSVGElement>) {
   const isHydrated = useIsHydrated();
 
   const fallback = (
@@ -116,6 +126,11 @@ export default function Icon({ name, size = 24, title, ...props }: Props) {
     "aria-hidden": (title ? "false" : "true") as "true" | "false",
   };
 
+  const EagerSvg = eagerIcons[name];
+  if (EagerSvg) {
+    return <EagerSvg width={size} height={size} {...ariaProps} {...props} />;
+  }
+
   if (spriteIconNames.has(name as never)) {
     return (
       <svg width={size} height={size} {...ariaProps} {...props}>
@@ -125,6 +140,11 @@ export default function Icon({ name, size = 24, title, ...props }: Props) {
   }
 
   return (
-    <LazyIcon name={name as keyof typeof iconImports} size={size} ariaProps={ariaProps} {...props} />
+    <LazyIcon
+      name={name as keyof typeof iconImports}
+      size={size}
+      ariaProps={ariaProps}
+      {...props}
+    />
   );
 }

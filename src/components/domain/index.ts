@@ -39,3 +39,10 @@ export type {
   FindStatusFilterValue,
 } from "./FilterSectionBottomSheet/_types/types";
 export * from "./FilterSectionBottomSheet/_constants/CONSTANTS";
+export { default as CompactFilterBar } from "./CompactFilterBar/CompactFilterBar";
+export type { AppliedFilterItem } from "./CompactFilterBar/CompactFilterBar";
+export { default as PublicDataItemCard } from "./PublicDataItemCard/PublicDataItemCard";
+export { default as PublicDataList } from "./PublicDataList/PublicDataList";
+export { default as PublicDataFilterBottomSheet } from "./PublicDataFilterBottomSheet/PublicDataFilterBottomSheet";
+export type { PublicFilterStateType } from "./PublicDataFilterBottomSheet/_types/PublicFilterStateType";
+export { PUBLIC_DEFAULT_FILTERS } from "./PublicDataFilterBottomSheet/_constants/PUBLIC_DATA_FILTER";

@@ -207,7 +207,7 @@
   "FilterBottomSheet": {
     "title": "Filters",
     "tabAriaLabel": "{label} filter",
-    "regionPlaceholder": "Search for a location",
+    "regionPlaceholder": "Enter a region name",
     "clearRegionAriaLabel": "Clear location search",
     "noRegionResults": "No results found.",
     "categoryRadioGroupAriaLabel": "Select category",
@@ -227,6 +227,13 @@
     "statusAriaLabel": "Type filter",
     "sectionAriaLabel": "Filters",
     "dateDefaultLabel": "Date"
+  },
+  "CompactFilterBar": {
+    "sectionAriaLabel": "Filters",
+    "openFilterAriaLabel": "Open filters, {count} applied",
+    "appliedListAriaLabel": "Applied filters",
+    "removeFilterAriaLabel": "Remove {label} filter",
+    "resetAriaLabel": "Clear all filters"
   },
   "ContentShareModal": {
     "title": "Share this post",
@@ -611,16 +618,6 @@
     "AUTH403-RESTRICTED_ACCOUNT": "Account restricted",
     "AUTH500-EMAIL_SEND_FAILED": "We couldn't send the email. Please try again in a moment."
   },
-  "PublicDataPage": {
-    "postTypeLost": "Lost",
-    "postTypeFound": "Found",
-    "postDescriptionLost": "lost items",
-    "postDescriptionFound": "found items",
-    "searchTitle": "{keyword} search results | Finditem!",
-    "searchDescription": "Looking for {keyword} on Finditem? Search {keyword} lost items posted on the police lost & found center, Lost112!",
-    "listTitle": "Police {postType} items",
-    "listDescription": "Browse {postDescription} data from the police lost & found center, Lost112, more easily."
-  },
   "PublicDefaultTabs": {
     "region": "Region",
     "category": "Category"
@@ -738,6 +735,17 @@
   },
   "DefaultListSection": {
     "errorToast": "Couldn't load the list. Please try again."
+  },
+  "ListBanner": {
+    "titleLost": "Items their owners are looking for",
+    "titleFound": "Items waiting for their owners",
+    "logoAlt": "finditem!",
+    "policeLogoAlt": "Korean National Police Agency Lost & Found"
+  },
+  "ListSourceChips": {
+    "groupAriaLabel": "Post source",
+    "local": "Neighborhood",
+    "police": "Police"
   },
   "DefaultListView": {
     "searchAriaLabel": "Search posts"
