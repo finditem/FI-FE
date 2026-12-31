@@ -1,6 +1,6 @@
 import type { ReviewDetailResponse } from "@/api/fetch/review";
 import type { ReviewCardData } from "@/types";
-import type { ReviewListItem } from "@/api/fetch/review";
+import type { ReviewListItem, ReviewListResponse } from "@/api/fetch/review";
 
 const minutesAgo = (minutes: number) => new Date(Date.now() - minutes * 60 * 1000).toISOString();
 
@@ -81,3 +81,20 @@ export const MOCK_REVIEW_LIST_ITEM: ReviewListItem = {
     withdrawn: false,
   },
 };
+
+/** 후기 목록 e2e에서 숨김 전후를 구분하기 위한 두 번째 항목입니다. */
+export const MOCK_REVIEW_LIST_ITEM_SECOND: ReviewListItem = {
+  ...MOCK_REVIEW_LIST_ITEM,
+  reviewId: 2,
+  helpTypes: ["SAFE_STORAGE"],
+  content: "물건을 깨끗하게 보관해 주셔서 감사했어요.",
+  user: { ...MOCK_REVIEW_LIST_ITEM.user, userId: 11, nickname: "성수고양이" },
+};
+
+/** 후기 목록 조회 응답을 만듭니다. */
+export const createMockReviewListResponse = (reviewList: ReviewListItem[]): ReviewListResponse => ({
+  isSuccess: true,
+  code: "200",
+  message: "OK",
+  result: { reviewList, reviewCount: reviewList.length, nextCursor: null, hasNext: false },
+});

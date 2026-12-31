@@ -12,6 +12,10 @@ jest.mock("@/api/fetch/review", () => ({
   })),
 }));
 
+jest.mock("@/context/ToastContext", () => ({
+  useToast: () => ({ addToast: jest.fn() }),
+}));
+
 const mockUseHideReview = jest.mocked(useHideReview);
 
 const openKebabMenu = () =>
@@ -81,7 +85,7 @@ describe("ReviewCard", () => {
     render(<ReviewCard data={MOCK_REVIEW_CARD} onHidden={onHidden} />);
     openKebabMenu();
 
-    const { onSuccess } = mockUseHideReview.mock.calls[0][1] ?? {};
+    const onSuccess = mockUseHideReview.mock.calls[0][1]?.onSuccess as (() => void) | undefined;
     act(() => onSuccess?.());
 
     expect(onHidden).toHaveBeenCalledWith(MOCK_REVIEW_CARD.id);
