@@ -1,6 +1,5 @@
-import type { ReviewDetailResponse } from "@/api/fetch/review";
+import type { ReviewDetailResponse, ReviewListItem, ReviewListResponse } from "@finditem/core/api";
 import type { ReviewCardData } from "@/types";
-import type { ReviewListItem, ReviewListResponse } from "@/api/fetch/review";
 
 const minutesAgo = (minutes: number) => new Date(Date.now() - minutes * 60 * 1000).toISOString();
 

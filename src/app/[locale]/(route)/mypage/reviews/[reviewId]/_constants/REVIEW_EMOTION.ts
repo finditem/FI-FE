@@ -1,4 +1,4 @@
-import type { ReviewEmotionType } from "@/api/fetch/review";
+import type { ReviewEmotionType } from "@finditem/core/api";
 
 /**
  * 감정별 히어로 캐릭터 일러스트 경로(`public/reviews` 하위).

@@ -2,7 +2,7 @@
 
 import { PostListItem, EmptyState, LoadingState, ReviewCard } from "@/components";
 import { UserCommentsDataType, UserPostsDataType, UserProfileItem } from "@/api/fetch/user";
-import type { ReviewHelpType, ReviewListItem } from "@/api/fetch/review";
+import type { ReviewHelpType, ReviewListItem } from "@finditem/core/api";
 import type { ReviewCardData } from "@/types";
 import { UserProfileTabKey } from "../../_types/UserProfileTabType";
 import { UserCommentItem } from "../_internal";

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { useHideReview } from "@/api/fetch/review";
+import { useHideReview } from "@finditem/core/api";
 import { Button, Chip, KebabMenuButton, ProfileAvatar } from "@/components";
 import { useToast } from "@/context/ToastContext";
 import useFormatDate from "@/hooks/useFormatDate/useFormatDate";

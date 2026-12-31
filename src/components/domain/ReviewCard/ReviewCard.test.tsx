@@ -1,11 +1,12 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { MOCK_REVIEW_CARD } from "@/mock/data";
-import { useHideReview } from "@/api/fetch/review";
+import { useHideReview } from "@finditem/core/api";
 import ReviewCard from "./ReviewCard";
 
 const mockHideMutate = jest.fn();
 
-jest.mock("@/api/fetch/review", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   useHideReview: jest.fn(() => ({
     mutate: mockHideMutate,
     isPending: false,
