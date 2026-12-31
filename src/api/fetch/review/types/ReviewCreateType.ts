@@ -1,13 +1,4 @@
-/** 감정 유형. MOVED(감동), GRATEFUL(감사), HEART_FLUTTERED(심쿵) */
-export type ReviewEmotionType = "MOVED" | "GRATEFUL" | "HEART_FLUTTERED";
-
-/** 도움 경험. 1개 이상 선택 */
-export type ReviewHelpType =
-  | "KIND_AND_WARM"
-  | "TRUSTWORTHY_COMMUNICATION"
-  | "QUICK_RESPONSE"
-  | "SAFE_STORAGE"
-  | "USEFUL_INFORMATION";
+import type { ReviewEmotionType, ReviewHelpType } from "./ReviewCommonType";
 
 export interface ReviewCreateRequest {
   /** 찾기 완료 id. 채팅방 상세의 findCompletion.findCompletionId 값 */
