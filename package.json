@@ -34,7 +34,7 @@
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
     "@emotion/is-prop-valid": "^1.4.0",
-    "@finditem/core": "0.3.0-canary-20261229122908-bf880a3f75ff9c5ebfb6bb6e23ed0288ee482d7e",
+    "@finditem/core": "0.3.0-canary-20261231154126-c91c9a2b0e85cde3719d16b083a4537608e6c922",
     "@hookform/resolvers": "^5.4.0",
     "@next/third-parties": "^16.5.3",
     "@sentry/nextjs": "^11.28.0",

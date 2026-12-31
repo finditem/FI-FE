@@ -1,5 +1,5 @@
 import { WEB_PUSH_UNSUBSCRIBE_BEFORE_LOGOUT_TIMEOUT_MS } from "@/constants/WEB_PUSH";
-import { unsubscribeWebPushFromServer } from "@/utils";
+import { unsubscribeWebPushFromServer } from "@finditem/core/api";
 
 /**
  * 웹 푸시 해지를 제한 시간만 기다리고 로그아웃을 계속할 수 있게 합니다.
