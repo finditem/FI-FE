@@ -1,5 +1,5 @@
 import type { ApiBaseResponseType } from "@finditem/core/api";
-import type { ReviewHelpType } from "./ReviewCreateType";
+import type { ReviewEmotionType, ReviewHelpType } from "./ReviewCommonType";
 
 export type ReviewListType = "RECEIVED" | "SENT";
 
@@ -12,7 +12,7 @@ export interface ReviewListUser {
 
 export interface ReviewListItem {
   reviewId: number;
-  emotion: "MOVED" | "GRATEFUL" | "HEART_FLUTTERED";
+  emotion: ReviewEmotionType;
   helpTypes: ReviewHelpType[];
   content: string | null;
   createdAt: string;

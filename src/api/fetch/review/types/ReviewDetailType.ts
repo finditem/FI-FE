@@ -1,13 +1,4 @@
-/** 감정 유형. MOVED(감동), GRATEFUL(감사), HEART_FLUTTERED(심쿵) */
-export type ReviewEmotionType = "MOVED" | "GRATEFUL" | "HEART_FLUTTERED";
-
-/** 도움 경험. 응답에 담긴 순서대로 노출한다. */
-export type ReviewHelpType =
-  | "KIND_AND_WARM"
-  | "TRUSTWORTHY_COMMUNICATION"
-  | "QUICK_RESPONSE"
-  | "SAFE_STORAGE"
-  | "USEFUL_INFORMATION";
+import type { ReviewEmotionType, ReviewHelpType } from "./ReviewCommonType";
 
 /** 후기 당사자(보낸/받은 사용자). 탈퇴한 사용자면 userId·nickname·profileImageUrl이 null이다. */
 export interface ReviewUser {

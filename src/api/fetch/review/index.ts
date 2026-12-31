@@ -1,4 +1,5 @@
-export * from "./types/ReviewCreateType";
+export type { ReviewEmotionType, ReviewHelpType } from "./types/ReviewCommonType";
+export type { ReviewCreateRequest, ReviewIdResponse } from "./types/ReviewCreateType";
 
 export { usePostReview } from "./api/usePostReview";
 export { useHideReview } from "./api/useHideReview";

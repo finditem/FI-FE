@@ -2,17 +2,15 @@
 
 import { AxiosError } from "axios";
 import { useQueryClient } from "@tanstack/react-query";
-import { useTranslations } from "next-intl";
-import { useAppMutation, ApiBaseResponseType } from "@finditem/core/api";
-import { useToast } from "@/context/ToastContext";
-
-interface UseHideReviewOptions {
-  onSuccess?: () => void;
-}
+import {
+  useAppMutation,
+  type ApiBaseResponseType,
+  type AppMutationOptions,
+} from "@finditem/core/api";
 
 /**
  * 현재 사용자의 후기 목록에서 후기를 숨긴다. 숨긴 후기는 상대방 목록에는 영향을 주지 않으며 복구할
- * 수 없으므로, 성공한 뒤 후기 목록 캐시를 무효화한다.
+ * 수 없으므로, 성공한 뒤 후기 목록 캐시를 무효화한다. 토스트 같은 화면 반응은 쓰는 쪽에서 options로 넘긴다.
  *
  * @example
  * ```ts
@@ -22,23 +20,25 @@ interface UseHideReviewOptions {
  * hideReview(undefined);
  * ```
  */
-export const useHideReview = (reviewId: number, options?: UseHideReviewOptions) => {
-  const { addToast } = useToast();
+export const useHideReview = (
+  reviewId: number,
+  options?: AppMutationOptions<
+    undefined,
+    ApiBaseResponseType<null>,
+    AxiosError<ApiBaseResponseType<null>>
+  >
+) => {
   const queryClient = useQueryClient();
-  const t = useTranslations("useHideReview");
 
   return useAppMutation<
     undefined,
     ApiBaseResponseType<null>,
     AxiosError<ApiBaseResponseType<null>>
   >("auth", `/reviews/${reviewId}/hide`, "post", {
-    onSuccess: () => {
+    ...options,
+    onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: ["/users/me/reviews"] });
-      addToast(t("hideSuccess"), "success");
-      options?.onSuccess?.();
-    },
-    onError: () => {
-      addToast(t("hideError"), "error");
+      options?.onSuccess?.(...args);
     },
   });
 };
