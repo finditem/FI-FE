@@ -1,5 +1,4 @@
-import { ApiBaseResponseType } from "@finditem/core/api";
-import { ReviewListItem } from "@/api/fetch/review";
+import { ApiBaseResponseType, ReviewListItem } from "@finditem/core/api";
 import { CategoryType, ItemStatus, PostType } from "@/types";
 
 export interface GetUserProfileDataResponse extends ApiBaseResponseType<UserProfileIdDataType> {}

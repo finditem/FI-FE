@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import "@testing-library/jest-dom";
-import type { ReviewDetailResponse } from "@/api/fetch/review";
+import type { ReviewDetailResponse } from "@finditem/core/api";
 import { MOCK_REVIEW_DETAIL } from "@/mock/data";
 import ReviewLetterDetail from "./ReviewLetterDetail";
 

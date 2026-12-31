@@ -1,7 +1,7 @@
 "use client";
 
 import { notFound } from "next/navigation";
-import { useGetReview } from "@/api/fetch/review";
+import { useGetReview } from "@finditem/core/api";
 import { ErrorState } from "@/components";
 import ReviewDetailHero from "../ReviewDetailHero/ReviewDetailHero";
 import ReviewLetterDetail from "../ReviewLetterDetail/ReviewLetterDetail";

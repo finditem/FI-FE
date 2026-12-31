@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useGetMyReviews, type ReviewHelpType, type ReviewListItem } from "@/api/fetch/review";
+import { useGetMyReviews, type ReviewHelpType, type ReviewListItem } from "@finditem/core/api";
 import { EmptyState, LoadingState, ReviewCard } from "@/components";
 import { useToast } from "@/context/ToastContext";
 import { useInfiniteScroll } from "@finditem/core/react";
