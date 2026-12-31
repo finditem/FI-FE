@@ -12,3 +12,4 @@ export * from "./auth.data";
 export * from "./share.data";
 export * from "./public.data";
 export * from "./hello.data";
+export * from "./report.data";
