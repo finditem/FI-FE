@@ -1,5 +1,7 @@
 import { usePatchProfile } from "@/api/fetch/user";
+import { useToast } from "@/context/ToastContext";
 import { useRouter } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { FormEvent } from "react";
 import { useFormContext } from "react-hook-form";
 
@@ -16,7 +18,22 @@ export const useProfileFormSubmit = ({
 }: useProfileFormSubmitProps) => {
   const router = useRouter();
   const { getValues, reset } = useFormContext();
-  const { mutate: PatchUserMeMutate, isPending } = usePatchProfile();
+  const t = useTranslations("usePatchProfile");
+  const { addToast } = useToast();
+  const { mutate: PatchUserMeMutate, isPending } = usePatchProfile({
+    onSuccess: () => addToast(t("updateSuccess"), "success"),
+    onError: (error) => {
+      const errorCode = error.response?.data.code;
+
+      if (errorCode === "USER404-NOT_FOUND") {
+        addToast(t("notMember"), "warning");
+        router.replace("/login?reason=session-expired");
+      }
+      if (errorCode === "AUTH409-NICKNAME_DUPLICATED") {
+        addToast(t("nicknameDuplicated"), "warning");
+      }
+    },
+  });
 
   // 실제 API 호출을 수행하는 로직
   const executeMutation = (formData: FormData) => {

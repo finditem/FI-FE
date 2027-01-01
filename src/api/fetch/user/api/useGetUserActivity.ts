@@ -1,11 +1,14 @@
 import { useAppInfiniteQuery, ApiBaseResponseType } from "@finditem/core/api";
 import { useAuthStore } from "@finditem/core/store";
-import { ActivityFilterValue } from "@/app/[locale]/(route)/mypage/activities/_types/ActivityFilterType";
-import { ActivityGroupItemType, MypageActivityResponse } from "../types/MypageActivityResponse";
+import {
+  ActivityGroupItemType,
+  ActivityType,
+  MypageActivityResponse,
+} from "../types/MypageActivityResponse";
 import { InfiniteData, keepPreviousData } from "@tanstack/react-query";
 
 interface useGetUserActivityParams {
-  type?: ActivityFilterValue;
+  type?: ActivityType;
   startDate?: string | null;
   endDate?: string | null;
   keyword?: string;

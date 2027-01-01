@@ -18,3 +18,10 @@ export interface CommentItem {
   createdAt: string;
   like: boolean;
 }
+
+/**
+ * 간단 정렬 타입
+ * - LATEST: 최신순
+ * - OLDEST: 오래된순
+ */
+export type SimpleSortType = "LATEST" | "OLDEST";

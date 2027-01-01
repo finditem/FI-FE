@@ -1,7 +1,9 @@
-import { useAppMutation, ApiBaseResponseType } from "@finditem/core/api";
+import {
+  useAppMutation,
+  type ApiBaseResponseType,
+  type AppMutationOptions,
+} from "@finditem/core/api";
 import { useAgreeStore } from "@finditem/core/store";
-import { useRouter } from "@/i18n/navigation";
-import { isValidCallbackUrl } from "@finditem/core/utils";
 
 export interface KakaoTermType {
   privacyPolicyAgreed?: boolean;
@@ -10,8 +12,21 @@ export interface KakaoTermType {
   marketingConsent?: boolean;
 }
 
-export const usePatchKakaoTerms = () => {
-  const router = useRouter();
+/**
+ * 소셜 가입자의 약관 동의를 저장하고 동의 상태를 갱신한다.
+ *
+ * @param options - 성공하거나 실패했을 때 실행할 콜백. 성공 콜백은 동의 상태를 갱신한 뒤 실행한다.
+ *
+ * @example
+ * ```ts
+ * const { mutate: patchTerms } = usePatchKakaoTerms({ onSuccess: moveAfterLogin });
+ *
+ * patchTerms({ privacyPolicyAgreed: true, termsOfServiceAgreed: true });
+ * ```
+ */
+export const usePatchKakaoTerms = (
+  options?: AppMutationOptions<KakaoTermType, ApiBaseResponseType<undefined>, undefined>
+) => {
   const { setAgreed } = useAgreeStore();
 
   return useAppMutation<KakaoTermType, ApiBaseResponseType<undefined>, undefined>(
@@ -19,21 +34,10 @@ export const usePatchKakaoTerms = () => {
     "/users/me/terms",
     "patch",
     {
-      onSuccess: () => {
+      ...options,
+      onSuccess: (...args) => {
         setAgreed();
-
-        const isTemporaryPassword = sessionStorage.getItem("isTemporaryPassword") === "true";
-        sessionStorage.removeItem("isTemporaryPassword");
-
-        if (isTemporaryPassword) {
-          router.replace("/change-password?reason=temporary-password");
-          return;
-        }
-
-        const rawCallback = sessionStorage.getItem("callbackUrl");
-        sessionStorage.removeItem("callbackUrl");
-        router.replace(isValidCallbackUrl(rawCallback) ? rawCallback : "/");
-        router.refresh();
+        return options?.onSuccess?.(...args);
       },
     }
   );

@@ -5,22 +5,4 @@
  */
 
 export type { CategoryType, ItemStatus, PostType } from "@finditem/core/api";
-
-/**
- * 마이페이지 활동 내역 타입
- * - POST: 게시글
- * - COMMENT: 댓글
- * - FAVORITE: 즐겨찾기
- * - INQUIRY: 문의
- * - REPORT: 신고
- */
-
-export type ActivityType = "POST" | "COMMENT" | "FAVORITE" | "INQUIRY" | "REPORT";
-
-/**
- * 간단 정렬 타입
- * - LATEST: 최신순
- * - OLDEST: 오래된순
- */
-
-export type SimpleSortType = "LATEST" | "OLDEST";
+export type { ActivityType, SimpleSortType } from "@/api/fetch/user";
