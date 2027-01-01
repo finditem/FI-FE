@@ -38,6 +38,8 @@ const setupChatRoom = async (page: Page) => {
     translationStatus: 200,
     hasOlder: false,
   };
+  let releaseRead: () => void = () => {};
+  const readGate = new Promise<void>((resolve) => (releaseRead = resolve));
   let readDone = false;
   let refetchedAfterRead = 0;
   let releaseImage: (() => void) | undefined;
@@ -95,6 +97,7 @@ const setupChatRoom = async (page: Page) => {
         });
       }
       if (pathname === READ_PATH) {
+        await readGate;
         readDone = true;
         return route.fulfill({ json: ok(null) });
       }
@@ -105,8 +108,14 @@ const setupChatRoom = async (page: Page) => {
   return {
     socket,
     state,
-    /** 들어갈 때의 읽음 처리와 그 뒤의 재조회가 끝나야, 이후 동작이 만든 변화만 확인할 수 있습니다. */
-    waitForEntered: () => expect.poll(() => refetchedAfterRead).toBeGreaterThan(0),
+    /**
+     * 들어갈 때의 읽음 처리와 그 뒤의 재조회가 끝나야, 이후 동작이 만든 변화만 확인할 수 있습니다.
+     * 첫 메시지가 보이기 전에 읽음 처리가 끝나면 앱이 재조회하지 않으므로, 읽음 응답을 이때까지 붙잡아 둡니다.
+     */
+    waitForEntered: () => {
+      releaseRead();
+      return expect.poll(() => refetchedAfterRead).toBeGreaterThan(0);
+    },
     of: (path: string) => requests.filter((request) => request.path === path),
     holdImage: () => {
       imageGate = new Promise((resolve) => (releaseImage = resolve));
