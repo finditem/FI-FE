@@ -15,7 +15,8 @@ jest.mock("@/context/ToastContext", () => ({
   useToast: () => ({ addToast: jest.fn() }),
 }));
 
-jest.mock("@/api/fetch/auth", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   useApiKakaoLogin: () => mockUseApiKakaoLogin(),
 }));
 

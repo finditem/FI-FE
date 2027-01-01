@@ -2,8 +2,12 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useToast } from "@/context/ToastContext";
 import { useRouter } from "@/i18n/navigation";
-import { useApiLogout } from "@/api/fetch/auth";
-import { expireSession, isAuthenticationError, resetClientSession } from "@finditem/core/api";
+import {
+  useApiLogout,
+  expireSession,
+  isAuthenticationError,
+  resetClientSession,
+} from "@finditem/core/api";
 import { unsubscribeWebPushBeforeLogout } from "./_internal/unsubscribeWebPushBeforeLogout/unsubscribeWebPushBeforeLogout";
 
 /**

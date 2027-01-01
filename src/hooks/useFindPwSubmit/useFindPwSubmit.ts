@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { ApiFindPwType, useApiFindPw } from "@/api/fetch/auth";
+import { ApiFindPwType, useApiFindPw } from "@finditem/core/api";
 import { useFindPwErrorMessage } from "../useFindPwErrorMessage/useFindPwErrorMessage";
 import useErrorToast from "../useErrorToast/useErrorToast";
 import { useToast } from "@/context/ToastContext";

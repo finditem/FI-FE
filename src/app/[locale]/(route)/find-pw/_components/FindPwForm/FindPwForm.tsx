@@ -6,7 +6,7 @@ import { Button, InputText } from "@/components";
 import { cn } from "@finditem/core/utils";
 import { Link } from "@/i18n/navigation";
 import { useFindPwSubmit } from "@/hooks";
-import { ApiFindPwType } from "@/api/fetch/auth";
+import { ApiFindPwType } from "@finditem/core/api";
 import { trackClickLoginButton } from "@/utils/analytics/analytics";
 
 const FindPwForm = () => {

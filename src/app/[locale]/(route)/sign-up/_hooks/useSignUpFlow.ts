@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useRouter } from "@/i18n/navigation";
 import { FormType } from "../types/FormType";
 import { useRoutingGard } from "./useRoutingGard";
-import { ApiSignUpType } from "@/api/fetch/auth";
+import { ApiSignUpType } from "@finditem/core/api";
 
 interface useSignUpFlowProps {
   onSubmit: (data: ApiSignUpType) => void;
