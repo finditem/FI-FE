@@ -4,15 +4,19 @@ import { useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { useSearchLocation } from "@/api/fetch/mapController";
 import { PostListItem } from "@/components";
+import useMapPostFilter from "../../_hooks/useMapPostFilter/useMapPostFilter";
 import MainSearchEmpty from "../MainSearchEmpty/MainSearchEmpty";
 import HomeFilterSection from "../HomeFilterSection/HomeFilterSection";
 import SearchLoading from "../SearchLoading/SearchLoading";
 import { useInfiniteScroll } from "@finditem/core/react";
 import { useVWorldAddressSearch } from "@/hooks";
+import { useMainNaverMapStore } from "@/store";
 import { trackSearchResults } from "@/utils/analytics/analytics";
 
 const PostSheetContent = () => {
   const searchParams = useSearchParams();
+  const mapZoom = useMainNaverMapStore((s) => s.mapZoom);
+  const filter = useMapPostFilter();
   const searchKeyword = searchParams.get("search")?.trim() ?? "";
 
   const {
@@ -39,6 +43,9 @@ const PostSheetContent = () => {
   } = useSearchLocation({
     latitude,
     longitude,
+    mapZoom,
+    ...filter,
+    keyword: searchParams.get("search") ?? undefined,
   });
 
   const { ref: loadMoreRef } = useInfiniteScroll({

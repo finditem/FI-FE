@@ -2,14 +2,24 @@
 
 import { useAppQuery } from "@finditem/core/api";
 import { PlaceType, SearchLocationPlacesResponse } from "../types/SearchLocationPlacesType";
-import { useMainNaverMapStore } from "@/store";
+import { MapView } from "../types/MapQueryType";
 import { getServerMapLevel } from "@finditem/core/utils";
 import { debounce } from "es-toolkit/compat";
 import { useEffect, useRef, useState } from "react";
 import { keepPreviousData } from "@tanstack/react-query";
 
-const useSearchLocationPlaces = (type: PlaceType | null) => {
-  const { latLng, mapZoom } = useMainNaverMapStore();
+/**
+ * 지도 중심 주변의 장소를 조회한다. 중심이 바뀌면 0.5초 동안 멈춘 뒤 조회한다.
+ *
+ * @param type - 장소 종류. `null`이면 조회하지 않는다.
+ * @param view - 지도 중심 좌표와 네이버 줌
+ *
+ * @example
+ * ```ts
+ * const { data: placesData } = useSearchLocationPlaces("CAFE", { latLng, mapZoom });
+ * ```
+ */
+const useSearchLocationPlaces = (type: PlaceType | null, { latLng, mapZoom }: MapView) => {
   const level = getServerMapLevel(mapZoom);
   const { lat, lng } = latLng;
 

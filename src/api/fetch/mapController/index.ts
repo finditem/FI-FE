@@ -3,6 +3,7 @@ export * from "./types/GetMarkerType";
 export * from "./types/MapPostSummaryType";
 export * from "./types/SearchLocationPlacesType";
 export * from "./types/NearbyPostType";
+export * from "./types/MapQueryType";
 
 export { default as useRecentFound } from "./api/useRecentFound";
 export { default as useGetMarker, isMarkerFetchDisabledByZoom } from "./api/useGetMarker";

@@ -1,20 +1,10 @@
 "use client";
 
 import { useAxios, useAppCompositeInfiniteQuery } from "@finditem/core/api";
-import { useMainNaverMapStore } from "@/store";
 import { getServerMapLevel } from "@finditem/core/utils";
-import { useSearchParams } from "next/navigation";
-import { POST_TYPE } from "@/app/[locale]/(home)/_components/HOME_CONST";
 import { MapPostSummaryPostItem, MapPostSummaryResponse } from "../types/MapPostSummaryType";
-import { PostType } from "@/types";
+import { MapPostFilter } from "../types/MapQueryType";
 import { InfiniteData, keepPreviousData } from "@tanstack/react-query";
-
-export const mapPostTypeQueryToApiParam = (value: string | null): PostType | undefined => {
-  const v = value?.trim().toLowerCase();
-  if (v === "lost") return "LOST";
-  if (v === "find") return "FOUND";
-  return undefined;
-};
 
 const MAP_SUMMARY_PAGE_SIZE = 10;
 
@@ -25,24 +15,35 @@ export type MapPostSummaryPageParam =
       lastPostId: number;
     };
 
-const useMapPostSummary = (postId: number) => {
+interface UseMapPostSummaryParams extends MapPostFilter {
+  mapZoom: number;
+}
+
+/**
+ * 고른 게시글 마커 주변의 게시글을 거리순으로 이어서 조회한다.
+ *
+ * @param postId - 고른 마커의 게시글 번호. `0`이면 조회하지 않는다.
+ * @param params - 네이버 줌과 게시글 필터
+ *
+ * @example
+ * ```ts
+ * const { data: posts, fetchNextPage } = useMapPostSummary(postId, { mapZoom, postType: "LOST" });
+ * ```
+ */
+const useMapPostSummary = (
+  postId: number,
+  { mapZoom, postType, postStatus, category, keyword }: UseMapPostSummaryParams
+) => {
   const axios = useAxios("public");
-  const { mapZoom } = useMainNaverMapStore();
   const level = getServerMapLevel(mapZoom);
-  const searchParams = useSearchParams();
-  const apiPostType = mapPostTypeQueryToApiParam(searchParams.get(POST_TYPE));
-  const postStatus = searchParams.get("postStatus");
-  const category = searchParams.get("category");
-  const apiCategory = category?.toUpperCase();
-  const keyword = searchParams.get("keyword");
 
   const queryKey = [
     "map-post-summary",
     postId,
     level,
-    apiPostType ?? "all",
+    postType ?? "all",
     postStatus ?? "",
-    apiCategory ?? "",
+    category ?? "",
     keyword ?? "",
   ] as const;
 
@@ -50,14 +51,14 @@ const useMapPostSummary = (postId: number) => {
     const params = new URLSearchParams();
     params.set("level", String(level));
     params.set("size", String(MAP_SUMMARY_PAGE_SIZE));
-    if (apiPostType) {
-      params.set("postType", apiPostType);
+    if (postType) {
+      params.set("postType", postType);
     }
     if (postStatus) {
       params.set("postStatus", postStatus);
     }
-    if (apiCategory) {
-      params.set("category", apiCategory);
+    if (category) {
+      params.set("category", category);
     }
     if (keyword) {
       params.set("keyword", keyword);

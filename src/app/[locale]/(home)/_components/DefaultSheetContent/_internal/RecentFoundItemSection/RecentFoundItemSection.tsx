@@ -5,10 +5,13 @@ import { useRecentFound } from "@/api/fetch/mapController";
 import MainCardList from "../MainCardList/MainCardList";
 import RecentFoundItemEmpty from "../RecentFoundItemEmpty/RecentFoundItemEmpty";
 import { RecentFoundItem } from "@/api/fetch/mapController";
+import { useMainNaverMapStore } from "@/store";
 
 const RecentFoundItemSection = () => {
   const t = useTranslations("RecentFoundItemSection");
-  const { data: recentFoundItems, isLoading } = useRecentFound();
+  const latLng = useMainNaverMapStore((s) => s.latLng);
+  const mapZoom = useMainNaverMapStore((s) => s.mapZoom);
+  const { data: recentFoundItems, isLoading } = useRecentFound({ latLng, mapZoom });
 
   const result = recentFoundItems?.result;
   const isEmpty = !isLoading && (!Array.isArray(result) || result.length === 0);

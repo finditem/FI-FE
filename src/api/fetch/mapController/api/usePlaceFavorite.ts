@@ -1,11 +1,7 @@
 "use client";
 
 import { useQueryClient } from "@tanstack/react-query";
-import { isAxiosError } from "axios";
-import { useTranslations } from "next-intl";
 import { useAppMutation, type ApiBaseResponseType } from "@finditem/core/api";
-import { useToast } from "@/context/ToastContext";
-import { getLoginRedirectPath } from "@finditem/core/utils";
 import type { PlaceSummary } from "../types/SearchLocationPlacesType";
 
 /** `result.places` 배열을 가진 장소 목록 캐시들의 쿼리 키 접두사 */
@@ -14,6 +10,13 @@ const PLACE_LIST_QUERY_KEYS = ["search-location-places", "neighborhood-places"];
 type PlaceListCache = ApiBaseResponseType<{ places?: PlaceSummary[] }>;
 type PlaceSummaryCache = ApiBaseResponseType<PlaceSummary>;
 type FavoriteContext = { previousIsFavorite: boolean };
+
+interface UsePlaceFavoriteOptions {
+  /** 저장이나 취소에 성공한 뒤 실행한다. `isFavorite`는 바뀐 상태다. */
+  onSuccess?: (isFavorite: boolean) => void;
+  /** 이전 상태로 되돌린 뒤 실행한다. `isFavorite`는 바꾸려던 상태다. */
+  onError?: (error: unknown, isFavorite: boolean) => void;
+}
 
 /** 장소 상세 캐시 1건의 `isFavorite`를 뒤집는다. 캐시가 비어 있으면 그대로 둔다. */
 export const setFavoriteInPlaceSummary = (
@@ -47,11 +50,20 @@ export const setFavoriteInPlaceList = (
  * 같은 장소의 `isFavorite`가 상세(`place-summary`)와 목록(`search-location-places`,
  * `neighborhood-places`) 캐시에 흩어져 있어, 낙관적 업데이트에서 세 곳을 함께 뒤집습니다.
  * 실패하면 이전 값으로 되돌리고, 성공/실패와 무관하게 마지막에 무효화해 서버 값으로 맞춥니다.
+ * 안내 문구나 로그인 화면 이동은 쓰는 쪽에서 `options`로 넘깁니다.
+ *
+ * @param placeId - 장소 번호
+ * @param options - 성공하거나 실패했을 때 실행할 콜백
+ *
+ * @example
+ * ```ts
+ * const { toggleFavorite, isPending } = usePlaceFavorite(placeId, { onError: showToast });
+ *
+ * toggleFavorite(place.isFavorite);
+ * ```
  */
-const usePlaceFavorite = (placeId: number) => {
+const usePlaceFavorite = (placeId: number, options?: UsePlaceFavoriteOptions) => {
   const queryClient = useQueryClient();
-  const { addToast } = useToast();
-  const t = useTranslations("usePlaceFavorite");
 
   const patchCaches = (isFavorite: boolean) => {
     queryClient.setQueriesData<PlaceSummaryCache>({ queryKey: ["place-summary", placeId] }, (old) =>
@@ -73,29 +85,17 @@ const usePlaceFavorite = (placeId: number) => {
     queryClient.invalidateQueries({ queryKey: ["favorite-places"] });
   };
 
-  const buildOptions = (nextIsFavorite: boolean, successKey: string, errorKey: string) => ({
+  const buildOptions = (nextIsFavorite: boolean) => ({
     onMutate: async () => {
       await queryClient.cancelQueries({ queryKey: ["place-summary", placeId] });
       patchCaches(nextIsFavorite);
       return { previousIsFavorite: !nextIsFavorite };
     },
-    onSuccess: () => addToast(t(successKey), "success" as const),
+    onSuccess: () => options?.onSuccess?.(nextIsFavorite),
     onError: (error: unknown, _variables: unknown, context: unknown) => {
       const typedContext = context as FavoriteContext | undefined;
       if (typedContext) patchCaches(typedContext.previousIsFavorite);
-
-      // 로그인이 필요한 동작이므로 인증 실패는 오류가 아니라 로그인 유도로 처리한다.
-      // 홈은 보호 경로가 아니어서 authApi 인터셉터가 리다이렉트해 주지 않는다.
-      // 인증 실패 후에는 클라이언트 인증 상태가 어긋나 있으므로, 인터셉터·authBootStrap과
-      // 동일하게 라우터가 아닌 하드 내비게이션으로 넘긴다.
-      if (isAxiosError(error) && error.response?.status === 401) {
-        window.location.assign(
-          getLoginRedirectPath(window.location.pathname + window.location.search)
-        );
-        return;
-      }
-
-      addToast(t(errorKey), "error" as const);
+      options?.onError?.(error, nextIsFavorite);
     },
     onSettled: invalidatePlaceQueries,
   });
@@ -103,17 +103,12 @@ const usePlaceFavorite = (placeId: number) => {
   const addFavorite = useAppMutation<
     void,
     ApiBaseResponseType<{ placeId: number; isFavorite: boolean }>
-  >("auth", `/places/${placeId}/favorites`, "post", buildOptions(true, "addSuccess", "addError"));
+  >("auth", `/places/${placeId}/favorites`, "post", buildOptions(true));
 
   const removeFavorite = useAppMutation<
     void,
     ApiBaseResponseType<{ placeId: number; isFavorite: boolean }>
-  >(
-    "auth",
-    `/places/${placeId}/favorites`,
-    "delete",
-    buildOptions(false, "removeSuccess", "removeError")
-  );
+  >("auth", `/places/${placeId}/favorites`, "delete", buildOptions(false));
 
   return {
     toggleFavorite: (isFavorite: boolean) =>

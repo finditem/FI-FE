@@ -1,40 +1,50 @@
 "use client";
 
 import { useAxios, useAppCompositeInfiniteQuery } from "@finditem/core/api";
-import { POST_TYPE } from "@/app/[locale]/(home)/_components/HOME_CONST";
 import { InfiniteData, keepPreviousData } from "@tanstack/react-query";
-import { useSearchParams } from "next/navigation";
-import { MapPostSummaryPageParam, mapPostTypeQueryToApiParam } from "./useMapPostSummary";
+import { MapPostSummaryPageParam } from "./useMapPostSummary";
+import { MapPostFilter } from "../types/MapQueryType";
 import { MapPostSummaryPostItem, MapPostSummaryResponse } from "../types/MapPostSummaryType";
-import { useMainNaverMapStore } from "@/store";
 import { getServerMapLevel } from "@finditem/core/utils";
 
 const SEARCH_LOCATION_PAGE_SIZE = 10;
 
-interface UseSearchLocationParams {
+interface UseSearchLocationParams extends MapPostFilter {
   latitude: number;
   longitude: number;
+  mapZoom: number;
 }
 
-const useSearchLocation = ({ latitude, longitude }: UseSearchLocationParams) => {
-  const { mapZoom } = useMainNaverMapStore();
+/**
+ * 좌표 주변의 게시글을 거리순으로 이어서 조회한다. 좌표가 숫자가 아니면 조회하지 않는다.
+ *
+ * @param params - 기준 좌표, 네이버 줌, 게시글 필터
+ *
+ * @example
+ * ```ts
+ * const { data: posts } = useSearchLocation({ latitude, longitude, mapZoom, keyword: "성수역" });
+ * ```
+ */
+const useSearchLocation = ({
+  latitude,
+  longitude,
+  mapZoom,
+  postType,
+  postStatus,
+  category,
+  keyword,
+}: UseSearchLocationParams) => {
   const level = getServerMapLevel(mapZoom);
   const axios = useAxios("public");
-  const searchParams = useSearchParams();
-  const apiPostType = mapPostTypeQueryToApiParam(searchParams.get(POST_TYPE));
-  const postStatus = searchParams.get("postStatus");
-  const category = searchParams.get("category");
-  const apiCategory = category?.toUpperCase();
-  const keyword = searchParams.get("search");
 
   const queryKey = [
     "search-location-posts",
     latitude,
     longitude,
     level,
-    apiPostType ?? "all",
+    postType ?? "all",
     postStatus ?? "",
-    apiCategory ?? "",
+    category ?? "",
     keyword ?? "",
   ] as const;
 
@@ -45,14 +55,14 @@ const useSearchLocation = ({ latitude, longitude }: UseSearchLocationParams) => 
     params.set("level", String(level));
     params.set("size", String(SEARCH_LOCATION_PAGE_SIZE));
 
-    if (apiPostType) {
-      params.set("postType", apiPostType);
+    if (postType) {
+      params.set("postType", postType);
     }
     if (postStatus) {
       params.set("postStatus", postStatus);
     }
-    if (apiCategory) {
-      params.set("category", apiCategory);
+    if (category) {
+      params.set("category", category);
     }
     if (keyword) {
       params.set("keyword", keyword);
