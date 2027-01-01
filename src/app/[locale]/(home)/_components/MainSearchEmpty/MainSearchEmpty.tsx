@@ -4,11 +4,13 @@ import { cn } from "@finditem/core/utils";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { BUTTON_DEFAULT_STYLE } from "../HOME_CONST";
+import useHomeFilterQuery from "../../_hooks/useHomeFilterQuery/useHomeFilterQuery";
 import useWriteButtons from "../../_hooks/useWriteButtons/useWriteButtons";
 import { trackClickWriteButton } from "@/utils/analytics/analytics";
 
 const MainSearchEmpty = () => {
   const t = useTranslations("MainSearchEmpty");
+  const { selectedPostFilter } = useHomeFilterQuery();
   const writeButtons = useWriteButtons();
 
   return (
@@ -17,7 +19,9 @@ const MainSearchEmpty = () => {
         <Icon name="MainSearchWarning" size={48} className="mt-1" />
       </div>
       <div className="gap-2 flex-col-center">
-        <p className="text-h2-bold text-layout-header-default">{t("emptyTitle")}</p>
+        <p className="text-h2-bold text-layout-header-default">
+          {t("emptyTitle", { type: selectedPostFilter })}
+        </p>
         <span className="text-body2-regular text-layout-body-default">{t("emptyDescription")}</span>
       </div>
 
