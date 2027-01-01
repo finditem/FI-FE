@@ -6,6 +6,10 @@ const mockReloadWithLocale = jest.fn();
 const mockLoginMutate = jest.fn();
 const mockPatchTermsMutate = jest.fn();
 
+jest.mock("@/context/ToastContext", () => ({
+  useToast: () => ({ addToast: jest.fn() }),
+}));
+
 jest.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams("code=kakao-code&state=oauth-state"),
 }));
