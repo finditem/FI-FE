@@ -1,11 +1,11 @@
-import { useAppMutation } from "@finditem/core/api";
+import {
+  useAppMutation,
+  PostCommentLikeResponse,
+  ToggleCommentLikeVariables,
+} from "@finditem/core/api";
 import { useToast } from "@/context/ToastContext";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
-import {
-  PostCommentLikeResponse,
-  ToggleCommentLikeVariables,
-} from "@/api/fetch/comment/types/CommentType";
 import { GetNoticeCommentsResponse } from "../types/GetNoticeComments";
 import { GetRepliesNoticeCommentsResponse } from "../types/GetRepliesNoticeComments";
 

@@ -1,10 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { DeleteCommentVariables, useGetRepliesPostsComments } from "@/api/fetch/comment";
+import {
+  DeleteCommentVariables,
+  useGetRepliesPostsComments,
+  CommentItemType,
+} from "@finditem/core/api";
 import { Icon, ViewMoreComment } from "@/components/common";
 import { cn } from "@finditem/core/utils";
-import { CommentItemType } from "@/types";
 import { CommentBody, CommentMeta, CommentActions, CommentFooter, ReplyForm } from "./_internal";
 
 /**

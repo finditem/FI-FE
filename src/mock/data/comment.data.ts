@@ -1,5 +1,4 @@
-import { GetPostsCommentsData } from "@/api/fetch/comment";
-import { CommentItemType } from "@/types";
+import { GetPostsCommentsData, CommentItemType } from "@finditem/core/api";
 
 export const MOCK_COMMENT_ITEM_DATA: CommentItemType = {
   id: 1,

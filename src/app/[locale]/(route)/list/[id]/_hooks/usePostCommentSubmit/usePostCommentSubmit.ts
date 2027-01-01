@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useToast } from "@/context/ToastContext";
-import { usePostPostsComments } from "@/api/fetch/comment";
+import { usePostPostsComments } from "@finditem/core/api";
 import { UseFormReturn } from "react-hook-form";
 
 interface UsePostCommentSubmitProps {

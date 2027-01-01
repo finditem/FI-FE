@@ -7,7 +7,7 @@ import { Icon, KebabMenuButton, ProfileAvatar } from "@/components/common";
 import { cn } from "@finditem/core/utils";
 import { formatDate } from "@finditem/core/utils";
 import { useClickOutside } from "@finditem/core/react";
-import { DeleteCommentVariables } from "@/api/fetch/comment";
+import { DeleteCommentVariables } from "@finditem/core/api";
 import { QueryKey } from "@tanstack/react-query";
 import { IconName } from "@/components/common/Icon/Icon";
 import ReportModal from "@/components/domain/ReportModal/ReportModal";
