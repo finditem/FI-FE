@@ -21,7 +21,10 @@ const DetailPermissionSheet = ({ isOpen, onClose, state }: DetailPermissionSheet
   const { iconName, title, description, agreeBtnText } = permissionConfig[state];
 
   const { addToast } = useToast();
-  const { mutate: updateNotification } = usePutNotificationSetting();
+  const tUpdate = useTranslations("usePutNotificationSetting");
+  const { mutate: updateNotification } = usePutNotificationSetting({
+    onError: () => addToast(tUpdate("updateError"), "warning"),
+  });
 
   const handleRequestPermission = async () => {
     if (state === "Location") {
