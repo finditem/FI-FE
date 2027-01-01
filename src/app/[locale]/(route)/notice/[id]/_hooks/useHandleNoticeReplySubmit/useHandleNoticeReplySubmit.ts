@@ -1,11 +1,18 @@
 "use client";
 
 import { useQueryClient } from "@tanstack/react-query";
+import { useTranslations } from "next-intl";
+import { useToast } from "@/context/ToastContext";
 import { usePostNoticeComment } from "@/api/fetch/noticeComment";
 
 export const useHandleNoticeReplySubmit = (noticeId: number) => {
   const queryClient = useQueryClient();
-  const { mutateAsync, isPending } = usePostNoticeComment(noticeId);
+  const t = useTranslations("usePostNoticeComment");
+  const { addToast } = useToast();
+  const { mutateAsync, isPending } = usePostNoticeComment(noticeId, {
+    onSuccess: () => addToast(t("commentSuccess"), "success"),
+    onError: () => addToast(t("commentError"), "error"),
+  });
 
   const handleReplySubmit = async (content: string, image: File | null, parentId: number) => {
     if (!content.trim() || isPending) return;

@@ -1,11 +1,10 @@
 import {
   useAppMutation,
+  type AppMutationOptions,
   PostCommentLikeResponse,
   ToggleCommentLikeVariables,
 } from "@finditem/core/api";
-import { useToast } from "@/context/ToastContext";
 import { useQueryClient } from "@tanstack/react-query";
-import { useTranslations } from "next-intl";
 import { GetNoticeCommentsResponse } from "../types/GetNoticeComments";
 import { GetRepliesNoticeCommentsResponse } from "../types/GetRepliesNoticeComments";
 
@@ -90,16 +89,32 @@ const patchNoticeLikeCache = (
   return old;
 };
 
-const usePostNoticeCommentLike = (noticeId: number) => {
+/**
+ * 공지 댓글에 좋아요를 누른다. 응답을 기다리지 않고 댓글 캐시를 먼저 바꾸고, 실패하면 되돌린다.
+ * 토스트 같은 화면 반응은 쓰는 쪽에서 options로 넘긴다.
+ *
+ * @param noticeId - 댓글이 달린 공지의 id
+ * @param options - 캐시를 무효화하거나 되돌린 뒤 실행할 콜백
+ *
+ * @example
+ * ```ts
+ * const { mutate: postLike } = usePostNoticeCommentLike(noticeId, { onError: showToast });
+ *
+ * postLike({ commentId: 1, queryKey: ["notice-comments", noticeId] });
+ * ```
+ */
+const usePostNoticeCommentLike = (
+  noticeId: number,
+  options?: AppMutationOptions<ToggleCommentLikeVariables, PostCommentLikeResponse>
+) => {
   const queryClient = useQueryClient();
-  const { addToast } = useToast();
-  const t = useTranslations("usePostNoticeCommentLike");
 
   return useAppMutation<ToggleCommentLikeVariables, PostCommentLikeResponse>(
     "auth",
     ({ commentId }) => `/notices/comments/${commentId}/like`,
     "post",
     {
+      ...options,
       onMutate: async ({ commentId, queryKey }) => {
         await queryClient.cancelQueries({ queryKey });
 
@@ -113,18 +128,20 @@ const usePostNoticeCommentLike = (noticeId: number) => {
 
         return { previous };
       },
-      onError: (_error, { queryKey }, context) => {
+      onError: (...args) => {
+        const [, { queryKey }, context] = args;
         const typedContext = context as LikeOptimisticContext | undefined;
 
         if (typedContext?.previous) {
           queryClient.setQueryData(queryKey, typedContext.previous);
         }
 
-        addToast(t("likeError"), "error");
+        return options?.onError?.(...args);
       },
-      onSettled: (_, __, { queryKey }) => {
-        queryClient.invalidateQueries({ queryKey });
+      onSettled: (...args) => {
+        queryClient.invalidateQueries({ queryKey: args[2].queryKey });
         queryClient.invalidateQueries({ queryKey: ["notice-comments", noticeId] });
+        return options?.onSettled?.(...args);
       },
     }
   );
