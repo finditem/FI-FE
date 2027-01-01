@@ -1,7 +1,9 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 import {
+  MOCK_AUTH_ADMIN,
   MOCK_AUTH_EXPIRED_RESPONSE,
   MOCK_AUTH_LOGIN_FORM,
+  MOCK_AUTH_LOGIN_RESPONSE,
   MOCK_AUTH_OAUTH_STATE,
   MOCK_AUTH_REFRESH_RESPONSE,
   MOCK_AUTH_SIGN_UP_REQUEST,
@@ -105,6 +107,65 @@ test.describe("이메일 로그인", () => {
 
     await expect(page).toHaveURL(/\/change-password\?reason=temporary-password$/);
   });
+
+  /** 로그인 화면을 연 뒤 서버 세션을 로그인 상태로 바꾸고 로그인합니다. */
+  const loginFrom = async (page: Page, context: BrowserContext, baseURL = "", query = "") => {
+    const server = await setupAuth(page, { login: { json: MOCK_AUTH_LOGIN_RESPONSE } });
+    await page.goto(`/login/email${query}`);
+    server.session.loggedIn = true;
+    await addRefreshCookie(context, baseURL || undefined);
+    await page.getByPlaceholder("이메일을 입력해주세요.").fill(EMAIL);
+    await page.getByPlaceholder("비밀번호를 입력해주세요.").fill(PASSWORD);
+    return server;
+  };
+  const submitButton = (page: Page) => page.getByRole("button", { name: "로그인", exact: true });
+
+  for (const [title, callbackUrl, destination] of [
+    ["보던 화면이 있으면 그 화면으로 돌아간다", "/mypage/language", /\/mypage\/language$/],
+    ["외부 주소가 들어 있으면 메인으로 이동한다", "https://evil.example", /^http:\/\/[^/]+\/$/],
+  ] as const) {
+    test(title, async ({ page, context, baseURL }) => {
+      const query = `?callbackUrl=${encodeURIComponent(callbackUrl)}`;
+      await loginFrom(page, context, baseURL, query);
+      await submitButton(page).click();
+
+      await expect(page).toHaveURL(destination);
+    });
+  }
+
+  test("관리자는 관리자 앱으로 이동한다", async ({ page, context, baseURL }) => {
+    await page.route("https://a.finditem.kr/**", (route) => route.fulfill({ body: "관리자" }));
+    const server = await loginFrom(page, context, baseURL);
+    server.session.user = MOCK_AUTH_ADMIN;
+    await submitButton(page).click();
+
+    await expect(page).toHaveURL("https://a.finditem.kr/admin");
+  });
+
+  test("로그인 버튼을 빠르게 두 번 눌러도 한 번만 요청한다", async ({ page, context, baseURL }) => {
+    const server = await loginFrom(page, context, baseURL);
+    await submitButton(page).dblclick();
+
+    await expect(page).toHaveURL(/^http:\/\/[^/]+\/$/);
+    expect(server.of("login")).toHaveLength(1);
+  });
+
+  test("아이디 기억하기를 켜고 로그인하면 다음에 이메일이 채워져 있다", async ({
+    page,
+    context,
+    baseURL,
+  }) => {
+    const server = await loginFrom(page, context, baseURL);
+    await page.getByText("아이디 기억하기").click();
+    await submitButton(page).click();
+    await expect(page).toHaveURL(/^http:\/\/[^/]+\/$/);
+
+    server.session.loggedIn = false;
+    await context.clearCookies({ name: "refresh_token" });
+    await page.goto("/login/email");
+    await expect(page.getByPlaceholder("이메일을 입력해주세요.")).toHaveValue(EMAIL);
+    await expect(page.getByPlaceholder("비밀번호를 입력해주세요.")).toHaveValue("");
+  });
 });
 
 test.describe("소셜 로그인 콜백", () => {
@@ -148,26 +209,83 @@ test.describe("소셜 로그인 콜백", () => {
     });
   }
 
-  test("약관에 동의하지 않은 계정이면 약관 동의 화면이 보인다", async ({
-    page,
-    context,
-    baseURL,
-  }) => {
-    const server = await setupAuth(page, {
-      kakao: {
-        json: {
-          ...MOCK_AUTH_SOCIAL_RESPONSE,
-          result: { ...MOCK_AUTH_SOCIAL_RESPONSE.result, termsAgreed: false },
-        },
-      },
-    });
-    server.session.user = MOCK_AUTH_SOCIAL_USER;
-    await page.goto("/login");
-    server.session.loggedIn = true;
-    await addRefreshCookie(context, baseURL);
-    await openCallback(page, "kakao");
+  test.describe("약관에 동의하지 않은 계정", () => {
+    const AGREED = {
+      privacyPolicyAgreed: true,
+      termsOfServiceAgreed: true,
+      contentPolicyAgreed: true,
+      marketingConsent: true,
+    };
 
-    await expect(page.getByText("전체 약관 동의")).toBeVisible();
+    /** 약관 동의 화면을 열고 전체 동의로 제출합니다. 동의 요청의 본문을 기록해 돌려줍니다. */
+    const agreeTerms = async (
+      page: Page,
+      context: BrowserContext,
+      baseURL: string | undefined,
+      {
+        reply = { json: ok() },
+        isTemporaryPassword = false,
+        callbackUrl,
+      }: { reply?: Reply; isTemporaryPassword?: boolean; callbackUrl?: string } = {}
+    ) => {
+      const server = await setupAuth(page, {
+        kakao: {
+          json: {
+            ...MOCK_AUTH_SOCIAL_RESPONSE,
+            result: {
+              ...MOCK_AUTH_SOCIAL_RESPONSE.result,
+              termsAgreed: false,
+              isTemporaryPassword,
+            },
+          },
+        },
+      });
+      const bodies: unknown[] = [];
+      await page.route("**/api/users/me/terms", (route) => {
+        bodies.push(route.request().postDataJSON());
+        return route.fulfill(reply);
+      });
+      server.session.user = MOCK_AUTH_SOCIAL_USER;
+      await page.goto("/login");
+      if (callbackUrl) {
+        await page.evaluate((url) => sessionStorage.setItem("callbackUrl", url), callbackUrl);
+      }
+      server.session.loggedIn = true;
+      await addRefreshCookie(context, baseURL);
+      await openCallback(page, "kakao");
+      await page.getByText("전체 약관 동의").click();
+      await page.getByRole("button", { name: "가입 완료" }).click();
+      return bodies;
+    };
+
+    for (const [title, options, destination] of [
+      ["동의하면 메인으로 이동한다", {}, /^http:\/\/[^/]+\/$/],
+      [
+        "동의하면 보던 화면으로 돌아간다",
+        { callbackUrl: "/mypage/language" },
+        /\/mypage\/language$/,
+      ],
+      [
+        "임시 비밀번호이면 동의한 뒤 비밀번호 변경으로 이동한다",
+        { isTemporaryPassword: true, callbackUrl: "/mypage/language" },
+        /\/change-password\?reason=temporary-password$/,
+      ],
+    ] as const) {
+      test(title, async ({ page, context, baseURL }) => {
+        const bodies = await agreeTerms(page, context, baseURL, options);
+
+        await expect(page).toHaveURL(destination);
+        expect(bodies).toEqual([AGREED]);
+      });
+    }
+
+    test("동의에 실패하면 약관 화면에 남는다", async ({ page, context, baseURL }) => {
+      const bodies = await agreeTerms(page, context, baseURL, { reply: fail(400, "COMMON400") });
+
+      await expect.poll(() => bodies.length).toBe(1);
+      await expect(page.getByRole("button", { name: "가입 완료" })).toBeEnabled();
+      await expect(page).toHaveURL(/\/auth\/kakao\/callback/);
+    });
   });
 });
 
@@ -329,6 +447,26 @@ test.describe("로그아웃", () => {
       expect(server.of("logout").length).toBeGreaterThan(0);
     });
   }
+
+  test("로그아웃한 뒤에는 내 정보가 남지 않고 로그인이 필요한 화면을 열 수 없다", async ({
+    page,
+    context,
+  }) => {
+    const server = await setupAuth(page, { logout: { json: ok() } }, true);
+    await page.goto("/mypage");
+    await expect(page.getByText(NICKNAME).first()).toBeVisible();
+    server.session.loggedIn = false;
+    await page.getByRole("button", { name: "로그아웃" }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await context.clearCookies();
+
+    await page.getByRole("link", { name: "마이페이지" }).click();
+    await expect(page.getByText("로그인 시 이용 가능합니다.")).toBeVisible();
+    await expect(page.getByText(NICKNAME)).toHaveCount(0);
+
+    await page.goto("/change-password");
+    await expect(page).toHaveURL(/\/login/);
+  });
 
   test("실패하면 안내가 보이고 마이페이지에 남는다", async ({ page }) => {
     await setupAuth(page, { logout: fail(500, "COMMON500") }, true);
