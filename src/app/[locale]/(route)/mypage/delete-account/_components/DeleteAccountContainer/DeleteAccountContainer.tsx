@@ -4,7 +4,7 @@
 import DeleteAccountReason from "../DeleteAccountReason/DeleteAccountReason";
 import DeleteAccountPassword from "../DeleteAccountPassword/DeleteAccountPassword";
 import { useState } from "react";
-import { useGetUsersMe } from "@/api/fetch/user";
+import { useGetUsersMe } from "@finditem/core/api";
 import { useTranslations } from "next-intl";
 
 const DeleteAccountContainer = () => {

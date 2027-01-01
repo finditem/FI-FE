@@ -1,8 +1,7 @@
 import { useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { throttle } from "es-toolkit/compat";
-import { useGetUsersMe } from "@/api/fetch/user";
-import { useDeletePostFavorites, usePostFavorites } from "@finditem/core/api";
+import { useGetUsersMe, useDeletePostFavorites, usePostFavorites } from "@finditem/core/api";
 import { useToast } from "@/context/ToastContext";
 
 interface ToggleFavoriteProps {

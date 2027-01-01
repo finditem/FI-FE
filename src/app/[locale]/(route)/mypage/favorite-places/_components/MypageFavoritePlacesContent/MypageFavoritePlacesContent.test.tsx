@@ -1,10 +1,11 @@
 import React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
-import { useGetUserMeFavoritePlaces } from "@/api/fetch/user";
+import { useGetUserMeFavoritePlaces } from "@finditem/core/api";
 import MypageFavoritePlacesContent from "./MypageFavoritePlacesContent";
 
-jest.mock("@/api/fetch/user", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   useGetUserMeFavoritePlaces: jest.fn(),
 }));
 

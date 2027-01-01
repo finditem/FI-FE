@@ -4,8 +4,8 @@ import {
   useDeleteNoticeComment,
   useGetNoticeComment,
   useGetNoticeDetail,
+  useGetUsersMe,
 } from "@finditem/core/api";
-import { useGetUsersMe } from "@/api/fetch/user";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/context/ToastContext";
 import { useRouter } from "next/navigation";
@@ -41,6 +41,7 @@ jest.mock("@finditem/core/api", () => ({
   useGetNoticeComment: jest.fn(),
   useDeleteNoticeComment: jest.fn(),
   useGetRepliesNoticeComment: jest.fn(),
+  useGetUsersMe: jest.fn(),
 }));
 
 jest.mock("@/context/ToastContext", () => ({
@@ -49,10 +50,6 @@ jest.mock("@/context/ToastContext", () => ({
 
 jest.mock("next/navigation", () => ({
   useRouter: () => ({ replace: mockReplace }),
-}));
-
-jest.mock("@/api/fetch/user", () => ({
-  useGetUsersMe: jest.fn(),
 }));
 
 jest.mock("@tanstack/react-query", () => ({

@@ -4,5 +4,10 @@
  * @author jikwon
  */
 
-export type { CategoryType, ItemStatus, PostType } from "@finditem/core/api";
-export type { ActivityType, SimpleSortType } from "@/api/fetch/user";
+export type {
+  ActivityType,
+  CategoryType,
+  ItemStatus,
+  PostType,
+  SimpleSortType,
+} from "@finditem/core/api";

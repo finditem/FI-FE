@@ -1,6 +1,5 @@
 import { useSearchParams } from "next/navigation";
-import { useChatRoom, useGetChatRoom, ChatRoomResponse } from "@finditem/core/api";
-import { useGetUsersMe } from "@/api/fetch/user";
+import { useChatRoom, useGetChatRoom, ChatRoomResponse, useGetUsersMe } from "@finditem/core/api";
 import getPostMode from "../../_utils/getPostMode/getPostMode";
 
 const useChatRoomData = (postId: number) => {

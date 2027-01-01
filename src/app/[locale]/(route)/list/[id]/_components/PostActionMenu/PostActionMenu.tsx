@@ -13,8 +13,7 @@ import {
   BlockUserModal as UserBlockModal,
 } from "@/components";
 import GuestLoginModal from "@/components/domain/GuestLoginModal/GuestLoginModal";
-import { useDeleteDetailPost, usePutPostStatus } from "@finditem/core/api";
-import { useGetUsersMe } from "@/api/fetch/user";
+import { useDeleteDetailPost, usePutPostStatus, useGetUsersMe } from "@finditem/core/api";
 import { useToast } from "@/context/ToastContext";
 import { PostActionData } from "../../_types/PostActionType";
 import { ACTION_MENU } from "../LIST_DETAIL_CONST";

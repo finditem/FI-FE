@@ -1,4 +1,4 @@
-import { usePatchProfile } from "@/api/fetch/user";
+import { usePatchProfile } from "@finditem/core/api";
 import { useToast } from "@/context/ToastContext";
 import { useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";

@@ -1,6 +1,6 @@
 "use client";
 
-import { useGetUsersMePosts } from "@/api/fetch/user";
+import { useGetUsersMePosts } from "@finditem/core/api";
 import { useFilterParams } from "@/hooks";
 import {
   FindStatusFilterValue,

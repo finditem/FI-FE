@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { reloadWithLocale } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { FooterButton } from "@/components";
-import { useGetPreferredLanguage, usePatchPreferredLanguage } from "@/api/fetch/user";
+import { useGetPreferredLanguage, usePatchPreferredLanguage } from "@finditem/core/api";
 import LanguageOption from "./_internal/LanguageOption/LanguageOption";
 
 type AppLocale = (typeof routing.locales)[number];

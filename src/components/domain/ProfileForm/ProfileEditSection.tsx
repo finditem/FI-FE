@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
-import { useGetUsersMe } from "@/api/fetch/user";
+import { useGetUsersMe } from "@finditem/core/api";
 import { useToast } from "@/context/ToastContext";
 import { ProfileFormType } from "./_types/ProfileFormType";
 import { ProfileForm } from "./_internal";

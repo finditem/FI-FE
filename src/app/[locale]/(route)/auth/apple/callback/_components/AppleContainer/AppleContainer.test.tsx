@@ -18,9 +18,6 @@ jest.mock("@/context/ToastContext", () => ({
 jest.mock("@finditem/core/api", () => ({
   ...jest.requireActual("@finditem/core/api"),
   useApiAppleLogin: () => mockUseApiAppleLogin(),
-}));
-
-jest.mock("@/api/fetch/user", () => ({
   usePatchKakaoTerms: () => mockUsePatchKakaoTerms(),
 }));
 

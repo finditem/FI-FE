@@ -24,7 +24,8 @@ jest.mock("@finditem/core/store", () => ({
   useAgreeStore: () => ({ termsAgreed: false, isLoggedIn: false, login: jest.fn() }),
 }));
 
-jest.mock("@/api/fetch/user", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   usePatchKakaoTerms: () => ({ mutate: mockPatchTermsMutate, isPending: false }),
 }));
 
