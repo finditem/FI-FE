@@ -18,6 +18,10 @@ jest.mock("@tanstack/react-query", () => ({
   }),
 }));
 
+jest.mock("@/context/ToastContext", () => ({
+  useToast: () => ({ addToast: jest.fn() }),
+}));
+
 jest.mock("@/api/fetch/noticeComment", () => ({
   usePostNoticeComment: jest.fn(),
 }));
@@ -41,7 +45,7 @@ describe("useHandleNoticeReplySubmit", () => {
 
   it("noticeId로 usePostNoticeComment를 구독합니다", () => {
     renderHook(() => useHandleNoticeReplySubmit(123));
-    expect(usePostNoticeComment).toHaveBeenCalledWith(123);
+    expect((usePostNoticeComment as jest.Mock).mock.calls[0][0]).toBe(123);
   });
 
   it("공백만 있는 내용이면 mutateAsync를 호출하지 않습니다", async () => {
