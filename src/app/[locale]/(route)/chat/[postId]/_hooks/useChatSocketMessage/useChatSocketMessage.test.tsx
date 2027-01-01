@@ -1,9 +1,13 @@
 import { renderHook } from "@testing-library/react";
 import { InfiniteData, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { WebSocketChatMessage } from "@/api/fetch/chatRoom/types/ChatRoomResponse";
-import type { ApiBaseResponseType } from "@finditem/core/api";
-import type { ChatMessageResponse } from "@/api/fetch/chatMessage/types/ChatMessageResponse";
-import type { ChatMessage } from "@/api/fetch/chatMessage/types/ChatMessageResponse";
+import {
+  type ApiBaseResponseType,
+  type ChatMessageResponse,
+  type ChatMessage,
+  addMessageToCache,
+  replaceMessageInCache,
+} from "@finditem/core/api";
 import {
   MOCK_CHAT_MESSAGE_OPTIMISTIC,
   MOCK_CHAT_MESSAGE_SOCKET_HISTORY,
@@ -12,10 +16,6 @@ import {
 } from "@/mock/data/chat.data";
 import useChatSocketMessage from "./useChatSocketMessage";
 import findOptimisticMessage from "../../_utils/findOptimisticMessage/findOptimisticMessage";
-import {
-  addMessageToCache,
-  replaceMessageInCache,
-} from "../../_utils/chatMessageCache/chatMessageCache";
 
 const socketCallbacks: {
   onMessage?: (message: WebSocketChatMessage) => void;
@@ -30,17 +30,15 @@ jest.mock("@/api/fetch/chatRoom", () => ({
 }));
 
 const mockMutate = jest.fn();
-jest.mock("@/api/fetch/chatMessage/api/useReadMessage", () => ({
-  __esModule: true,
-  default: jest.fn(() => ({ mutate: mockMutate })),
-}));
 
 jest.mock("../../_utils/findOptimisticMessage/findOptimisticMessage", () => ({
   __esModule: true,
   default: jest.fn(),
 }));
 
-jest.mock("../../_utils/chatMessageCache/chatMessageCache", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
+  useReadMessage: jest.fn(() => ({ mutate: mockMutate })),
   addMessageToCache: jest.fn(),
   replaceMessageInCache: jest.fn(),
 }));

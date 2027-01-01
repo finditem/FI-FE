@@ -1,5 +1,5 @@
 import { renderHook } from "@testing-library/react";
-import type { ChatMessage } from "@/api/fetch/chatMessage/types/ChatMessageResponse";
+import type { ChatMessage } from "@finditem/core/api";
 import { MOCK_CHAT_MESSAGES } from "@/mock/data/chat.data";
 import useInitialChatPagination from "./useInitialChatPagination";
 

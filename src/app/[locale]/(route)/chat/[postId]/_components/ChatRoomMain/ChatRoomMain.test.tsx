@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import ChatRoomMain from "./ChatRoomMain";
-import { ChatMessage } from "@/api/fetch/chatMessage/types/ChatMessageResponse";
+import { ChatMessage } from "@finditem/core/api";
 import {
   MOCK_CHAT_MESSAGES,
   MOCK_CHAT_MESSAGES_FOUR,

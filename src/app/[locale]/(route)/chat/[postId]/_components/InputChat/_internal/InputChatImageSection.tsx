@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Icon, ImageSelectButton } from "@/components";
-import useSendImage from "@/api/fetch/chatMessage/api/useSendImage";
+import { useSendImage } from "@finditem/core/api";
 import {
   InputChatImageSectionIds,
   InputChatImageSectionImageState,

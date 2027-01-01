@@ -1,5 +1,5 @@
 import { RefObject, useLayoutEffect, useRef } from "react";
-import { ChatMessage } from "@/api/fetch/chatMessage/types/ChatMessageResponse";
+import { ChatMessage } from "@finditem/core/api";
 
 const useChatScroll = (
   scrollRef: RefObject<HTMLDivElement | null>,

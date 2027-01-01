@@ -10,7 +10,7 @@ import { useRef } from "react";
 import { cn } from "@finditem/core/utils";
 import { useGetUsersMe } from "@/api/fetch/user";
 import { enrichMessages } from "../../_utils/enrichMessages/enrichMessages";
-import { ChatMessage } from "@/api/fetch/chatMessage/types/ChatMessageResponse";
+import { ChatMessage } from "@finditem/core/api";
 import useChatScrollOnSignal from "../../_hooks/useChatScrollOnSignal/useChatScrollOnSignal";
 import useChatInfiniteScroll from "../../_hooks/useChatInfiniteScroll/useChatInfiniteScroll";
 import useChatInitialScroll from "../../_hooks/useChatInitialScroll/useChatInitialScroll";
