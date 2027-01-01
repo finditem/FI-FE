@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { throttle } from "es-toolkit/compat";
-import { useDeleteNoticeCommentLike, usePostNoticeCommentLike } from "@/api/fetch/noticeComment";
+import { useDeleteNoticeCommentLike, usePostNoticeCommentLike } from "@finditem/core/api";
 import { useToggleNoticeCommentLike } from "./useToggleNoticeCommentLike";
 
 jest.mock("es-toolkit/compat", () => ({
@@ -16,7 +16,8 @@ jest.mock("@/context/ToastContext", () => ({
   useToast: () => ({ addToast: jest.fn() }),
 }));
 
-jest.mock("@/api/fetch/noticeComment", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   usePostNoticeCommentLike: jest.fn(),
   useDeleteNoticeCommentLike: jest.fn(),
 }));

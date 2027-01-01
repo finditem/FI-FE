@@ -4,7 +4,7 @@ import { useState } from "react";
 import { UseFormReturn } from "react-hook-form";
 import { useTranslations } from "next-intl";
 import { useToast } from "@/context/ToastContext";
-import { usePostNoticeComment } from "@/api/fetch/noticeComment";
+import { usePostNoticeComment } from "@finditem/core/api";
 
 interface UsePostNoticeCommentSubmitProps {
   noticeId: number;

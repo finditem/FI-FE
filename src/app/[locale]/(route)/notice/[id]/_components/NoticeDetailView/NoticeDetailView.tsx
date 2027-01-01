@@ -3,7 +3,10 @@
 import { CommentList } from "@/components";
 import { NoticeCommentForm, NoticeDetailContent, NoticeDetailSkeleton } from "./_internal";
 import {
+  useDeleteNoticeComment,
+  useGetNoticeComment,
   useGetNoticeDetail,
+  useGetRepliesNoticeComment,
   type DeleteCommentVariables,
   type NoticeDetail,
 } from "@finditem/core/api";
@@ -12,11 +15,6 @@ import { useToast } from "@/context/ToastContext";
 import { useRouter } from "@/i18n/navigation";
 import { useGetUsersMe } from "@/api/fetch/user";
 import { useQueryClient } from "@tanstack/react-query";
-import {
-  useDeleteNoticeComment,
-  useGetNoticeComment,
-  useGetRepliesNoticeComment,
-} from "@/api/fetch/noticeComment";
 import { useHandleNoticeReplySubmit } from "../../_hooks/useHandleNoticeReplySubmit/useHandleNoticeReplySubmit";
 import { useToggleNoticeCommentLike } from "../../_hooks/useToggleNoticeCommentLike/useToggleNoticeCommentLike";
 import { useTranslations } from "next-intl";
