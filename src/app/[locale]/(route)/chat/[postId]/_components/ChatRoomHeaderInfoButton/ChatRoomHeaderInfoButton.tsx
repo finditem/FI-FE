@@ -16,6 +16,8 @@ import { useClickOutside } from "@finditem/core/react";
 import ChatLeaveModal from "./_internal/ChatLeaveModal";
 import useInfoOptions from "../../_hooks/useInfoOptions/useInfoOptions";
 import { useTranslations } from "next-intl";
+import { useRouter } from "@/i18n/navigation";
+import { useToast } from "@/context/ToastContext";
 
 const MenuItem = ({
   infoOptions,
@@ -79,6 +81,9 @@ const ChatRoomHeaderInfoButton = ({
   opponentUserId,
 }: ChatRoomHeaderInfoButtonProps) => {
   const t = useTranslations("ChatRoomHeaderInfoButton");
+  const tLeave = useTranslations("useLeaveChatRoom");
+  const router = useRouter();
+  const { addToast } = useToast();
   const [chatMenuOpen, setChatMenuOpen] = useState(false);
   const [reportBlockOpen, setReportBlockOpen] = useState(false);
   const [leaveChatRoomModalOpen, setLeaveChatRoomModalOpen] = useState(false);
@@ -89,7 +94,10 @@ const ChatRoomHeaderInfoButton = ({
     setChatMenuOpen(false);
     setReportBlockOpen(false);
   });
-  const { mutate: leaveChatRoom } = useLeaveChatRoom(roomId);
+  const { mutate: leaveChatRoom } = useLeaveChatRoom(roomId, {
+    onSuccess: () => router.replace("/chat"),
+    onError: () => addToast(tLeave("leaveError"), "error"),
+  });
   const { data: postDetail } = useGetDetailPost({ id: postId });
   const isMine = postDetail?.result.isMine ?? false;
   // 이미 찾기 완료된 게시글은 다시 완료 처리할 수 없으므로 "분실물 찾기 완료" 항목을 숨긴다.

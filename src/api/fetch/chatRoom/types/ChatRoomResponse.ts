@@ -28,6 +28,13 @@ export interface ChatRoom {
   unreadCount: number;
 }
 
+export interface ChatListFilter {
+  type: "ALL" | PostType;
+  /** 지역 이름. 빈 문자열이면 모든 지역을 조회한다. */
+  address: string;
+  sort: "LATEST" | "OLDEST";
+}
+
 export interface ChatListType {
   chatRooms: ChatRoom[];
   nextCursor: string | null;
