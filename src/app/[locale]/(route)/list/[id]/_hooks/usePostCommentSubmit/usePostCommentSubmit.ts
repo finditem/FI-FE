@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { useToast } from "@/context/ToastContext";
 import { usePostPostsComments } from "@/api/fetch/comment";
 import { UseFormReturn } from "react-hook-form";
 
@@ -18,7 +20,12 @@ export const usePostCommentSubmit = ({
   openGuestModal,
 }: UsePostCommentSubmitProps) => {
   const [images, setImages] = useState<File[]>([]);
-  const { mutate, isPending } = usePostPostsComments(postId);
+  const t = useTranslations("usePostPostsComments");
+  const { addToast } = useToast();
+  const { mutate, isPending } = usePostPostsComments(postId, {
+    onSuccess: () => addToast(t("commentSuccess"), "success"),
+    onError: () => addToast(t("commentError"), "error"),
+  });
 
   const handleCommentSubmit = (data: { content: string }) => {
     if (!isLoggedIn) {
