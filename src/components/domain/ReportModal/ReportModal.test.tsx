@@ -10,6 +10,8 @@ jest.mock("next/navigation", () => ({
 
 jest.mock("@/api/fetch/report/api/useReport");
 
+jest.mock("@/context/ToastContext", () => ({ useToast: () => ({ addToast: jest.fn() }) }));
+
 describe("ReportModal", () => {
   const mutate = jest.fn();
 
