@@ -16,7 +16,7 @@ it("후기 필터를 REVIEW로 요청하고 응답의 알림을 펼쳐 반환한
     data: [MOCK_ALERT_NOTIFICATION_REVIEW_ITEM],
   } as unknown as ReturnType<typeof useAppInfiniteQuery>);
 
-  const { result } = renderHook(() => useNotificationList());
+  const { result } = renderHook(useNotificationList, { initialProps: "review" });
 
   expect(useAppInfiniteQuery).toHaveBeenCalledWith(
     "auth",
