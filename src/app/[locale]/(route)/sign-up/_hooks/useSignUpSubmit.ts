@@ -1,7 +1,7 @@
 import { useRouter } from "@/i18n/navigation";
 import { useToast } from "@/context/ToastContext";
 import { useTranslations } from "next-intl";
-import { ApiSignUpType, useApiSignUp } from "@/api/fetch/auth";
+import { ApiSignUpType, useApiSignUp } from "@finditem/core/api";
 import { useSignUpErrorMessage } from "./useSignUpErrorMessage/useSignUpErrorMessage";
 import { useErrorToast } from "@/hooks";
 import { usePermissionStore } from "@finditem/core/store";

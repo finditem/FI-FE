@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
 import { useTranslations } from "next-intl";
 import { useToast } from "@/context/ToastContext";
-import { useApiCheckNickname } from "@/api/fetch/auth";
+import { useApiCheckNickname } from "@finditem/core/api";
 
 /**
  * 닉네임 중복 확인 로직을 관리하며, API 응답에 따른 피드백(토스트, 메시지) 처리를 담당하는 훅입니다.

@@ -9,12 +9,11 @@ import { useEmailLoginErrorMessage } from "./useEmailLoginErrorMessage/useEmailL
 import { useToast } from "@/context/ToastContext";
 import type { LoginFormType } from "../_types/LoginFormType";
 import { useErrorToast } from "@/hooks";
-import { completeLogin, type ApiBaseResponseType } from "@finditem/core/api";
+import { completeLogin, type ApiBaseResponseType, useApiEmailLogin } from "@finditem/core/api";
 import { useAgreeStore } from "@finditem/core/store";
 import { useQueryClient } from "@tanstack/react-query";
 import { isValidCallbackUrl } from "@finditem/core/utils";
 import { getAdminUrl } from "@/utils";
-import { useApiEmailLogin } from "@/api/fetch/auth";
 import { trackLoginAttempt } from "@/utils/analytics/analytics";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

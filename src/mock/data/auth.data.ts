@@ -1,6 +1,9 @@
-import type { GetUsersMeResponse, ApiBaseResponseType } from "@finditem/core/api";
-import type { ApiSignUpType } from "@/api/fetch/auth/types/ApiSingUpType";
-import type { SignUpResponseType } from "@/api/fetch/auth/types/SignUpResponseType";
+import type {
+  GetUsersMeResponse,
+  ApiBaseResponseType,
+  ApiSignUpType,
+  SignUpResponseType,
+} from "@finditem/core/api";
 
 export const MOCK_AUTH_USER: GetUsersMeResponse = {
   isSuccess: true,

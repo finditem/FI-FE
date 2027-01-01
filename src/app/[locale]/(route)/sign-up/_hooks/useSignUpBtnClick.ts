@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useEmailErrorMessage } from "./useEmailErrorMessage/useEmailErrorMessage";
 import { useEmailCheckCodeMessage } from "./useEmailCheckCodeMessage/useEmailCheckCodeMessage";
 import { throttle } from "es-toolkit/compat";
-import { useApiCheckCode, useApiSendEmail } from "@/api/fetch/auth";
+import { useApiCheckCode, useApiSendEmail } from "@finditem/core/api";
 import { useErrorToast, useNicknameCheck } from "@/hooks";
 import { FormType } from "../types/FormType";
 

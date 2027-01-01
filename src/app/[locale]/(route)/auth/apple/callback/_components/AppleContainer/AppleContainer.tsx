@@ -1,7 +1,7 @@
 "use client";
 "use no memo";
 
-import { useApiAppleLogin } from "@/api/fetch/auth";
+import { useApiAppleLogin } from "@finditem/core/api";
 import { Terms, TermsAgreement, ErrorView } from "@/components";
 import { FormProvider } from "react-hook-form";
 import AppleLoading from "../AppleLoading/AppleLoading";
