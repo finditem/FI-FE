@@ -1,5 +1,7 @@
 import { useMemo } from "react";
 import { throttle } from "es-toolkit/compat";
+import { useTranslations } from "next-intl";
+import { useToast } from "@/context/ToastContext";
 import { useDeleteNoticeLike, usePostNoticeLike } from "@/api/fetch/notice";
 
 interface ToggleLikeProps {
@@ -9,8 +11,17 @@ interface ToggleLikeProps {
 }
 
 export const useToggleLike = ({ noticeId, isLoggedIn, openGuestModal }: ToggleLikeProps) => {
-  const { mutate: postLike, isPending: postPending } = usePostNoticeLike(noticeId);
-  const { mutate: deleteLike, isPending: deletePending } = useDeleteNoticeLike(noticeId);
+  const tPostLike = useTranslations("usePostNoticeLike");
+  const tDeleteLike = useTranslations("useDeleteNoticeLike");
+  const { addToast } = useToast();
+  const { mutate: postLike, isPending: postPending } = usePostNoticeLike(noticeId, {
+    onSuccess: () => addToast(tPostLike("likeSuccess"), "success"),
+    onError: () => addToast(tPostLike("likeError"), "error"),
+  });
+  const { mutate: deleteLike, isPending: deletePending } = useDeleteNoticeLike(noticeId, {
+    onSuccess: () => addToast(tDeleteLike("likeDeleteSuccess"), "success"),
+    onError: () => addToast(tDeleteLike("likeDeleteError"), "error"),
+  });
 
   const toggleLike = useMemo(
     () =>
