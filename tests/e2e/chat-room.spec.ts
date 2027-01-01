@@ -1,4 +1,4 @@
-import { expect, test, type Page, type WebSocketRoute } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import {
   MOCK_CHAT_MESSAGE_OLDER,
   MOCK_CHAT_MESSAGES,
@@ -6,6 +6,7 @@ import {
   MOCK_CHAT_TRANSLATION_USAGE,
 } from "@/mock/data/chat.data";
 import { addRefreshCookie, MOCK_USERS_ME, setupProtectedSessionMocks } from "./utils/auth";
+import { setupChatSocket } from "./utils/chatSocket";
 
 const ROOM_ID = MOCK_CHAT_ROOM_FOUND.roomId;
 const ROOM_URL = `/chat/${MOCK_CHAT_ROOM_FOUND.postInfo.postId}?roomId=${ROOM_ID}`;
@@ -24,47 +25,6 @@ const PNG = Buffer.from(
 );
 
 const ok = (result: unknown) => ({ isSuccess: true, code: "COMMON200", message: "OK", result });
-
-/** 채팅 서버 역할을 하는 STOMP 소켓입니다. 구독이 끝난 뒤 메시지를 밀어 넣을 수 있습니다. */
-const setupChatSocket = async (page: Page) => {
-  const sent: { destination: string; body: unknown }[] = [];
-  const subscriptions = new Map<string, string>();
-  let socket: WebSocketRoute | undefined;
-
-  await page.routeWebSocket(/\/api\/ws/, (ws) => {
-    socket = ws;
-    ws.onMessage((raw) => {
-      const [head, body = ""] = raw.toString().replace(/\0$/, "").split("\n\n");
-      const [command, ...lines] = head.split("\n");
-      const headers = Object.fromEntries(
-        lines.map((line) => [line.slice(0, line.indexOf(":")), line.slice(line.indexOf(":") + 1)])
-      );
-
-      if (command === "CONNECT") ws.send("CONNECTED\nversion:1.2\nheart-beat:0,0\n\n\0");
-      if (command === "SUBSCRIBE") subscriptions.set(headers.destination, headers.id);
-      if (command === "SEND") {
-        sent.push({ destination: headers.destination, body: JSON.parse(body) });
-      }
-    });
-  });
-
-  return {
-    sent,
-    waitForReady: () => expect.poll(() => subscriptions.has("/user/queue/messages")).toBe(true),
-    receive: (message: { messageId: number; senderId: number; content: string }) => {
-      const body = JSON.stringify({
-        roomId: ROOM_ID,
-        messageType: "TEXT",
-        createdAt: "2026-01-15T14:20:00.000Z",
-        ...message,
-      });
-      const destination = "/user/queue/messages";
-      socket?.send(
-        `MESSAGE\ndestination:${destination}\nsubscription:${subscriptions.get(destination)}\nmessage-id:${message.messageId}\n\n${body}\0`
-      );
-    },
-  };
-};
 
 /** 채팅방이 부르는 조회와 변경을 모두 응답하고, 어떤 요청이 몇 번 왔는지 기록합니다. */
 const setupChatRoom = async (page: Page) => {
@@ -226,8 +186,13 @@ test.describe("채팅방 메시지", () => {
     await server.socket.waitForReady();
     const readCount = server.of(READ_PATH).length;
 
-    const message = { messageId: 10, senderId: OPPONENT_ID, content: "방금 보낸 메시지예요" };
-    server.state.messages.push({ ...OPPONENT_MESSAGE, ...message });
+    const message = {
+      roomId: ROOM_ID,
+      messageId: 10,
+      senderId: OPPONENT_ID,
+      content: "방금 보낸 메시지예요",
+    };
+    server.state.messages.push({ ...OPPONENT_MESSAGE, messageId: 10, content: message.content });
     server.socket.receive(message);
 
     await expect(page.getByText(message.content)).toBeVisible();
@@ -252,7 +217,7 @@ test.describe("채팅방 메시지", () => {
 
     const translate = page.getByRole("button", { name: "번역" });
     await expect(translate.last()).toBeDisabled();
-    server.socket.receive({ messageId: 11, senderId: MY_ID, content });
+    server.socket.receive({ roomId: ROOM_ID, messageId: 11, senderId: MY_ID, content });
     await expect(translate.last()).toBeEnabled();
     await expect(message).toHaveCount(1);
   });
