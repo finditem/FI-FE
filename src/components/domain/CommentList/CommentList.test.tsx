@@ -33,10 +33,6 @@ jest.mock("@finditem/core/utils", () => ({
   formatCappedNumber: (n: number, cap: number) => (n > cap ? `${cap}+` : String(n)),
 }));
 
-jest.mock("@/api/fetch/comment", () => ({
-  useGetRepliesPostsComments: jest.fn(),
-}));
-
 const mockFetchReplies = jest.fn().mockReturnValue({
   data: undefined,
   fetchNextPage: jest.fn(),
