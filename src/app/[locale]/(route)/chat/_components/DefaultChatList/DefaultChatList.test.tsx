@@ -10,6 +10,10 @@ jest.mock("next/navigation", () => ({
   useSearchParams: jest.fn(),
 }));
 
+jest.mock("@/context/ToastContext", () => ({
+  useToast: () => ({ addToast: jest.fn() }),
+}));
+
 jest.mock("@/components/common", () => ({
   Filter: ({ children, onClick, ariaLabel, onSelected }: any) => (
     <button
