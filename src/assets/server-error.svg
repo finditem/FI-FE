@@ -1,4 +1,7 @@
 <svg width="106" height="103" viewBox="0 0 106 103" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g mask="url(#glass_mask_5989_57135)">
+<g id="glass_back_5989_57135">
+<rect x="-20" y="-20" width="146" height="143" fill="white" fill-opacity="0"/>
 <path d="M74.1174 6.91406H31.3554C30.5706 6.91406 29.9346 7.5501 29.9346 8.33498V18.3083C29.9346 19.0931 30.5706 19.7291 31.3554 19.7291H74.1174C74.9023 19.7291 75.5384 19.0931 75.5384 18.3083V8.33498C75.5384 7.5501 74.9023 6.91406 74.1174 6.91406Z" fill="#1EB87B" fill-opacity="0.7"/>
 <path d="M74.1174 23.3017H31.3554C30.5706 23.3017 29.9346 23.9377 29.9346 24.7226V34.6958C29.9346 35.4807 30.5706 36.1168 31.3554 36.1168H74.1174C74.9023 36.1168 75.5384 35.4807 75.5384 34.6958V24.7226C75.5384 23.9377 74.9023 23.3017 74.1174 23.3017Z" fill="#1EB87B" fill-opacity="0.7"/>
 <path d="M74.1174 39.7028H31.3554C30.5706 39.7028 29.9346 40.3388 29.9346 41.1237V51.097C29.9346 51.8818 30.5706 52.5179 31.3554 52.5179H74.1174C74.9023 52.5179 75.5384 51.8818 75.5384 51.097V41.1237C75.5384 40.3388 74.9023 39.7028 74.1174 39.7028Z" fill="#1EB87B" fill-opacity="0.7"/>
@@ -16,7 +19,12 @@
 <path d="M34.981 43.6168C33.6007 43.6168 32.4775 44.74 32.4775 46.1203C32.4775 47.5006 33.6007 48.6238 34.981 48.6238C36.3613 48.6238 37.4845 47.5006 37.4845 46.1203C37.4845 44.74 36.3613 43.6168 34.981 43.6168Z" fill="#F6FFFC"/>
 <path d="M42.1531 43.6168C40.7728 43.6168 39.6496 44.74 39.6496 46.1203C39.6496 47.5006 40.7728 48.6238 42.1531 48.6238C43.5334 48.6238 44.6566 47.5006 44.6566 46.1203C44.6566 44.74 43.5334 43.6168 42.1531 43.6168Z" fill="#F6FFFC"/>
 </g>
-<foreignObject x="34.096" y="1.81475" width="85.9462" height="80.5658"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(8.05px);clip-path:url(#bgblur_0_5989_57135_clip_path);height:100%;width:100%"></div></foreignObject><g filter="url(#filter1_f_5989_57135)" data-figma-bg-blur-radius="16.1071">
+</g>
+</g>
+<g clip-path="url(#glass_clip_5989_57135)">
+<use href="#glass_back_5989_57135" filter="url(#glass_blur_5989_57135)"/>
+</g>
+<g filter="url(#filter1_f_5989_57135)">
 <path d="M103.935 20.1607V51.9552H50.2031V20.1607C50.2031 18.9169 51.1982 17.9219 52.442 17.9219H101.696C102.94 17.9219 103.935 18.9169 103.935 20.1607Z" fill="#7AE7BB" fill-opacity="0.5"/>
 <path d="M103.935 51.9396V55.0801C103.935 56.3239 102.94 57.319 101.696 57.319H52.442C51.1982 57.319 50.2031 56.3239 50.2031 55.0801V51.9396H103.935Z" fill="#7AE7BB" fill-opacity="0.5"/>
 <path d="M85.1382 62.6984H69.0155L70.8034 57.319H83.2258L85.1226 62.6984H85.1382Z" fill="#7AE7BB" fill-opacity="0.5"/>
@@ -30,6 +38,24 @@
 <circle cx="76.4354" cy="42.452" r="1.42857" fill="#F6FFFC"/>
 </g>
 <defs>
+<clipPath id="glass_clip_5989_57135">
+<path d="M103.935 20.1607V51.9552H50.2031V20.1607C50.2031 18.9169 51.1982 17.9219 52.442 17.9219H101.696C102.94 17.9219 103.935 18.9169 103.935 20.1607Z"/>
+<path d="M103.935 51.9396V55.0801C103.935 56.3239 102.94 57.319 101.696 57.319H52.442C51.1982 57.319 50.2031 56.3239 50.2031 55.0801V51.9396H103.935Z"/>
+<path d="M85.1382 62.6984H69.0155L70.8034 57.319H83.2258L85.1226 62.6984H85.1382Z"/>
+<path d="M64.5378 62.6984H89.6158V66.2743H64.5378V62.6984Z"/>
+</clipPath>
+<mask id="glass_mask_5989_57135" maskUnits="userSpaceOnUse" x="-20" y="-20" width="146" height="143">
+<rect x="-20" y="-20" width="146" height="143" fill="white"/>
+<g fill="black">
+<path d="M103.935 20.1607V51.9552H50.2031V20.1607C50.2031 18.9169 51.1982 17.9219 52.442 17.9219H101.696C102.94 17.9219 103.935 18.9169 103.935 20.1607Z"/>
+<path d="M103.935 51.9396V55.0801C103.935 56.3239 102.94 57.319 101.696 57.319H52.442C51.1982 57.319 50.2031 56.3239 50.2031 55.0801V51.9396H103.935Z"/>
+<path d="M85.1382 62.6984H69.0155L70.8034 57.319H83.2258L85.1226 62.6984H85.1382Z"/>
+<path d="M64.5378 62.6984H89.6158V66.2743H64.5378V62.6984Z"/>
+</g>
+</mask>
+<filter id="glass_blur_5989_57135" x="-20" y="-20" width="146" height="143" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feGaussianBlur stdDeviation="8.05"/>
+</filter>
 <filter id="filter0_dd_5989_57135" x="4.19617e-05" y="0.00229073" width="77.1342" height="102.752" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
@@ -50,11 +76,7 @@
 <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
 <feGaussianBlur stdDeviation="0.805356" result="effect1_foregroundBlur_5989_57135"/>
 </filter>
-<clipPath id="bgblur_0_5989_57135_clip_path" transform="translate(-34.096 -1.81475)"><path d="M103.935 20.1607V51.9552H50.2031V20.1607C50.2031 18.9169 51.1982 17.9219 52.442 17.9219H101.696C102.94 17.9219 103.935 18.9169 103.935 20.1607Z"/>
-<path d="M103.935 51.9396V55.0801C103.935 56.3239 102.94 57.319 101.696 57.319H52.442C51.1982 57.319 50.2031 56.3239 50.2031 55.0801V51.9396H103.935Z"/>
-<path d="M85.1382 62.6984H69.0155L70.8034 57.319H83.2258L85.1226 62.6984H85.1382Z"/>
-<path d="M64.5378 62.6984H89.6158V66.2743H64.5378V62.6984Z"/>
-</clipPath><filter id="filter2_dd_5989_57135" x="57.2712" y="20.3092" width="38.3287" height="46.4263" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="filter2_dd_5989_57135" x="57.2712" y="20.3092" width="38.3287" height="46.4263" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
 <feOffset dy="11.4286"/>

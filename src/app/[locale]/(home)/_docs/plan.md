@@ -282,3 +282,22 @@ startTime`, 시작==종료면 24시간 운영
 
 - [x] `useMainNaverMap`이 권한 `prompt`, Permissions API 미지원, 권한 조회 실패일 때도 `clearLatLng`로 성수역에서 시작하게 한다. 이번 세션에 위치를 받은 적이 있으면 초기화하지 않는다.
 - [x] `useMainNaverMap.test.tsx`에 회귀 테스트를 추가한다. 기능 PR과 분리해 `test/*` 브랜치로 올린다.
+
+## 칩과 마커 전환 시 이전 쿼리가 남는 문제 (fix/home-sheet-stale-params)
+
+바텀시트는 `search`, `marker-id`, `place`, `feed` 순서로 쿼리를 본다. 칩이나 마커를 바꿔 누를 때 이전 쿼리가 남으면 새로 고른 내용이 시트에 나오지 않는다.
+
+- [x] `MainSearchChipList`의 `MODE_KEYS`에 `marker-id`를 추가해, 게시글 마커를 누른 뒤에도 칩에 맞는 시트가 열리고 칩을 해제하면 메인 시트로 돌아가게 한다.
+- [x] `MainNaverMap`에서 게시글 마커를 누르면 `feed`, `post-type`, `category`를 비워, 이전 필터 때문에 빈 시트가 나오지 않게 한다.
+- [x] `MainNaverMap`에서 장소 마커를 누르면 `marker-id`를 비워 장소 상세가 열리게 한다.
+- [x] 브라우저에서 세 경우를 확인한다.
+- [x] 회귀 테스트를 추가한다. 기능 PR과 분리해 `test/*` 브랜치로 올린다.
+
+## 빈 화면 문구가 필터와 맞지 않는 문제 (fix/home-empty-filter-text)
+
+`MainSearchEmpty`의 문구가 "분실물"로 고정되어 있어, 발견물 필터의 결과가 없을 때도 분실물이 없다고 나왔다.
+
+- [x] `MainSearchEmpty` 네임스페이스의 `emptyTitle`(ko, en)이 분류 필터 값에 따라 게시글, 분실물, 발견물로 바뀌게 한다.
+- [x] `MainSearchEmpty`가 `useHomeFilterQuery`의 `selectedPostFilter`를 메시지에 넘기게 한다.
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys`를 통과하는지 확인한다.
+- [x] 회귀 테스트를 추가한다. 기능 PR과 분리해 `test/*` 브랜치로 올린다.

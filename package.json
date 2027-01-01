@@ -36,11 +36,11 @@
     "@emotion/is-prop-valid": "^1.4.0",
     "@finditem/core": "0.2.0",
     "@hookform/resolvers": "^5.4.0",
-    "@next/third-parties": "^16.5.2",
-    "@sentry/nextjs": "^11.27.0",
+    "@next/third-parties": "^16.5.3",
+    "@sentry/nextjs": "^11.28.0",
     "@stomp/stompjs": "^7.5.0",
-    "@tanstack/react-query": "^5.108.7",
-    "@tanstack/react-query-devtools": "^5.108.7",
+    "@tanstack/react-query": "^5.108.9",
+    "@tanstack/react-query-devtools": "^5.108.9",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
     "axios": "^1.22.0",
@@ -51,10 +51,10 @@
     "es-toolkit": "^1.54.0",
     "framer-motion": "^12.27.0",
     "next": "^15.5.31",
-    "next-intl": "^4.17.3",
+    "next-intl": "^4.17.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-hook-form": "^7.93.0",
+    "react-hook-form": "^7.94.0",
     "react-intersection-observer": "^10.0.2",
     "react-naver-maps": "^0.4.0",
     "sockjs-client": "^1.6.1",
@@ -67,6 +67,14 @@
     "postcss": "$postcss",
     "next": {
       "sharp": "^0.35.5"
+    },
+    "jest": {
+      "glob": "^14.0.9",
+      "minimatch": "^11.0.23"
+    },
+    "jest-environment-jsdom": {
+      "jsdom": "^29.1.1",
+      "@types/jsdom": "^28.0.3"
     }
   },
   "devDependencies": {
@@ -74,11 +82,11 @@
     "@chromatic-com/storybook": "^5.6.1",
     "@commitlint/cli": "^20.3.1",
     "@commitlint/config-conventional": "^20.3.1",
-    "@next/bundle-analyzer": "^16.5.2",
-    "@playwright/test": "^1.66.0",
-    "@storybook/addon-a11y": "^10.6.9",
-    "@storybook/addon-docs": "^10.6.9",
-    "@storybook/nextjs": "^10.6.9",
+    "@next/bundle-analyzer": "^16.5.3",
+    "@playwright/test": "^1.66.1",
+    "@storybook/addon-a11y": "^11.1.0",
+    "@storybook/addon-docs": "^11.1.0",
+    "@storybook/nextjs": "^11.1.0",
     "@svgr/webpack": "^8.1.0",
     "@testing-library/jest-dom": "^6.8.0",
     "@testing-library/react": "^16.3.3",
@@ -93,7 +101,7 @@
     "@typescript-eslint/parser": "^8.76.0",
     "autoprefixer": "^10.7.1",
     "babel-jest": "^29.7.0",
-    "chromatic": "^19.0.0",
+    "chromatic": "^19.0.3",
     "cross-env": "^10.1.0",
     "eslint": "^10.17.0",
     "husky": "^9.1.7",
@@ -109,7 +117,7 @@
     "postcss": "^8.5.35",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "storybook": "^10.6.3",
+    "storybook": "^11.1.0",
     "tailwindcss": "^3.4.13",
     "ts-jest": "^29.4.15",
     "typescript": "^5"

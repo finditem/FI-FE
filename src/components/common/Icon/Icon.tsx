@@ -89,13 +89,21 @@ function LazyIcon({
   size,
   ariaProps,
   ...props
-}: { name: keyof typeof iconImports; size: number; ariaProps: AriaProps } & SVGProps<SVGSVGElement>) {
+}: {
+  name: keyof typeof iconImports;
+  size: number;
+  ariaProps: AriaProps;
+} & SVGProps<SVGSVGElement>) {
   const isHydrated = useIsHydrated();
 
   const fallback = (
     <span
       className={props.className}
-      style={{ display: "inline-block", width: size, height: size }}
+      style={{
+        display: "inline-block",
+        width: props.width ?? size,
+        height: props.height ?? size,
+      }}
     />
   );
 
@@ -125,6 +133,11 @@ export default function Icon({ name, size = 24, title, ...props }: Props) {
   }
 
   return (
-    <LazyIcon name={name as keyof typeof iconImports} size={size} ariaProps={ariaProps} {...props} />
+    <LazyIcon
+      name={name as keyof typeof iconImports}
+      size={size}
+      ariaProps={ariaProps}
+      {...props}
+    />
   );
 }
