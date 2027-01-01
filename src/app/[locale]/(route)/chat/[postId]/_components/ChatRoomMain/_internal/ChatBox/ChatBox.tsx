@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 import { cn, formatChatTime } from "@finditem/core/utils";
 import { CHAT_SENDER_STYLE } from "../../../CHATROOM_CONST";
 import ChatImageBox from "../ChatImageBox/ChatImageBox";
-import { ChatMessage } from "@/api/fetch/chatMessage/types/ChatMessageResponse";
+import { ChatMessage } from "@finditem/core/api";
 import { useGetUsersMe } from "@/api/fetch/user";
 import ExpandableMessageBubble from "../ExpandableMessageBubble/ExpandableMessageBubble";
 import { Icon } from "@/components";

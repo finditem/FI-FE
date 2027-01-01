@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import useGetChatTranslationUsage from "@/api/fetch/chatMessage/api/useGetChatTranslationUsage";
+import { useGetChatTranslationUsage } from "@finditem/core/api";
 
 const FALLBACK_DAILY_LIMIT = 20;
 

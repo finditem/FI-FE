@@ -1,16 +1,16 @@
 import { useQueryClient, InfiniteData } from "@tanstack/react-query";
 import { useChatSocket } from "@/api/fetch/chatRoom";
 import { WebSocketChatMessage } from "@/api/fetch/chatRoom/types/ChatRoomResponse";
-import { ApiBaseResponseType } from "@finditem/core/api";
-import { ChatMessageResponse } from "@/api/fetch/chatMessage/types/ChatMessageResponse";
 import {
+  ApiBaseResponseType,
+  ChatMessageResponse,
   addMessageToCache,
   replaceMessageInCache,
-} from "../../_utils/chatMessageCache/chatMessageCache";
+  ChatMessage,
+  useReadMessage,
+} from "@finditem/core/api";
 import transformWebSocketMessage from "../../_utils/transformWebSocketMessage/transformWebSocketMessage";
 import findOptimisticMessage from "../../_utils/findOptimisticMessage/findOptimisticMessage";
-import { ChatMessage } from "@/api/fetch/chatMessage/types/ChatMessageResponse";
-import useReadMessage from "@/api/fetch/chatMessage/api/useReadMessage";
 
 const useChatSocketMessage = (roomId: number, currentUserId?: number) => {
   const queryClient = useQueryClient();

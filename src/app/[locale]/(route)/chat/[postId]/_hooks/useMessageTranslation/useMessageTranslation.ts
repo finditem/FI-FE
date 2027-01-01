@@ -3,9 +3,11 @@ import { useLocale, useTranslations } from "next-intl";
 import { useQueryClient } from "@tanstack/react-query";
 import { isAxiosError } from "axios";
 import { useToast } from "@/context/ToastContext";
-import usePostMessageTranslation from "@/api/fetch/chatMessage/api/usePostMessageTranslation";
-import useGetChatTranslationUsage from "@/api/fetch/chatMessage/api/useGetChatTranslationUsage";
-import { TranslationTargetLanguage } from "@/api/fetch/chatMessage/types/MessageTranslationRequest";
+import {
+  usePostMessageTranslation,
+  useGetChatTranslationUsage,
+  TranslationTargetLanguage,
+} from "@finditem/core/api";
 import useTranslationLimitToast from "../useTranslationLimitToast/useTranslationLimitToast";
 
 interface UseMessageTranslationParams {
