@@ -2,20 +2,15 @@ import type { Dispatch, SetStateAction } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import "@testing-library/jest-dom";
-import useNotificationDelete from "@/api/fetch/notification/api/useNotificationDelete";
-import { useNotificationDeleteAll } from "@/api/fetch/notification";
+import { useNotificationDelete, useNotificationDeleteAll } from "@finditem/core/api";
 import AlertView from "./AlertView";
 
 const mockMutateDelete = jest.fn();
 const mockMutateDeleteAll = jest.fn();
 
-jest.mock("@/api/fetch/notification/api/useNotificationDelete", () => ({
-  __esModule: true,
-  default: jest.fn(),
-}));
-
-jest.mock("@/api/fetch/notification", () => ({
-  ...jest.requireActual<typeof import("@/api/fetch/notification")>("@/api/fetch/notification"),
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual<typeof import("@finditem/core/api")>("@finditem/core/api"),
+  useNotificationDelete: jest.fn(),
   useNotificationDeleteAll: jest.fn(),
 }));
 

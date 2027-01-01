@@ -5,7 +5,7 @@ import { NotificationLabelType, NotificationSettingType } from "../../_types/Not
 import { cn } from "@finditem/core/utils";
 import { Icon, ToggleButton } from "@/components";
 import NotificationCategory from "../NotificationCategory/NotificationCategory";
-import { NotificationSetting } from "@/api/fetch/notification";
+import { NotificationSetting } from "@finditem/core/api";
 import { useToggleClick } from "../../_hooks/useToggleClick";
 import { CategoryType } from "@/types";
 import { useTranslations } from "next-intl";

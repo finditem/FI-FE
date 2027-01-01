@@ -3,7 +3,7 @@
 import { ToggleButton, LoadingState } from "@/components";
 import { NOTIFICATION_CONFIG } from "../../_constants/NOTIFICATION_ITEM";
 import NotificationSettingItem from "../NotificationSettingItem/NotificationSettingItem";
-import { useGetNotificationSetting } from "@/api/fetch/notification";
+import { useGetNotificationSetting } from "@finditem/core/api";
 import { useToggleClick } from "../../_hooks/useToggleClick";
 import { useBrowserNotificationPermission } from "../../_hooks/useBrowserNotificationPermission";
 import { DEFAULT_NOTIFICATION_SETTING } from "../../_constants/DEFAULT_NOTIFICATION_SETTING";

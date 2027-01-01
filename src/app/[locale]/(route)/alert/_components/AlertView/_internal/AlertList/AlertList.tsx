@@ -1,10 +1,6 @@
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import {
-  NotificationListItem,
-  useNotificationList,
-  useNotificationRead,
-} from "@/api/fetch/notification";
+import { NotificationListItem, useNotificationList, useNotificationRead } from "@finditem/core/api";
 import { ALERT_ROW_BG } from "@/app/[locale]/(route)/alert/_components/ALERT_CONST";
 import { alertRouteUrl } from "@/app/[locale]/(route)/alert/_utils/alertRouteUrl";
 import { getAlertTitleSegments } from "@/app/[locale]/(route)/alert/_utils/alertTitleSegments";

@@ -1,9 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import useNotificationDelete from "@/api/fetch/notification/api/useNotificationDelete";
+import { useNotificationDelete, useNotificationDeleteAll } from "@finditem/core/api";
 import { AlertList, AlertDeleteSection, AlertDeleteModal } from "./_internal";
-import { useNotificationDeleteAll } from "@/api/fetch/notification";
 import { DeleteTarget } from "../../_types/DeleteTargetType";
 
 interface AlertViewProps {

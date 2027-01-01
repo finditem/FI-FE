@@ -1,4 +1,5 @@
-import { NotificationType, ReferenceType } from "@/api/fetch/notification";
+import { ReferenceType } from "@finditem/core/api";
+import { NotificationType } from "@finditem/core/store";
 
 export const ALERT_CATEGORIES = [
   { key: "all" },

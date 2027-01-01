@@ -1,4 +1,4 @@
-import { NotificationSetting } from "@/api/fetch/notification";
+import { NotificationSetting } from "@finditem/core/api";
 
 export const DEFAULT_NOTIFICATION_SETTING: NotificationSetting = {
   commentEnabled: false,

@@ -9,7 +9,8 @@ let mockIsError = false;
 let mockSettingData: any = null;
 let mockIsPending = false;
 
-jest.mock("@/api/fetch/notification", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   useGetNotificationSetting: () => ({
     data: mockSettingData,
     isError: mockIsError,

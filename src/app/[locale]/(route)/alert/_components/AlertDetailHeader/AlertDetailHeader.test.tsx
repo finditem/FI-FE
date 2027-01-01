@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import "@testing-library/jest-dom";
-import { useNotificationList } from "@/api/fetch/notification";
+import { useNotificationList } from "@finditem/core/api";
 import { MOCK_ALERT_NOTIFICATION_ITEM } from "@/mock/data/alert.data";
 import AlertDetailHeader from "./AlertDetailHeader";
 
@@ -15,8 +15,8 @@ jest.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
-jest.mock("@/api/fetch/notification", () => ({
-  ...jest.requireActual<typeof import("@/api/fetch/notification")>("@/api/fetch/notification"),
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual<typeof import("@finditem/core/api")>("@finditem/core/api"),
   useNotificationList: jest.fn(),
 }));
 

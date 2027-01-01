@@ -6,7 +6,7 @@ import { FooterButton } from "@/components/domain";
 import { CheckBox } from "@/components/common";
 import { cn } from "@finditem/core/utils";
 import { TERM_CONTENTS } from "./_constants/TERM_CONTENTS";
-import { useGetNotificationSetting, usePutNotificationSetting } from "@/api/fetch/notification";
+import { useGetNotificationSetting, usePutNotificationSetting } from "@finditem/core/api";
 import { DEFAULT_NOTIFICATION_SETTING } from "@/app/[locale]/(route)/mypage/notifications/_constants/DEFAULT_NOTIFICATION_SETTING";
 import { useToast } from "@/context/ToastContext";
 

@@ -1,4 +1,4 @@
-import type { NotificationType } from "@/api/fetch/notification";
+import type { NotificationType } from "@finditem/core/store";
 
 export type AlertTitleSegment = {
   text: string;

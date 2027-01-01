@@ -1,13 +1,13 @@
 "use client";
 
 import { type PropsWithChildren, useEffect } from "react";
-import { useGetNotificationSetting } from "@/api/fetch/notification";
-import { useAgreeStore, useAuthStore } from "@finditem/core/store";
 import {
+  useGetNotificationSetting,
   isWebPushSupported,
   registerWebPushServiceWorker,
   syncWebPushSubscription,
 } from "@finditem/core/api";
+import { useAgreeStore, useAuthStore } from "@finditem/core/store";
 
 /**
  * 브라우저 웹 푸시 서비스워커 등록과, 로그인 사용자의 구독 상태를 서버와 맞춥니다.

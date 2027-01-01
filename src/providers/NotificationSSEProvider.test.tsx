@@ -1,6 +1,6 @@
 import { act, render } from "@testing-library/react";
 import { NotificationSSEProvider } from "./NotificationSSEProvider";
-import { useNotificationSSE, useNotificationUnreadList } from "@/api/fetch/notification";
+import { useNotificationSSE, useNotificationUnreadList } from "@finditem/core/api";
 import { MOCK_ALERT_NOTIFICATION_REVIEW_ITEM } from "@/mock/data";
 import { saveNotificationToastSeenAt } from "@finditem/core/utils";
 
@@ -19,8 +19,8 @@ jest.mock("@/i18n/navigation", () => ({
 jest.mock("@tanstack/react-query", () => ({
   useQueryClient: () => ({ invalidateQueries: mockInvalidateQueries }),
 }));
-jest.mock("@/api/fetch/notification", () => ({
-  ...jest.requireActual("@/api/fetch/notification"),
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   useNotificationSSE: jest.fn(() => ({ connect: jest.fn() })),
   useNotificationUnreadList: jest.fn(() => ({ data: undefined, refetch: jest.fn() })),
 }));
