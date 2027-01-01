@@ -3,10 +3,6 @@ import userEvent from "@testing-library/user-event";
 import "@testing-library/jest-dom";
 import CommentItem from "./CommentItem";
 
-jest.mock("@/api/fetch/comment", () => ({
-  useGetRepliesPostsComments: jest.fn(),
-}));
-
 jest.mock("@/components/common", () => ({
   Icon: ({ name }: any) => <svg data-testid={`icon-${name}`} />,
   ViewMoreComment: ({ onClick, count }: any) => (
