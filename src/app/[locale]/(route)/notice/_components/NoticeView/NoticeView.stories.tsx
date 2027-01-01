@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
 import type { InfiniteData } from "@tanstack/react-query";
 import { QueryClient, QueryClientProvider, onlineManager } from "@tanstack/react-query";
-import type { GetNoticesResponse } from "@/api/fetch/notice/types/NoticesType";
+import type { GetNoticesResponse } from "@finditem/core/api";
 import { MOCK_NOTICES_RESPONSE_FIRST_PAGE, MOCK_NOTICES_RESPONSE_LAST_PAGE } from "@/mock/data";
 import NoticeView from "./NoticeView";
 

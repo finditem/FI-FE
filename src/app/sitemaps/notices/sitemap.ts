@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import type { NoticeItem } from "@/api/fetch/notice/types/NoticesType";
+import type { NoticeItem } from "@finditem/core/api";
 import { buildLocalizedEntry } from "../_utils/buildLocalizedEntry/buildLocalizedEntry";
 import { collectAllPages } from "../_utils/collectAllPages/collectAllPages";
 

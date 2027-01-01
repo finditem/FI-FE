@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import NoticeDetailHeader from "./NoticeDetailHeader";
-import { useGetNoticeDetail } from "@/api/fetch/notice";
+import { useGetNoticeDetail } from "@finditem/core/api";
 import { useGetUsersMe } from "@/api/fetch/user";
 import {
   MOCK_NOTICE_DETAIL_HEADER_TEST_HOOK_RESULT,
@@ -28,7 +28,8 @@ jest.mock("@/api/fetch/user", () => ({
   useGetUsersMe: jest.fn(),
 }));
 
-jest.mock("@/api/fetch/notice", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   useGetNoticeDetail: jest.fn(),
 }));
 

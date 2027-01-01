@@ -1,4 +1,4 @@
-import { useDeleteNotice } from "@/api/fetch/notice";
+import { useDeleteNotice } from "@finditem/core/api";
 import { Button, ModalLayout } from "@/components";
 import { useToast } from "@/context/ToastContext";
 import { useRouter } from "@/i18n/navigation";

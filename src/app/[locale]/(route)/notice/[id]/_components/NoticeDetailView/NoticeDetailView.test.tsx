@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import NoticeDetailView from "./NoticeDetailView";
-import { useGetNoticeDetail } from "@/api/fetch/notice";
+import { useGetNoticeDetail } from "@finditem/core/api";
 import { useGetNoticeComment, useDeleteNoticeComment } from "@/api/fetch/noticeComment";
 import { useGetUsersMe } from "@/api/fetch/user";
 import { useQueryClient } from "@tanstack/react-query";
@@ -32,7 +32,8 @@ jest.mock("./_internal", () => ({
   NoticeDetailSkeleton: () => <div data-testid="notice-detail-skeleton" />,
 }));
 
-jest.mock("@/api/fetch/notice", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   useGetNoticeDetail: jest.fn(),
 }));
 

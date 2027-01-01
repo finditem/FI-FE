@@ -6,7 +6,7 @@ import { useClickOutside } from "@finditem/core/react";
 import { useRouter } from "@/i18n/navigation";
 import { useState } from "react";
 import NoticeDeleteModal from "./_internal/NoticeDeleteModal";
-import { useGetNoticeDetail } from "@/api/fetch/notice";
+import { useGetNoticeDetail } from "@finditem/core/api";
 import { useTranslations } from "next-intl";
 import { getAdminUrl } from "@/utils/getAdminUrl/getAdminUrl";
 

@@ -9,7 +9,8 @@ jest.mock("@/context/ToastContext", () => ({
   useToast: () => ({ addToast: jest.fn() }),
 }));
 
-jest.mock("@/api/fetch/notice", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   usePostNoticeLike: () => ({ mutate: mockPostLike, isPending: false }),
   useDeleteNoticeLike: () => ({ mutate: mockDeleteLike, isPending: false }),
 }));

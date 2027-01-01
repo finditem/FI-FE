@@ -2,7 +2,11 @@
 
 import { CommentList } from "@/components";
 import { NoticeCommentForm, NoticeDetailContent, NoticeDetailSkeleton } from "./_internal";
-import { useGetNoticeDetail } from "@/api/fetch/notice";
+import {
+  useGetNoticeDetail,
+  type DeleteCommentVariables,
+  type NoticeDetail,
+} from "@finditem/core/api";
 import { useEffect } from "react";
 import { useToast } from "@/context/ToastContext";
 import { useRouter } from "@/i18n/navigation";
@@ -13,11 +17,9 @@ import {
   useGetNoticeComment,
   useGetRepliesNoticeComment,
 } from "@/api/fetch/noticeComment";
-import { DeleteCommentVariables } from "@finditem/core/api";
 import { useHandleNoticeReplySubmit } from "../../_hooks/useHandleNoticeReplySubmit/useHandleNoticeReplySubmit";
 import { useToggleNoticeCommentLike } from "../../_hooks/useToggleNoticeCommentLike/useToggleNoticeCommentLike";
 import { useTranslations } from "next-intl";
-import type { NoticeDetail } from "@/api/fetch/notice/types/NoticeDetailType";
 
 interface NoticeDetailViewProps {
   id: number;

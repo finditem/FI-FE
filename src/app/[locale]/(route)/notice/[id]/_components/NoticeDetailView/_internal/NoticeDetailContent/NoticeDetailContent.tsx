@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { NoticeDetail } from "@/api/fetch/notice";
+import { NoticeDetail } from "@finditem/core/api";
 import { Icon, ImageViewerModal } from "@/components";
 import GuestLoginModal from "@/components/domain/GuestLoginModal/GuestLoginModal";
 import { formatViewCount } from "@finditem/core/utils";
