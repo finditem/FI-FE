@@ -1,7 +1,7 @@
 "use client";
 
 import NoticeList from "../NoticeList/NoticeList";
-import { useGetNotices } from "@/api/fetch/notice";
+import { useGetNotices } from "@finditem/core/api";
 import { useInfiniteScroll } from "@finditem/core/react";
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";

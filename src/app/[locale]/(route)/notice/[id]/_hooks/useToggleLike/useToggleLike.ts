@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { throttle } from "es-toolkit/compat";
 import { useTranslations } from "next-intl";
 import { useToast } from "@/context/ToastContext";
-import { useDeleteNoticeLike, usePostNoticeLike } from "@/api/fetch/notice";
+import { useDeleteNoticeLike, usePostNoticeLike } from "@finditem/core/api";
 
 interface ToggleLikeProps {
   noticeId: number;
