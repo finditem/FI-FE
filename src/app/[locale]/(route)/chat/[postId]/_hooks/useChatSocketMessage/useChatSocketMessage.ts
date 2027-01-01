@@ -1,7 +1,7 @@
 import { useQueryClient, InfiniteData } from "@tanstack/react-query";
-import { useChatSocket } from "@/api/fetch/chatRoom";
-import { WebSocketChatMessage } from "@/api/fetch/chatRoom/types/ChatRoomResponse";
 import {
+  useChatSocket,
+  WebSocketChatMessage,
   ApiBaseResponseType,
   ChatMessageResponse,
   addMessageToCache,

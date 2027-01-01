@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { DetailHeader, LoadingState } from "@/components";
 import { useSearchUpdateQueryString } from "@/hooks";
 import DefaultChatList from "../DefaultChatList/DefaultChatList";
-import { useChatSocket } from "@/api/fetch/chatRoom/api/useChatSocket";
+import { useChatSocket } from "@finditem/core/api";
 import { useQueryClient } from "@tanstack/react-query";
 import { Suspense } from "react";
 

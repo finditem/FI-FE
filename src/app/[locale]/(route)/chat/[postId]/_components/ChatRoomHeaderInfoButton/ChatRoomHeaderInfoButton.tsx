@@ -10,8 +10,7 @@ import {
 import { cn } from "@finditem/core/utils";
 import { useState } from "react";
 import { InfoButtonOptionValue } from "../../_types/InfoButtonOptionValue";
-import useLeaveChatRoom from "@/api/fetch/chatRoom/api/useLeaveChatRoom";
-import { useGetDetailPost } from "@finditem/core/api";
+import { useLeaveChatRoom, useGetDetailPost } from "@finditem/core/api";
 import { useClickOutside } from "@finditem/core/react";
 import ChatLeaveModal from "./_internal/ChatLeaveModal";
 import useInfoOptions from "../../_hooks/useInfoOptions/useInfoOptions";

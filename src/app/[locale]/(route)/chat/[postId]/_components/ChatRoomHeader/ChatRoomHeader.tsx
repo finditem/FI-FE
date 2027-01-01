@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { Icon, ListItemImage } from "@/components";
 import ChatChip from "../ChatChip/ChatChip";
 import ChatRoomHeaderInfoButton from "../ChatRoomHeaderInfoButton/ChatRoomHeaderInfoButton";
-import { ChatRoomResponse } from "@/api/fetch/chatRoom/types/ChatRoomResponse";
+import { ChatRoomResponse } from "@finditem/core/api";
 import { Link } from "@/i18n/navigation";
 import { ReactNode } from "react";
 

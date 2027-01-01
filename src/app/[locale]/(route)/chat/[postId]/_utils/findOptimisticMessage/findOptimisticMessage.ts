@@ -1,5 +1,4 @@
-import { ChatMessage } from "@finditem/core/api";
-import { WebSocketChatMessage } from "@/api/fetch/chatRoom/types/ChatRoomResponse";
+import { ChatMessage, WebSocketChatMessage } from "@finditem/core/api";
 
 const findOptimisticMessage = (
   messages: ChatMessage[],

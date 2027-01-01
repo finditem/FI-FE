@@ -11,10 +11,10 @@ import {
   resetClientSession,
   AUTH_SESSION_ENDED_EVENT,
   disconnectNotificationSSE,
+  disconnectChatSocket,
 } from "@finditem/core/api";
 import { useAuthStore } from "@finditem/core/store";
 import { isAuthRoute } from "@/utils/isAuthRoute/isAuthRoute";
-import { disconnectChatSocket } from "@/api/fetch/chatRoom/api/chatSocket";
 
 interface AuthBootstrapProps {
   /**

@@ -1,7 +1,7 @@
 import { renderHook } from "@testing-library/react";
 import { InfiniteData, QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import type { WebSocketChatMessage } from "@/api/fetch/chatRoom/types/ChatRoomResponse";
 import {
+  type WebSocketChatMessage,
   type ApiBaseResponseType,
   type ChatMessageResponse,
   type ChatMessage,
@@ -22,13 +22,6 @@ const socketCallbacks: {
   onListUpdate?: () => void;
 } = {};
 
-jest.mock("@/api/fetch/chatRoom", () => ({
-  useChatSocket: jest.fn((opts: typeof socketCallbacks) => {
-    socketCallbacks.onMessage = opts.onMessage;
-    socketCallbacks.onListUpdate = opts.onListUpdate;
-  }),
-}));
-
 const mockMutate = jest.fn();
 
 jest.mock("../../_utils/findOptimisticMessage/findOptimisticMessage", () => ({
@@ -38,6 +31,10 @@ jest.mock("../../_utils/findOptimisticMessage/findOptimisticMessage", () => ({
 
 jest.mock("@finditem/core/api", () => ({
   ...jest.requireActual("@finditem/core/api"),
+  useChatSocket: jest.fn((opts: typeof socketCallbacks) => {
+    socketCallbacks.onMessage = opts.onMessage;
+    socketCallbacks.onListUpdate = opts.onListUpdate;
+  }),
   useReadMessage: jest.fn(() => ({ mutate: mockMutate })),
   addMessageToCache: jest.fn(),
   replaceMessageInCache: jest.fn(),

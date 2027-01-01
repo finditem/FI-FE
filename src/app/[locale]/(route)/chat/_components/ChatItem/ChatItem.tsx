@@ -1,6 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
-import { ChatRoom } from "@/api/fetch/chatRoom/types/ChatRoomResponse";
+import { ChatRoom } from "@finditem/core/api";
 import { ListItemImage, ProfileAvatar } from "@/components";
 import { formatCappedNumber } from "@finditem/core/utils";
 import useFormatDate from "@/hooks/useFormatDate/useFormatDate";

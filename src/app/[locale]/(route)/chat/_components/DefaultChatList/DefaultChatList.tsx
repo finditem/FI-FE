@@ -8,7 +8,7 @@ import { useSearchParams } from "next/navigation";
 import FilterDropdown from "../FilterDropdown/FilterDropdown";
 import useChatFilterOptions from "../../_hooks/useChatFilterOptions/useChatFilterOptions";
 import useChatListFilter from "../../_hooks/useChatListFilter/useChatListFilter";
-import { useChatList } from "@/api/fetch/chatRoom";
+import { useChatList } from "@finditem/core/api";
 import { useToast } from "@/context/ToastContext";
 import { useInfiniteScroll } from "@finditem/core/react";
 
