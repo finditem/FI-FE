@@ -3,7 +3,7 @@
 import { DetailHeader } from "@/components";
 import { DeleteAccountContainer, DeleteComplete } from "./_components";
 import { Suspense, useState } from "react";
-import { DeleteAccountType, useDeleteAccount } from "@/api/fetch/user";
+import { DeleteAccountType, useDeleteAccount } from "@finditem/core/api";
 import { FormProvider, useForm } from "react-hook-form";
 import { useToast } from "@/context/ToastContext";
 import { useQueryClient } from "@tanstack/react-query";

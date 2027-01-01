@@ -9,11 +9,11 @@ import {
   useGetRepliesNoticeComment,
   type DeleteCommentVariables,
   type NoticeDetail,
+  useGetUsersMe,
 } from "@finditem/core/api";
 import { useEffect } from "react";
 import { useToast } from "@/context/ToastContext";
 import { useRouter } from "@/i18n/navigation";
-import { useGetUsersMe } from "@/api/fetch/user";
 import { useQueryClient } from "@tanstack/react-query";
 import { useHandleNoticeReplySubmit } from "../../_hooks/useHandleNoticeReplySubmit/useHandleNoticeReplySubmit";
 import { useToggleNoticeCommentLike } from "../../_hooks/useToggleNoticeCommentLike/useToggleNoticeCommentLike";

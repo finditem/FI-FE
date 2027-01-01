@@ -4,7 +4,7 @@
 import { useState } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { useFormContext } from "react-hook-form";
-import { usePostVerifyPassword } from "@/api/fetch/user";
+import { usePostVerifyPassword } from "@finditem/core/api";
 import { InputText, SnackBar } from "@/components";
 import { useTranslations } from "next-intl";
 

@@ -12,8 +12,8 @@ import {
   usePostReview,
   type ReviewEmotionType,
   type ReviewHelpType,
+  useGetUsersMe,
 } from "@finditem/core/api";
-import { useGetUsersMe } from "@/api/fetch/user";
 import ReviewFeelingSelect from "./_internal/ReviewFeelingSelect/ReviewFeelingSelect";
 import ReviewHelpChecklist from "./_internal/ReviewHelpChecklist/ReviewHelpChecklist";
 import ReviewCompleteModal from "./_internal/ReviewCompleteModal/ReviewCompleteModal";

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { useGetUserMeFavoritePlaces } from "@/api/fetch/user";
+import { useGetUserMeFavoritePlaces } from "@finditem/core/api";
 import { Filter, MypageEmptyUI, PlaceCard, PlaceCardSkeleton } from "@/components";
 import { PLACE_FILTER_OPTIONS, PlaceFilterValue } from "@/constants";
 import { useToast } from "@/context/ToastContext";

@@ -10,14 +10,11 @@ jest.mock("@finditem/core/api", () => ({
   ...jest.requireActual("@finditem/core/api"),
   usePostFavorites: () => ({ mutate: mockPostFavorite, isPending: false }),
   useDeletePostFavorites: () => ({ mutate: mockDeleteFavorite, isPending: false }),
+  useGetUsersMe: () => mockUseGetUsersMe(),
 }));
 
 jest.mock("@/context/ToastContext", () => ({
   useToast: () => ({ addToast: jest.fn() }),
-}));
-
-jest.mock("@/api/fetch/user", () => ({
-  useGetUsersMe: () => mockUseGetUsersMe(),
 }));
 
 const renderToggleFavorite = () =>

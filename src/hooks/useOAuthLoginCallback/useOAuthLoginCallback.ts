@@ -5,10 +5,9 @@ import { hasLocale, useLocale, useTranslations } from "next-intl";
 import type { AxiosError } from "axios";
 import { reloadWithLocale, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import type { ApiBaseResponseType } from "@finditem/core/api";
+import { type ApiBaseResponseType, usePatchKakaoTerms } from "@finditem/core/api";
 import { useAgreeStore } from "@finditem/core/store";
 import { useToast } from "@/context/ToastContext";
-import { usePatchKakaoTerms } from "@/api/fetch/user";
 import { isValidCallbackUrl, verifyOAuthState } from "@finditem/core/utils";
 import { trackSignUp } from "@/utils/analytics/analytics";
 

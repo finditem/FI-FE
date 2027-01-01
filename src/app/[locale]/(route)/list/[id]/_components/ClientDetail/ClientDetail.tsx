@@ -14,8 +14,8 @@ import {
   useDeleteComment,
   useGetPostsComments,
   useGetRepliesPostsComments,
+  useGetPreferredLanguage,
 } from "@finditem/core/api";
-import { useGetPreferredLanguage } from "@/api/fetch/user";
 import PostDetail from "../PostDetail/PostDetail";
 import PostDetailTopHeader from "../PostDetailTopHeader/PostDetailTopHeader";
 import SimilarItemsSection from "../SimilarItemsSection/SimilarItemsSection";

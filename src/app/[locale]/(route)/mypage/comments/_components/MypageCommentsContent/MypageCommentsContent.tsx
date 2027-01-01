@@ -1,6 +1,6 @@
 "use client";
 
-import { useGetUserComments } from "@/api/fetch/user/api/useGetUserComments";
+import { useGetUserComments } from "@finditem/core/api";
 import { useFilterParams } from "@/hooks";
 import { LoadingState, CommentCard, MypageEmptyUI } from "@/components";
 import { useToast } from "@/context/ToastContext";

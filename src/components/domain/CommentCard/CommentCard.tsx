@@ -1,4 +1,4 @@
-import { CommentItem } from "@/api/fetch/user";
+import { CommentItem } from "@finditem/core/api";
 import { useTranslations } from "next-intl";
 import { Icon, ListItemImage } from "@/components/common";
 import { cn, highlightText } from "@finditem/core/utils";

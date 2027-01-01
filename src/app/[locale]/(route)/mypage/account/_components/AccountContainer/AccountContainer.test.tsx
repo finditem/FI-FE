@@ -5,7 +5,8 @@ const mockAddToast = jest.fn();
 const mockHandleLogout = jest.fn();
 const mockUseGetUsersMe = jest.fn();
 
-jest.mock("@/api/fetch/user", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   useGetUsersMe: () => mockUseGetUsersMe(),
 }));
 

@@ -6,7 +6,7 @@ import { useRouter } from "@/i18n/navigation";
 import { Suspense } from "react";
 import { useSearchUpdateQueryString } from "@/hooks";
 import { ErrorBoundary } from "@/app/ErrorBoundary";
-import { useGetUsersMe } from "@/api/fetch/user";
+import { useGetUsersMe } from "@finditem/core/api";
 import { useTranslations } from "next-intl";
 import { getAdminUrl } from "@/utils/getAdminUrl/getAdminUrl";
 

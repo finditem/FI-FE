@@ -1,8 +1,7 @@
 import { renderHook } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
-import { useChatRoom, useGetChatRoom } from "@finditem/core/api";
-import { useGetUsersMe } from "@/api/fetch/user";
+import { useChatRoom, useGetChatRoom, useGetUsersMe } from "@finditem/core/api";
 import { makeChatRoomResult } from "@/mock/data";
 import useChatRoomData from "./useChatRoomData";
 
@@ -14,8 +13,8 @@ jest.mock("@finditem/core/api", () => ({
   ...jest.requireActual("@finditem/core/api"),
   useChatRoom: jest.fn(),
   useGetChatRoom: jest.fn(),
+  useGetUsersMe: jest.fn(),
 }));
-jest.mock("@/api/fetch/user");
 
 const mockUseSearchParams = useSearchParams as jest.Mock;
 const mockUseChatRoom = useChatRoom as jest.MockedFunction<typeof useChatRoom>;

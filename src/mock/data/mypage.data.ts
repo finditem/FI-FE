@@ -1,10 +1,11 @@
-import { GetByIdInquiryResponseType, BlockUserItem } from "@finditem/core/api";
-import type {
-  ActivityGroupItemType,
-  CommentItem,
-  PreferredLanguageResponse,
-  UsersMeTemperatureType,
-} from "@/api/fetch/user";
+import {
+  GetByIdInquiryResponseType,
+  BlockUserItem,
+  type ActivityGroupItemType,
+  type CommentItem,
+  type PreferredLanguageResponse,
+  type UsersMeTemperatureType,
+} from "@finditem/core/api";
 
 export const MOCK_MYPAGE_COMMENTS_ITEM = [
   {

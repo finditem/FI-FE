@@ -21,7 +21,8 @@ jest.mock("next/navigation", () => {
   };
 });
 
-jest.mock("@/api/fetch/user", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   useGetUserProfileById: (...args: unknown[]) => mockUseGetUserProfileById(...args),
 }));
 

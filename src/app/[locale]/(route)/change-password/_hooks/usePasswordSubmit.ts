@@ -5,7 +5,7 @@ import { FormEvent } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { useFormContext } from "react-hook-form";
 import { useTranslations } from "next-intl";
-import { useGetUsersMe, usePostChangePassword } from "@/api/fetch/user";
+import { useGetUsersMe, usePostChangePassword } from "@finditem/core/api";
 import { useToast } from "@/context/ToastContext";
 import { getAdminUrl } from "@/utils/getAdminUrl/getAdminUrl";
 
