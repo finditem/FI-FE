@@ -55,7 +55,26 @@ const useOAuthLoginCallback = <TResponse extends OAuthLoginResponse>({
 
   const isRequesting = useRef(false);
 
-  const { mutate: patchTermsMutate, isPending: isPatchTermsPending } = usePatchKakaoTerms();
+  /** 로그인과 약관 동의를 모두 마친 사용자를 비밀번호 변경이나 보던 화면으로 보낸다. */
+  const moveAfterLogin = (isTemporaryPassword: boolean) => {
+    if (isTemporaryPassword) {
+      router.replace("/change-password?reason=temporary-password");
+      return;
+    }
+
+    const rawCallback = sessionStorage.getItem("callbackUrl");
+    sessionStorage.removeItem("callbackUrl");
+    router.replace(isValidCallbackUrl(rawCallback) ? rawCallback : "/");
+    router.refresh();
+  };
+
+  const { mutate: patchTermsMutate, isPending: isPatchTermsPending } = usePatchKakaoTerms({
+    onSuccess: () => {
+      const isTemporaryPassword = sessionStorage.getItem("isTemporaryPassword") === "true";
+      sessionStorage.removeItem("isTemporaryPassword");
+      moveAfterLogin(isTemporaryPassword);
+    },
+  });
 
   const appEnv =
     process.env.NEXT_PUBLIC_APP_ENV || (process.env.NODE_ENV === "production" ? "prod" : "dev");
@@ -107,15 +126,7 @@ const useOAuthLoginCallback = <TResponse extends OAuthLoginResponse>({
             login(termsAgreed);
 
             if (termsAgreed) {
-              if (isTemporaryPassword) {
-                router.replace("/change-password?reason=temporary-password");
-                return;
-              }
-
-              const rawCallback = sessionStorage.getItem("callbackUrl");
-              sessionStorage.removeItem("callbackUrl");
-              router.replace(isValidCallbackUrl(rawCallback) ? rawCallback : "/");
-              router.refresh();
+              moveAfterLogin(isTemporaryPassword);
             } else {
               if (isTemporaryPassword) {
                 sessionStorage.setItem("isTemporaryPassword", "true");

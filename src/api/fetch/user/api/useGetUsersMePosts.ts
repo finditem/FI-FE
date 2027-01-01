@@ -1,9 +1,15 @@
 import { MypagePostsResponseType } from "../types/MypagePostsResponseType";
-import { ApiBaseResponseType, useAppInfiniteQuery, PostItem } from "@finditem/core/api";
+import {
+  useAppInfiniteQuery,
+  type ApiBaseResponseType,
+  type CategoryType,
+  type ItemStatus,
+  type PostItem,
+  type PostType,
+  type SortFilterValue,
+} from "@finditem/core/api";
 import { useAuthStore } from "@finditem/core/store";
-import { CategoryType, ItemStatus, PostType } from "@/types";
 import { InfiniteData, keepPreviousData } from "@tanstack/react-query";
-import { SortFilterValue } from "@/components";
 
 interface useGetUsersMePostsParams {
   postType?: PostType;

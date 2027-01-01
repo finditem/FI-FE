@@ -4,14 +4,21 @@
 import { FormEvent } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { useFormContext } from "react-hook-form";
+import { useTranslations } from "next-intl";
 import { useGetUsersMe, usePostChangePassword } from "@/api/fetch/user";
+import { useToast } from "@/context/ToastContext";
 import { getAdminUrl } from "@/utils/getAdminUrl/getAdminUrl";
 
 export const usePasswordSubmit = () => {
   const router = useRouter();
+  const t = useTranslations("usePostChangePassword");
+  const { addToast } = useToast();
 
   const { data: userData } = useGetUsersMe();
-  const { mutateAsync, isPending } = usePostChangePassword();
+  const { mutateAsync, isPending } = usePostChangePassword({
+    onSuccess: () => addToast(t("changeSuccess"), "success"),
+    onError: () => addToast(t("changeError"), "error"),
+  });
 
   const {
     watch,
