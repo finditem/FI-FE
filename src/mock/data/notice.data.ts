@@ -1,5 +1,5 @@
-import type { GetNoticeCommentsResponse } from "@/api/fetch/noticeComment/types/GetNoticeComments";
 import type {
+  GetNoticeCommentsResponse,
   GetNoticesResponse,
   GetUsersMeResponse,
   NoticeDetail,

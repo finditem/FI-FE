@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs";
 import type { InfiniteData } from "@tanstack/react-query";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useMemo } from "react";
-import type { GetNoticeCommentsResponse } from "@/api/fetch/noticeComment/types/GetNoticeComments";
+import type { GetNoticeCommentsResponse } from "@finditem/core/api";
 import {
   MOCK_NOTICE_COMMENTS_EMPTY_FIRST_PAGE,
   MOCK_USERS_ME_NOTICE_HEADER_USER,

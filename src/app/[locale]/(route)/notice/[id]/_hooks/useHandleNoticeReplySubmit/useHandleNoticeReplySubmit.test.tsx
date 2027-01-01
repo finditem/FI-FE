@@ -1,5 +1,5 @@
 import { act, renderHook } from "@testing-library/react";
-import { usePostNoticeComment } from "@/api/fetch/noticeComment";
+import { usePostNoticeComment } from "@finditem/core/api";
 import { useHandleNoticeReplySubmit } from "./useHandleNoticeReplySubmit";
 
 const readBlobAsText = async (blob: Blob): Promise<string> =>
@@ -22,7 +22,8 @@ jest.mock("@/context/ToastContext", () => ({
   useToast: () => ({ addToast: jest.fn() }),
 }));
 
-jest.mock("@/api/fetch/noticeComment", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   usePostNoticeComment: jest.fn(),
 }));
 

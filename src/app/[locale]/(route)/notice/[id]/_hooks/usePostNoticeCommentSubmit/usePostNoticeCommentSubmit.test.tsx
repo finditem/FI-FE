@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import type { UseFormReturn } from "react-hook-form";
-import { usePostNoticeComment } from "@/api/fetch/noticeComment";
+import { usePostNoticeComment } from "@finditem/core/api";
 import { usePostNoticeCommentSubmit } from "./usePostNoticeCommentSubmit";
 
 const readBlobAsText = async (blob: Blob): Promise<string> =>
@@ -15,7 +15,8 @@ jest.mock("@/context/ToastContext", () => ({
   useToast: () => ({ addToast: jest.fn() }),
 }));
 
-jest.mock("@/api/fetch/noticeComment", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   usePostNoticeComment: jest.fn(),
 }));
 

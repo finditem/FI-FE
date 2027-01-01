@@ -3,7 +3,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useToast } from "@/context/ToastContext";
-import { usePostNoticeComment } from "@/api/fetch/noticeComment";
+import { usePostNoticeComment } from "@finditem/core/api";
 
 export const useHandleNoticeReplySubmit = (noticeId: number) => {
   const queryClient = useQueryClient();

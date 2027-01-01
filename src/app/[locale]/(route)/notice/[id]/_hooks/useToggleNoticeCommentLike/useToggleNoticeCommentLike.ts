@@ -2,8 +2,11 @@ import { useMemo } from "react";
 import { throttle } from "es-toolkit/compat";
 import { useTranslations } from "next-intl";
 import { useToast } from "@/context/ToastContext";
-import { useDeleteNoticeCommentLike, usePostNoticeCommentLike } from "@/api/fetch/noticeComment";
-import { ToggleCommentLikeVariables } from "@finditem/core/api";
+import {
+  useDeleteNoticeCommentLike,
+  usePostNoticeCommentLike,
+  type ToggleCommentLikeVariables,
+} from "@finditem/core/api";
 
 interface ToggleFavoriteProps extends ToggleCommentLikeVariables {
   isLike: boolean;
