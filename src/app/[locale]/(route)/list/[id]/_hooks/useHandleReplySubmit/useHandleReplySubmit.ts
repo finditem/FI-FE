@@ -1,9 +1,16 @@
 import { useQueryClient } from "@tanstack/react-query";
+import { useTranslations } from "next-intl";
+import { useToast } from "@/context/ToastContext";
 import { usePostPostsComments } from "@/api/fetch/comment";
 
 export const useHandleReplySubmit = (id: number) => {
   const queryClient = useQueryClient();
-  const { mutateAsync, isPending } = usePostPostsComments(id);
+  const t = useTranslations("usePostPostsComments");
+  const { addToast } = useToast();
+  const { mutateAsync, isPending } = usePostPostsComments(id, {
+    onSuccess: () => addToast(t("commentSuccess"), "success"),
+    onError: () => addToast(t("commentError"), "error"),
+  });
 
   const handleReplySubmit = async (content: string, image: File | null, parentId: number) => {
     if (!content.trim() || isPending) return;

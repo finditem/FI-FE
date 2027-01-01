@@ -36,6 +36,7 @@ interface ClientDetailProps {
 
 const ClientDetail = ({ id, isLoggedIn, initialPost }: ClientDetailProps) => {
   const t = useTranslations("ClientDetail");
+  const tDeleteComment = useTranslations("useDeleteComment");
   const locale = useLocale();
   const { addToast } = useToast();
   const { showPrompt, incrementViewCount, closePrompt } = useAddToHomeScreen();
@@ -52,7 +53,9 @@ const ClientDetail = ({ id, isLoggedIn, initialPost }: ClientDetailProps) => {
   });
   const { data: commentsData, fetchNextPage } = useGetPostsComments({ postId: id });
   const { handleReplySubmit, isPending } = useHandleReplySubmit(id);
-  const { mutate: deleteComment } = useDeleteComment();
+  const { mutate: deleteComment } = useDeleteComment({
+    onSuccess: () => addToast(tDeleteComment("deleteSuccess"), "success"),
+  });
   const { handleToggleFavorite } = useToggleCommentLike();
 
   useEffect(() => {
