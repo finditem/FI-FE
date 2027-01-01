@@ -1,31 +1,28 @@
-import { useEffect } from "react";
 import { useAppInfiniteQuery, ApiBaseResponseType } from "@finditem/core/api";
-import { ChatListType, ChatRoom } from "@/api/fetch/chatRoom/types/ChatRoomResponse";
-import { useSearchParams } from "next/navigation";
-import { useTranslations } from "next-intl";
-import { useToast } from "@/context/ToastContext";
-import QUERY_PARAMS from "./QUERY_PARAMS";
+import { ChatListFilter, ChatListType, ChatRoom } from "../types/ChatRoomResponse";
 
-interface useChatListOptions {
+interface UseChatListParams extends ChatListFilter {
+  /** 한 번에 불러올 채팅방 수 (default: 10) */
   size?: number;
+  /** 조회할지 여부 (default: true) */
   enabled?: boolean;
 }
 
-const useChatList = (options: useChatListOptions = {}) => {
-  const searchParams = useSearchParams();
-  const { addToast } = useToast();
-  const t = useTranslations("useChatList");
-  const { size = 10, enabled = true } = options;
-
-  const type = QUERY_PARAMS.type.transform(searchParams.get(QUERY_PARAMS.type.key));
-  const typeQuery = (type as unknown as string) === "ALL" ? "" : type;
-  const address = QUERY_PARAMS.address.transform(searchParams.get(QUERY_PARAMS.address.key));
-  const sort = QUERY_PARAMS.sort.transform(searchParams.get(QUERY_PARAMS.sort.key));
-
-  const result = useAppInfiniteQuery<ApiBaseResponseType<ChatListType>, unknown, ChatRoom[]>(
+/**
+ * 내 채팅방 목록을 이어서 조회한다. 화면에 들어올 때마다 다시 조회한다.
+ *
+ * @param params - 종류, 지역, 정렬과 조회 설정
+ *
+ * @example
+ * ```ts
+ * const { data: chatList, fetchNextPage } = useChatList({ type: "LOST", address: "", sort: "LATEST" });
+ * ```
+ */
+const useChatList = ({ type, address, sort, size = 10, enabled = true }: UseChatListParams) =>
+  useAppInfiniteQuery<ApiBaseResponseType<ChatListType>, unknown, ChatRoom[]>(
     "auth",
     ["chatList", size, type, address, sort],
-    `/users/me/chats?size=${size}&type=${typeQuery}&address=${QUERY_PARAMS.address.transform(address)}&sort=${QUERY_PARAMS.sort.transform(sort)}`,
+    `/users/me/chats?size=${size}&type=${type === "ALL" ? "" : type}&address=${address}&sort=${sort}`,
     {
       enabled,
       // 목록 밖에 있는 동안은 목록 소켓 구독이 없고 알림도 늦게 올 수 있어, 들어올 때마다 안 읽은 수를 다시 불러온다.
@@ -33,14 +30,5 @@ const useChatList = (options: useChatListOptions = {}) => {
       select: (data) => data.pages.flatMap((page) => page.result.chatRooms),
     }
   );
-
-  useEffect(() => {
-    if (result.isError) {
-      addToast(t("loadError"), "error");
-    }
-  }, [result.isError, addToast, t]);
-
-  return result;
-};
 
 export default useChatList;

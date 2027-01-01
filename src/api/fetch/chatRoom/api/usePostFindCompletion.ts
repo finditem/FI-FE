@@ -2,15 +2,10 @@
 
 import { AxiosError } from "axios";
 import { useQueryClient } from "@tanstack/react-query";
-import { useTranslations } from "next-intl";
-import { useAppMutation, ApiBaseResponseType } from "@finditem/core/api";
-import { useToast } from "@/context/ToastContext";
+import { useAppMutation, ApiBaseResponseType, type AppMutationOptions } from "@finditem/core/api";
 import { FindCompletionResponse } from "../types/ChatRoomResponse";
 
-interface UsePostFindCompletionOptions {
-  /** true면 성공 토스트를 띄우지 않는다. 실패 토스트는 항상 띄운다. (default: false) */
-  silent?: boolean;
-}
+type FindCompletionError = AxiosError<ApiBaseResponseType<null>>;
 
 /**
  * 채팅방에서 분실물 찾기 완료를 처리한다. 채팅 상대가 도움을 준 사용자로 기록되고 게시글은 찾음
@@ -21,40 +16,40 @@ interface UsePostFindCompletionOptions {
  * 채팅방 상세의 findCompletion.findCompletionId를 다시 읽어 사용하므로, 이 무효화로 최신 완료 상태가
  * 반영된다.
  *
+ * @param roomId - 채팅방 번호
+ * @param postId - 찾음 상태로 바뀔 게시글 번호
+ * @param options - 성공하거나 실패했을 때 실행할 콜백. 이미 완료된 게시글이면 오류 코드가
+ * `FIND_COMPLETION409-ALREADY_COMPLETED`다.
+ *
  * @example
  * ```ts
- * const { mutate: completeFind } = usePostFindCompletion(roomId, { silent: true });
+ * const { mutate: completeFind } = usePostFindCompletion(roomId, postId, { onError: showErrorToast });
  * completeFind(undefined, { onSuccess: () => router.push(`/write/review/${roomId}`) });
  * ```
  */
 const usePostFindCompletion = (
   roomId: number,
   postId: number,
-  options?: UsePostFindCompletionOptions
+  options?: AppMutationOptions<
+    undefined,
+    ApiBaseResponseType<FindCompletionResponse>,
+    FindCompletionError
+  >
 ) => {
-  const { addToast } = useToast();
   const queryClient = useQueryClient();
-  const t = useTranslations("usePostFindCompletion");
-  const silent = options?.silent ?? false;
 
   return useAppMutation<
     undefined,
     ApiBaseResponseType<FindCompletionResponse>,
-    AxiosError<ApiBaseResponseType<null>>
+    FindCompletionError
   >("auth", `/chats/${roomId}/find-completion`, "post", {
-    onSuccess: () => {
-      if (!silent) addToast(t("completeSuccess"), "success");
+    ...options,
+    onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: ["chatRoomDetail", roomId] });
       queryClient.invalidateQueries({ queryKey: ["post-detail", postId] });
       queryClient.invalidateQueries({ queryKey: ["posts"] });
       queryClient.invalidateQueries({ queryKey: ["/users/me/posts"] });
-    },
-    onError: (error) => {
-      if (error.response?.data.code === "FIND_COMPLETION409-ALREADY_COMPLETED") {
-        addToast(t("alreadyCompleted"), "warning");
-        return;
-      }
-      addToast(t("completeError"), "error");
+      return options?.onSuccess?.(...args);
     },
   });
 };

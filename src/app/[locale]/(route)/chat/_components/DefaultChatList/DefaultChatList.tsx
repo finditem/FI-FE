@@ -1,12 +1,15 @@
 "use client";
 
+import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { Filter, EmptyState, LoadingState } from "@/components";
 import ChatItem from "../ChatItem/ChatItem";
 import { useSearchParams } from "next/navigation";
 import FilterDropdown from "../FilterDropdown/FilterDropdown";
 import useChatFilterOptions from "../../_hooks/useChatFilterOptions/useChatFilterOptions";
+import useChatListFilter from "../../_hooks/useChatListFilter/useChatListFilter";
 import { useChatList } from "@/api/fetch/chatRoom";
+import { useToast } from "@/context/ToastContext";
 import { useInfiniteScroll } from "@finditem/core/react";
 
 interface DefaultChatListProps {
@@ -15,6 +18,9 @@ interface DefaultChatListProps {
 
 const DefaultChatList = ({ searchUpdateQuery }: DefaultChatListProps) => {
   const t = useTranslations("DefaultChatList");
+  const tList = useTranslations("useChatList");
+  const { addToast } = useToast();
+  const filter = useChatListFilter();
   const filterOptions = useChatFilterOptions();
   const searchParams = useSearchParams();
   const selectedRegion = searchParams.get("region");
@@ -25,12 +31,19 @@ const DefaultChatList = ({ searchUpdateQuery }: DefaultChatListProps) => {
     isFetchingNextPage,
     hasNextPage,
     isLoading,
-  } = useChatList();
+    isError,
+  } = useChatList(filter);
   const { ref: chatListRef } = useInfiniteScroll({
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
   });
+
+  useEffect(() => {
+    if (isError) {
+      addToast(tList("loadError"), "error");
+    }
+  }, [isError, addToast, tList]);
 
   return (
     <>
