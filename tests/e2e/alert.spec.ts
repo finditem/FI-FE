@@ -4,6 +4,7 @@ import {
   MOCK_ALERT_NOTIFICATION_ITEM,
   MOCK_ALERT_NOTIFICATION_LIST_RESPONSE,
 } from "@/mock/data/alert.data";
+import { createMockGetUserInquiryByIdResponse } from "@/mock/data";
 import { addRefreshCookie, setupProtectedSessionMocks } from "./utils/auth";
 
 const setupAlertNotificationMocks = async (
@@ -209,6 +210,9 @@ test.describe("알림 읽음·삭제·수신", () => {
     page,
   }) => {
     const { getMutationCalls } = await setupAlertServer(page);
+    await page.route("**/api/inquiries/5", (route) =>
+      route.fulfill({ json: createMockGetUserInquiryByIdResponse(5, "문의 제목", "문의 내용") })
+    );
     await openAlert(page);
 
     const refetched = page.waitForResponse(async (response) => {
@@ -225,6 +229,9 @@ test.describe("알림 읽음·삭제·수신", () => {
 
   test("읽음 처리에 실패하면 안내 토스트가 보인다", async ({ page }) => {
     await setupAlertServer(page, { failMutations: true });
+    await page.route("**/api/inquiries/5", (route) =>
+      route.fulfill({ json: createMockGetUserInquiryByIdResponse(5, "문의 제목", "문의 내용") })
+    );
     await openAlert(page);
 
     await getAlertRow(page, INQUIRY_TITLE).click();
