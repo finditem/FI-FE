@@ -10,6 +10,7 @@ import type {
   PlaceType,
 } from "@/api/fetch/mapController";
 import { getDistanceMeters } from "@finditem/core/utils";
+import { useMainNaverMapStore } from "@/store";
 import { PLACE_RADIUS_M } from "../HOME_CONST";
 import type { PlaceDetailTab } from "../../_types/PlaceDetailTab";
 import PlaceDetailTabs from "./_internal/PlaceDetailTabs/PlaceDetailTabs";
@@ -36,8 +37,13 @@ const PlaceDetailSheetContent = ({ placeId, placeType }: PlaceDetailSheetContent
   const [tab, setTab] = useState<PlaceDetailTab>("place");
   const [postFilter, setPostFilter] = useState<NearbyPostFilterValue>({});
 
+  const latLng = useMainNaverMapStore((s) => s.latLng);
+  const mapZoom = useMainNaverMapStore((s) => s.mapZoom);
   const { data: summaryData } = usePlaceSummary(placeId);
-  const { data: placesData, isLoading } = useSearchLocationPlaces(placeType);
+  const { data: placesData, isLoading } = useSearchLocationPlaces(placeType, {
+    latLng,
+    mapZoom,
+  });
 
   const selectedPlace = summaryData?.result;
   const nearbyPlaces = (placesData?.result?.places ?? []).filter((place) => {
