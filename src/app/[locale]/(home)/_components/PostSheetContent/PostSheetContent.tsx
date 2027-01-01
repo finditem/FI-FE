@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useSearchParams } from "next/navigation";
-import { useSearchLocation } from "@/api/fetch/mapController";
+import { useSearchLocation } from "@finditem/core/api";
 import { PostListItem } from "@/components";
 import useMapPostFilter from "../../_hooks/useMapPostFilter/useMapPostFilter";
 import MainSearchEmpty from "../MainSearchEmpty/MainSearchEmpty";

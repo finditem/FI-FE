@@ -1,4 +1,4 @@
-import type { PlaceType } from "@/api/fetch/mapController";
+import type { PlaceType } from "@finditem/core/api";
 
 export type PlaceFilterValue = "ALL" | PlaceType;
 

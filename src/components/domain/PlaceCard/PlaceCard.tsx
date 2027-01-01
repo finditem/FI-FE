@@ -4,7 +4,7 @@ import Image from "next/image";
 import { isAxiosError } from "axios";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components/common";
-import { usePlaceFavorite, type PlaceSummary } from "@/api/fetch/mapController";
+import { usePlaceFavorite, type PlaceSummary } from "@finditem/core/api";
 import { useToast } from "@/context/ToastContext";
 import { formatPlaceSchedule } from "@/utils";
 import { getLoginRedirectPath } from "@finditem/core/utils";

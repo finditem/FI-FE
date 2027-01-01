@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import type { MapPostFilter } from "@/api/fetch/mapController";
+import type { MapPostFilter } from "@finditem/core/api";
 import { CATEGORY, POST_TYPE } from "../../_components/HOME_CONST";
 
 /**

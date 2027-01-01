@@ -1,7 +1,11 @@
 import { InfiniteData } from "@tanstack/react-query";
-import { useAppInfiniteQuery, ApiBaseResponseType } from "@finditem/core/api";
+import {
+  useAppInfiniteQuery,
+  ApiBaseResponseType,
+  type PlaceSummary,
+  type PlaceType,
+} from "@finditem/core/api";
 import { useAuthStore } from "@finditem/core/store";
-import type { PlaceSummary, PlaceType } from "@/api/fetch/mapController";
 import { FavoritePlacesResponse } from "../types/FavoritePlacesResponseType";
 
 interface FavoritePlacesData {

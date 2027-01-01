@@ -2,8 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { PostListItem } from "@/components";
-import { useNearbyPosts } from "@/api/fetch/mapController";
-import type { NearbyPostFilter } from "@/api/fetch/mapController";
+import { useNearbyPosts, type NearbyPostFilter } from "@finditem/core/api";
 import PostFeedSkeleton from "../../../PostTypeSheetContent/_internal/PostFeedSkeleton/PostFeedSkeleton";
 
 const MESSAGE_STYLE = "py-10 text-center text-body2-medium text-layout-body-default";

@@ -1,5 +1,4 @@
-import { ApiBaseResponseType } from "@finditem/core/api";
-import type { PlaceSummary } from "@/api/fetch/mapController";
+import { ApiBaseResponseType, type PlaceSummary } from "@finditem/core/api";
 
 export interface FavoritePlacesResult {
   places: PlaceSummary[];
