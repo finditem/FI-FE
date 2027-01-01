@@ -33,6 +33,7 @@ interface NoticeDetailViewProps {
 
 const NoticeDetailView = ({ id, initialNotice }: NoticeDetailViewProps) => {
   const t = useTranslations("NoticePage.detail");
+  const tDeleteComment = useTranslations("useDeleteNoticeComment");
   const { data: noticeDetail, isLoading, isError } = useGetNoticeDetail({ id });
   const { addToast } = useToast();
   const router = useRouter();
@@ -43,7 +44,9 @@ const NoticeDetailView = ({ id, initialNotice }: NoticeDetailViewProps) => {
 
   const { data: noticeComments, fetchNextPage } = useGetNoticeComment({ noticeId: id });
 
-  const { mutate: deleteNoticeComment } = useDeleteNoticeComment();
+  const { mutate: deleteNoticeComment } = useDeleteNoticeComment({
+    onSuccess: () => addToast(tDeleteComment("deleteSuccess"), "success"),
+  });
   const { handleToggleFavorite } = useToggleNoticeCommentLike(id);
   const { handleReplySubmit, isPending } = useHandleNoticeReplySubmit(id);
 
