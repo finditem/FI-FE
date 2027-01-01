@@ -1,5 +1,4 @@
-import { ApiBaseResponseType } from "@finditem/core/api";
-import { AuthorResponse, ImageList } from "@/types";
+import { ApiBaseResponseType, AuthorResponse, ImageList } from "@finditem/core/api";
 
 export type PostNoticeCommentRequest = {
   content: string;

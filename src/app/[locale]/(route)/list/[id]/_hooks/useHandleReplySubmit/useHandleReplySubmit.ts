@@ -1,7 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useToast } from "@/context/ToastContext";
-import { usePostPostsComments } from "@/api/fetch/comment";
+import { usePostPostsComments } from "@finditem/core/api";
 
 export const useHandleReplySubmit = (id: number) => {
   const queryClient = useQueryClient();

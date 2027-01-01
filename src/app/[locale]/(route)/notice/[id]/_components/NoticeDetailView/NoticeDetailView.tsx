@@ -13,7 +13,7 @@ import {
   useGetNoticeComment,
   useGetRepliesNoticeComment,
 } from "@/api/fetch/noticeComment";
-import { DeleteCommentVariables } from "@/api/fetch/comment";
+import { DeleteCommentVariables } from "@finditem/core/api";
 import { useHandleNoticeReplySubmit } from "../../_hooks/useHandleNoticeReplySubmit/useHandleNoticeReplySubmit";
 import { useToggleNoticeCommentLike } from "../../_hooks/useToggleNoticeCommentLike/useToggleNoticeCommentLike";
 import { useTranslations } from "next-intl";

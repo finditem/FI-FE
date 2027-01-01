@@ -1,7 +1,10 @@
 import { useMemo } from "react";
 import { throttle } from "es-toolkit/compat";
-import { useDeleteLikeComment, usePostLikeComment } from "@/api/fetch/comment";
-import { ToggleCommentLikeVariables } from "@/api/fetch/comment/types/CommentType";
+import {
+  useDeleteLikeComment,
+  usePostLikeComment,
+  ToggleCommentLikeVariables,
+} from "@finditem/core/api";
 
 interface ToggleFavoriteProps extends ToggleCommentLikeVariables {
   isLike: boolean;

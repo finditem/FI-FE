@@ -7,13 +7,15 @@ import { useAddToHomeScreen } from "@/hooks";
 import { useWriteFlowStore } from "@/store";
 import { CommentList, AddToHomeScreenPWA } from "@/components";
 import { ErrorBoundary } from "@/app/ErrorBoundary";
-import { useGetDetailPost, useGetPostTranslation, type PostDetailData } from "@finditem/core/api";
-import { useGetPreferredLanguage } from "@/api/fetch/user";
 import {
+  useGetDetailPost,
+  useGetPostTranslation,
+  type PostDetailData,
   useDeleteComment,
   useGetPostsComments,
   useGetRepliesPostsComments,
-} from "@/api/fetch/comment";
+} from "@finditem/core/api";
+import { useGetPreferredLanguage } from "@/api/fetch/user";
 import PostDetail from "../PostDetail/PostDetail";
 import PostDetailTopHeader from "../PostDetailTopHeader/PostDetailTopHeader";
 import SimilarItemsSection from "../SimilarItemsSection/SimilarItemsSection";

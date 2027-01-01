@@ -1,5 +1,9 @@
-import { ApiBaseResponseType } from "@finditem/core/api";
-import { CommentItemType, AuthorResponse, ImageList } from "@/types";
+import {
+  ApiBaseResponseType,
+  CommentItemType,
+  AuthorResponse,
+  ImageList,
+} from "@finditem/core/api";
 
 export interface GetNoticeCommentsResponse extends ApiBaseResponseType<GetNoticeCommentsApiData> {}
 
