@@ -1,4 +1,4 @@
-import type { PlaceSummary } from "@/api/fetch/mapController";
+import type { PlaceSummary } from "@finditem/core/api";
 
 /** 서버가 주는 `HH:mm:ss`에서 초를 떼어 `HH:mm`으로 만든다. */
 const toHourMinute = (time: string) => time.slice(0, 5);

@@ -9,8 +9,8 @@ import {
   useSearchLocationPlaces,
   useNearbyPostMarkers,
   usePlaceSummary,
-} from "@/api/fetch/mapController";
-import type { PlaceType } from "@/api/fetch/mapController";
+  type PlaceType,
+} from "@finditem/core/api";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "@/i18n/navigation";
 import { useEffect, useRef } from "react";

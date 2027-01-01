@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { PostListItem } from "@/components";
-import { useSearchLocation } from "@/api/fetch/mapController";
+import { useSearchLocation } from "@finditem/core/api";
 import { useInfiniteScroll } from "@finditem/core/react";
 import { useMainNaverMapStore } from "@/store";
 import useMapPostFilter from "../../_hooks/useMapPostFilter/useMapPostFilter";

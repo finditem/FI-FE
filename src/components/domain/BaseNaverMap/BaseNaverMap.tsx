@@ -15,7 +15,7 @@ import {
 import { ErrorBoundary } from "@/app/ErrorBoundary";
 import { MapErrorState, MapLoadingState } from "./_internal";
 import { MAP_MARKER_ICON } from "./_internal/MAP_MARKER_ICON";
-import { GetMarkerData, PlaceMarker } from "@/api/fetch/mapController";
+import { GetMarkerData, PlaceMarker } from "@finditem/core/api";
 import { cn } from "@finditem/core/utils";
 
 /**

@@ -1,10 +1,9 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useRecentFound } from "@/api/fetch/mapController";
+import { useRecentFound, RecentFoundItem } from "@finditem/core/api";
 import MainCardList from "../MainCardList/MainCardList";
 import RecentFoundItemEmpty from "../RecentFoundItemEmpty/RecentFoundItemEmpty";
-import { RecentFoundItem } from "@/api/fetch/mapController";
 import { useMainNaverMapStore } from "@/store";
 
 const RecentFoundItemSection = () => {

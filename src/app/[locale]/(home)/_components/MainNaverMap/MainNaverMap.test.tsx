@@ -31,7 +31,8 @@ jest.mock("@/components", () => ({
   ),
 }));
 
-jest.mock("@/api/fetch/mapController", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   useGetMarker: () => ({ data: undefined }),
   isMarkerFetchDisabledByZoom: () => false,
   useSearchLocationPlaces: () => ({ data: undefined }),

@@ -2,7 +2,7 @@
 
 import { PostListItem } from "@/components";
 import { useSearchParams } from "next/navigation";
-import { useMapPostSummary } from "@/api/fetch/mapController";
+import { useMapPostSummary } from "@finditem/core/api";
 import { useMainNaverMapStore } from "@/store";
 import { MARKER_ID } from "../HOME_CONST";
 import useMapPostFilter from "../../_hooks/useMapPostFilter/useMapPostFilter";

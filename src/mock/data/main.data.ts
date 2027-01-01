@@ -1,4 +1,4 @@
-import type { PlaceSummary } from "@/api/fetch/mapController";
+import type { PlaceSummary } from "@finditem/core/api";
 
 export const MOCK_AUTH_REFRESH = {
   isSuccess: true,
