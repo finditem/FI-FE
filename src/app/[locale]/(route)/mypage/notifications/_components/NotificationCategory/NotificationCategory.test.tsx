@@ -10,6 +10,10 @@ jest.mock("@/api/fetch/notification", () => ({
   usePutNotificationSetting: () => ({ mutate: mockMutate, isPending: false }),
 }));
 
+jest.mock("@/context/ToastContext", () => ({
+  useToast: () => ({ addToast: jest.fn() }),
+}));
+
 jest.mock("@/components/domain", () => ({
   PopupLayout: ({
     isOpen,

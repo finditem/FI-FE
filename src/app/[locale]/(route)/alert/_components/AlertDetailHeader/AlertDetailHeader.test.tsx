@@ -12,6 +12,7 @@ jest.mock("next/navigation", () => ({
     push: mockPush,
     back: jest.fn(),
   }),
+  useSearchParams: () => new URLSearchParams(),
 }));
 
 jest.mock("@/api/fetch/notification", () => ({
