@@ -11,6 +11,10 @@ const readBlobAsText = async (blob: Blob): Promise<string> =>
     reader.readAsText(blob);
   });
 
+jest.mock("@/context/ToastContext", () => ({
+  useToast: () => ({ addToast: jest.fn() }),
+}));
+
 jest.mock("@/api/fetch/noticeComment", () => ({
   usePostNoticeComment: jest.fn(),
 }));
@@ -42,7 +46,7 @@ describe("usePostNoticeCommentSubmit", () => {
 
   it("noticeId로 usePostNoticeComment를 사용합니다", () => {
     renderHook(() => usePostNoticeCommentSubmit({ ...defaultProps, noticeId: 55 }));
-    expect(usePostNoticeComment).toHaveBeenCalledWith(55);
+    expect((usePostNoticeComment as jest.Mock).mock.calls[0][0]).toBe(55);
   });
 
   it("비로그인이면 게스트 모달만 열고 mutate 하지 않습니다", () => {
