@@ -1,4 +1,5 @@
-import { NotificationType, ReferenceType } from "@/api/fetch/notification";
+import { ReferenceType } from "@finditem/core/api";
+import { NotificationType } from "@finditem/core/store";
 import {
   ALERT_ICON_BG_BY_NOTIFICATION_TYPE,
   ALERT_ICON_BG_BY_REFERENCE_TYPE,

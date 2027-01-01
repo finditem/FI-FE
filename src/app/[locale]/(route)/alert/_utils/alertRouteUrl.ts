@@ -1,4 +1,4 @@
-import { ReferenceType } from "@/api/fetch/notification";
+import { ReferenceType } from "@finditem/core/api";
 
 export const alertRouteUrl = (
   referenceType: ReferenceType,

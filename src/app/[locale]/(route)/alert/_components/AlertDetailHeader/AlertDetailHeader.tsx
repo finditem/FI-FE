@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useNotificationList } from "@/api/fetch/notification";
+import { useNotificationList } from "@finditem/core/api";
 import { DetailHeader, HeaderDelete, HeaderSetting } from "@/components";
 import { useRouter } from "@/i18n/navigation";
 

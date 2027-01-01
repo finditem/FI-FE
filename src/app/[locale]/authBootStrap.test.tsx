@@ -25,7 +25,8 @@ jest.mock("@/i18n/navigation", () => ({
 jest.mock("@/api/fetch/chatRoom/api/chatSocket", () => ({
   disconnectChatSocket: () => mockDisconnectChat(),
 }));
-jest.mock("@/api/fetch/notification/api/notificationSSEClient", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   disconnectNotificationSSE: () => mockDisconnectSSE(),
 }));
 

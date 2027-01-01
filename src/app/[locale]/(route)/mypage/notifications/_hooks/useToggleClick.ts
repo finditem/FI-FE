@@ -1,7 +1,11 @@
 import { NotificationSettingType } from "../_types/NotificationType";
-import { NotificationSetting, usePutNotificationSetting } from "@/api/fetch/notification";
+import {
+  NotificationSetting,
+  usePutNotificationSetting,
+  syncWebPushSubscription,
+  unsubscribeWebPushFromServer,
+} from "@finditem/core/api";
 import { useToast } from "@/context/ToastContext";
-import { syncWebPushSubscription, unsubscribeWebPushFromServer } from "@finditem/core/api";
 import { useTranslations } from "next-intl";
 
 export const useToggleClick = (notificationData?: NotificationSetting) => {

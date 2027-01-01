@@ -4,7 +4,7 @@ import { PopupLayout, Button, Filter } from "@/components";
 import { Dispatch, SetStateAction, useState } from "react";
 import { CategoryType } from "@/types";
 import { CATEGORY_OPTIONS } from "@/constants";
-import { usePutNotificationSetting } from "@/api/fetch/notification";
+import { usePutNotificationSetting } from "@finditem/core/api";
 import { useTranslations } from "next-intl";
 import { useToast } from "@/context/ToastContext";
 
