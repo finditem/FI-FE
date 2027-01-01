@@ -23,8 +23,11 @@ const Terms = ({ termName, onAgree, showButton = false, pageType = "TERM" }: Ter
   const { data: SettingData, isError } = useGetNotificationSetting({
     enabled: isOptionalTerm && pageType === "TERM",
   });
-  const { mutate: SettingMutate, isPending } = usePutNotificationSetting();
+  const tUpdate = useTranslations("usePutNotificationSetting");
   const { addToast } = useToast();
+  const { mutate: SettingMutate, isPending } = usePutNotificationSetting({
+    onError: () => addToast(tUpdate("updateError"), "warning"),
+  });
 
   if (isError) addToast(t("loadError"), "warning");
 
