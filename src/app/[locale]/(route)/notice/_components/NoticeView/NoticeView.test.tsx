@@ -13,6 +13,10 @@ const mockNoticeList = jest.fn(({ notices }: { notices: NoticeItem[] }) => (
   </ul>
 ));
 
+jest.mock("next/navigation", () => ({
+  useSearchParams: () => new URLSearchParams(),
+}));
+
 jest.mock("@/api/fetch/notice", () => ({
   useGetNotices: jest.fn(),
 }));
