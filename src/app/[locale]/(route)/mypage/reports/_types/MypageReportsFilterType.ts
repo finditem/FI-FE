@@ -1,4 +1,4 @@
-import { ReportFilterStatus } from "@/types";
+import { ReportFilterStatus } from "@finditem/core/api";
 
 export type ReportStatusFilterValue = ReportFilterStatus | undefined;
 

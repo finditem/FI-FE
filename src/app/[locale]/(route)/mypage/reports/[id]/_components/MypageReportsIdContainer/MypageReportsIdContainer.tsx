@@ -1,6 +1,6 @@
 "use client";
 
-import { useGetReportById } from "@/api/fetch/report";
+import { useGetReportById } from "@finditem/core/api";
 import { Chip, LoadingState } from "@/components";
 import { useToast } from "@/context/ToastContext";
 import { useFormatDate } from "@/hooks";

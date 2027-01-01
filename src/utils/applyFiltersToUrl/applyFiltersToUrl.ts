@@ -12,15 +12,8 @@ import {
   SortFilterValue,
   StatusFilterValue,
 } from "../../components/domain/FilterSectionBottomSheet/_types/types";
-import {
-  ActivityType,
-  CategoryType,
-  ItemStatus,
-  PostType,
-  ReportFilterStatus,
-  SimpleSortType,
-} from "@/types";
-import { InquiryFilterStatus } from "@finditem/core/api";
+import { ActivityType, CategoryType, ItemStatus, PostType, SimpleSortType } from "@/types";
+import { ReportFilterStatus, InquiryFilterStatus } from "@finditem/core/api";
 import { ReportStatusFilterValue } from "@/app/[locale]/(route)/mypage/reports/_types/MypageReportsFilterType";
 import { InquiryStatusFilterValue } from "@/app/[locale]/(route)/mypage/inquiries/_types/MypageInquiriesFilterType";
 

@@ -1,5 +1,4 @@
-import { GetByIdInquiryResponseType } from "@finditem/core/api";
-import { BlockUserItem } from "@/api/fetch/report";
+import { GetByIdInquiryResponseType, BlockUserItem } from "@finditem/core/api";
 import type { PreferredLanguageResponse } from "@/api/fetch/user/types/PreferredLanguageType";
 
 export const MOCK_MYPAGE_COMMENTS_ITEM = [

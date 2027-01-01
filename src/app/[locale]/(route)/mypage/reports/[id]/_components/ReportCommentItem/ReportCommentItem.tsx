@@ -1,6 +1,6 @@
 "use client";
 
-import { ReportByIdType } from "@/api/fetch/report";
+import { ReportByIdType } from "@finditem/core/api";
 import { Chip, ProfileAvatar } from "@/components";
 import { useFormatDate } from "@/hooks";
 import { cn } from "@finditem/core/utils";
