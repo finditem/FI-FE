@@ -55,13 +55,6 @@ jest.mock("@finditem/core/api", () => ({
   useGetDetailPost: (...args: any[]) => mockUseGetDetailPost(...args),
 }));
 
-jest.mock("@/api/fetch/report/api/useReport", () => {
-  return jest.fn(() => ({
-    mutate: jest.fn(),
-    isPending: false,
-  }));
-});
-
 jest.mock("@/components/common", () => ({
   Icon: ({ name, ...rest }: any) => <span data-testid={`icon-${name}`} {...rest} />,
   RequiredText: () => <span>*</span>,

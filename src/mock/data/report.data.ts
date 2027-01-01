@@ -1,4 +1,4 @@
-import type { BlockUserItem, ReportByIdType, ReportItemType } from "@/api/fetch/report";
+import type { BlockUserItem, ReportByIdType, ReportItemType } from "@finditem/core/api";
 
 /** 내 신고 내역 목록의 항목. 접수된 게시글 신고와 처리 완료된 채팅 신고를 하나씩 담는다. */
 export const MOCK_REPORT_LIST: ReportItemType[] = [

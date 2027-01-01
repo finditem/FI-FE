@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { useBlock } from "@/api/fetch/report";
+import { useBlock } from "@finditem/core/api";
 import { Button } from "@/components/common";
 import ModalLayout from "@/components/common/Modal/_internal/ModalLayout";
 import { useSnackBar } from "@/context/SnackBarContext";

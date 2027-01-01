@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
 import ReportCommentItem from "./ReportCommentItem";
-import { ReportByIdType } from "@/api/fetch/report";
+import { ReportByIdType } from "@finditem/core/api";
 
 const MOCK_REPORT_DATA: ReportByIdType = {
   nickname: "홍길동",

@@ -2,7 +2,6 @@ export * from "./ToastTypes";
 export type * from "./ItemType";
 export type * from "./CommentCardType";
 export type * from "./NoticeType";
-export type * from "./ReportType";
 export type * from "./PublicDataType";
 
 export type { PostMetaDataItemWithLink, ShareId } from "./MetaDataType";

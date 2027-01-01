@@ -7,8 +7,7 @@ import { useTranslations } from "next-intl";
 import { useForm, FormProvider } from "react-hook-form";
 import { QueryKey } from "@tanstack/react-query";
 import { ReportReasonModal, ReportPopupLayout, ReportReason, ReportSelectBox } from "./_internal";
-import { ReportTargetType } from "@/types";
-import { useReport } from "@/api/fetch/report";
+import { ReportTargetType, useReport } from "@finditem/core/api";
 import { useToast } from "@/context/ToastContext";
 
 type ReportFormValues = {
