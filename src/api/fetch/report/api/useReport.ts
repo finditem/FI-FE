@@ -1,40 +1,41 @@
-import { useAppMutation } from "@finditem/core/api";
-import { ReportReason } from "@/components";
-import { useToast } from "@/context/ToastContext";
-import { QueryKey, useQueryClient } from "@tanstack/react-query";
-import { useTranslations } from "next-intl";
-import { ReportRequest } from "../types/ReportRequest";
 import { AxiosError } from "axios";
+import { QueryKey, useQueryClient } from "@tanstack/react-query";
+import { useAppMutation, type AppMutationOptions } from "@finditem/core/api";
+import { ReportRequest } from "../types/ReportRequest";
 
 interface UseReportParams {
-  reset: () => void;
-  setReportType: (reportType: ReportReason | null) => void;
+  /** 신고한 뒤 추가로 무효화할 쿼리 키 */
   invalidateKeys?: QueryKey[];
-  onClose: () => void;
 }
 
-export const useReport = ({ reset, setReportType, invalidateKeys, onClose }: UseReportParams) => {
-  const toast = useToast();
+/**
+ * 게시글, 댓글, 유저, 채팅을 신고한다. 이미 신고한 대상이면 서버가 409로 응답한다. 토스트 같은 화면 반응은
+ * 쓰는 쪽에서 options로 넘긴다.
+ *
+ * @param params - 추가로 무효화할 쿼리 키
+ * @param options - 캐시를 무효화한 뒤 실행할 콜백
+ *
+ * @example
+ * ```ts
+ * const { mutate: report } = useReport({ invalidateKeys: [["posts"]] }, { onSuccess: onClose });
+ *
+ * report({ targetType: "POST", targetId: 1, reason: "", reportType: "SPAM" });
+ * ```
+ */
+export const useReport = (
+  { invalidateKeys }: UseReportParams = {},
+  options?: AppMutationOptions<ReportRequest, unknown, AxiosError>
+) => {
   const queryClient = useQueryClient();
-  const t = useTranslations("useReport");
 
   return useAppMutation<ReportRequest, unknown, AxiosError>("auth", "/reports", "post", {
-    onSuccess: () => {
-      reset();
-      setReportType(null);
-      toast.addToast(t("reportSuccess"), "success");
+    ...options,
+    onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: ["reports/me"] });
       invalidateKeys?.forEach((key) => {
         queryClient.invalidateQueries({ queryKey: key });
       });
-      onClose();
-    },
-    onError: (error) => {
-      if (error.response?.status === 409) {
-        toast.addToast(t("alreadyReported"), "error");
-        return;
-      }
-      toast.addToast(t("reportError"), "error");
+      options?.onSuccess?.(...args);
     },
   });
 };

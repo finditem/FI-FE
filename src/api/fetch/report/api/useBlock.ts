@@ -2,45 +2,34 @@
 
 import { AxiosError } from "axios";
 import { useQueryClient } from "@tanstack/react-query";
-import { useToast } from "@/context/ToastContext";
-import { useSnackBar } from "@/context/SnackBarContext";
-import { useTranslations } from "next-intl";
-import { useAppMutation } from "@finditem/core/api";
-import { BLOCK_ERROR_MESSAGE_KEY } from "./BLOCK_ERROR_MESSAGE";
-import { useRouter } from "@/i18n/navigation";
+import { useAppMutation, type AppMutationOptions } from "@finditem/core/api";
 
-interface UseBlockParams {
-  onClose: () => void;
-  userId: number;
-}
-
-export const useBlock = ({ onClose, userId }: UseBlockParams) => {
-  const toast = useToast();
-  const { showSnackBar } = useSnackBar();
-  const router = useRouter();
+/**
+ * 유저를 차단한다. 성공하면 차단 목록과 게시글 목록 캐시를 무효화한다. 스낵바, 화면 이동 같은 화면 반응은
+ * 쓰는 쪽에서 options로 넘긴다.
+ *
+ * @param userId - 차단할 유저 id
+ * @param options - 캐시를 무효화한 뒤 실행할 콜백
+ *
+ * @example
+ * ```ts
+ * const { mutate: blockUser } = useBlock(userId, { onSuccess: onClose });
+ *
+ * blockUser();
+ * ```
+ */
+export const useBlock = (
+  userId: number,
+  options?: AppMutationOptions<void, unknown, AxiosError>
+) => {
   const queryClient = useQueryClient();
-  const t = useTranslations("useBlock");
 
   return useAppMutation<void, unknown, AxiosError>("auth", `/reports/${userId}/block`, "post", {
-    onSuccess: () => {
-      showSnackBar(t("blockSuccess"), t("moveToBlockList"), () => {
-        router.push("/mypage/blocked-users");
-      });
+    ...options,
+    onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: ["user-block-list"] });
       queryClient.invalidateQueries({ queryKey: ["posts"] });
-      router.replace("/list");
-      onClose();
-    },
-    onError: (error) => {
-      const status = error.response?.status;
-      const messageKey = status && BLOCK_ERROR_MESSAGE_KEY[status];
-
-      if (messageKey) {
-        toast.addToast(t(messageKey), "error");
-        return;
-      }
-
-      toast.addToast(t("blockError"), "error");
+      options?.onSuccess?.(...args);
     },
   });
 };

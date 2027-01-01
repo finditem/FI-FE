@@ -2,6 +2,10 @@ import { useTranslations } from "next-intl";
 import { useBlock } from "@/api/fetch/report";
 import { Button } from "@/components/common";
 import ModalLayout from "@/components/common/Modal/_internal/ModalLayout";
+import { useSnackBar } from "@/context/SnackBarContext";
+import { useToast } from "@/context/ToastContext";
+import { useRouter } from "@/i18n/navigation";
+import { BLOCK_ERROR_MESSAGE_KEY } from "./_internal/BLOCK_ERROR_MESSAGE";
 
 /**
  * 유저 차단 확인 모달 컴포넌트입니다.
@@ -27,9 +31,23 @@ interface UserBlockModalProps {
 
 const UserBlockModal = ({ isOpen, onClose, writerId }: UserBlockModalProps) => {
   const t = useTranslations("UserBlockModal");
-  const { mutate: blockUser } = useBlock({
-    onClose,
-    userId: writerId,
+  const tBlock = useTranslations("useBlock");
+  const router = useRouter();
+  const { addToast } = useToast();
+  const { showSnackBar } = useSnackBar();
+  const { mutate: blockUser } = useBlock(writerId, {
+    onSuccess: () => {
+      showSnackBar(tBlock("blockSuccess"), tBlock("moveToBlockList"), () => {
+        router.push("/mypage/blocked-users");
+      });
+      router.replace("/list");
+      onClose();
+    },
+    onError: (error) => {
+      const status = error.response?.status;
+      const messageKey = (status && BLOCK_ERROR_MESSAGE_KEY[status]) || "blockError";
+      addToast(tBlock(messageKey), "error");
+    },
   });
 
   return (
