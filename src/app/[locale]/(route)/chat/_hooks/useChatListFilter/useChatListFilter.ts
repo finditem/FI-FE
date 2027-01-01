@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import type { ChatListFilter } from "@/api/fetch/chatRoom/types/ChatRoomResponse";
+import type { ChatListFilter } from "@finditem/core/api";
 
 /**
  * 채팅 목록 주소창의 필터를 목록 조회 훅에 넘길 값으로 바꿉니다.

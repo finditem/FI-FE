@@ -1,6 +1,10 @@
 import { UseFormReset } from "react-hook-form";
-import { sendChatSocketMessage } from "@/api/fetch/chatRoom";
-import { ChatMessage, addMessageToCache, removeMessageFromCache } from "@finditem/core/api";
+import {
+  sendChatSocketMessage,
+  ChatMessage,
+  addMessageToCache,
+  removeMessageFromCache,
+} from "@finditem/core/api";
 import { useQueryClient } from "@tanstack/react-query";
 
 interface UseChatMessageSubmitParams {

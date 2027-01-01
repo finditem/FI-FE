@@ -1,15 +1,15 @@
 import { act, renderHook } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { sendChatSocketMessage } from "@/api/fetch/chatRoom";
+import {
+  sendChatSocketMessage,
+  addMessageToCache,
+  removeMessageFromCache,
+} from "@finditem/core/api";
 import useChatMessageSubmit from "./useChatMessageSubmit";
-import { addMessageToCache, removeMessageFromCache } from "@finditem/core/api";
-
-jest.mock("@/api/fetch/chatRoom", () => ({
-  sendChatSocketMessage: jest.fn(),
-}));
 
 jest.mock("@finditem/core/api", () => ({
   ...jest.requireActual("@finditem/core/api"),
+  sendChatSocketMessage: jest.fn(),
   addMessageToCache: jest.fn(),
   removeMessageFromCache: jest.fn(),
 }));

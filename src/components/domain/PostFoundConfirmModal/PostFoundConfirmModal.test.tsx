@@ -24,16 +24,12 @@ jest.mock("@/components/common", () => ({
 
 // roomId가 없는 경로(게시글 상세)에서만 쓰이는 게시글 상태 변경 mutation.
 const mutatePutStatus = jest.fn();
+// roomId가 있는 경로(채팅 상세)에서 쓰이는 찾기 완료 mutation.
+const mutateCompleteFind = jest.fn();
 jest.mock("@finditem/core/api", () => ({
   ...jest.requireActual("@finditem/core/api"),
   usePutPostStatus: () => ({ mutate: mutatePutStatus, isPending: false }),
-}));
-
-// roomId가 있는 경로(채팅 상세)에서 쓰이는 찾기 완료 mutation.
-const mutateCompleteFind = jest.fn();
-jest.mock("@/api/fetch/chatRoom/api/usePostFindCompletion", () => ({
-  __esModule: true,
-  default: () => ({ mutate: mutateCompleteFind, isPending: false }),
+  usePostFindCompletion: () => ({ mutate: mutateCompleteFind, isPending: false }),
 }));
 
 describe("PostFoundConfirmModal", () => {

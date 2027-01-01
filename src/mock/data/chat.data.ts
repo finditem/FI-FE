@@ -1,10 +1,12 @@
-import type { ApiBaseResponseType, ChatMessage, ChatTranslationUsage } from "@finditem/core/api";
-import {
+import type {
+  ApiBaseResponseType,
+  ChatMessage,
+  ChatTranslationUsage,
   ChatListType,
   ChatRoom,
   ChatRoomResponse,
   WebSocketChatMessage,
-} from "@/api/fetch/chatRoom/types/ChatRoomResponse";
+} from "@finditem/core/api";
 
 export const MOCK_CHAT_ITEM: ChatRoom = {
   roomId: 1,

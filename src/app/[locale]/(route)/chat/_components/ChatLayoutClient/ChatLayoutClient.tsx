@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactNode } from "react";
-import { useChatSocket } from "@/api/fetch/chatRoom/api/useChatSocket";
+import { useChatSocket } from "@finditem/core/api";
 
 const ChatLayoutClient = ({ children }: { children: ReactNode }) => {
   useChatSocket({ manageConnection: true });
