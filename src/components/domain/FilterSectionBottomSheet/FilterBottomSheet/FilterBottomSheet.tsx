@@ -5,8 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Button, Icon } from "@/components/common";
 import { FILTER_CHIP_SIZE_STYLE } from "@/components/common/Buttons/Filter/constantFilter";
-import { useVWorldAddressSearch } from "@/hooks";
-import { VWorldAddressItem } from "@/types";
+import { useVWorldAddressSearch, type VWorldAddressItem } from "@finditem/core/api";
 import { cn, highlightText } from "@finditem/core/utils";
 import { applyFiltersToUrl } from "@/utils";
 import {

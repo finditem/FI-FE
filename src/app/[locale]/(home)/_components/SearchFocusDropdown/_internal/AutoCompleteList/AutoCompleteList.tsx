@@ -2,9 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components";
-import { useVWorldAddressSearch } from "@/hooks";
+import { useVWorldAddressSearch, type VWorldAddressItem } from "@finditem/core/api";
 import { useMainRecentSearch } from "@/store";
-import type { VWorldAddressItem } from "@/types";
 import { cn, highlightText } from "@finditem/core/utils";
 import { useRouter } from "@/i18n/navigation";
 import type { RefObject } from "react";

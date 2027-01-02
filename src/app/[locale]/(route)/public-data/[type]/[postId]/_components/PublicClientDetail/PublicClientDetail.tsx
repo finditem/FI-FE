@@ -12,7 +12,7 @@ import {
   PublicStorageInfo,
 } from "../_internal";
 import { usePublicClientDetail } from "../../_hooks/usePublicClientDetail/usePublicClientDetail";
-import type { PublicDataItem } from "@/types";
+import type { PublicDataItem } from "@finditem/core/api";
 
 interface PublicClientDetailProps {
   id: string;

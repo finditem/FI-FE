@@ -1,6 +1,6 @@
 import { useParams } from "next/navigation";
 import { PublicDataTabType } from "@/app/[locale]/(route)/public-data/_types/PublicDataTabType";
-import type { PublicDataItem } from "@/types";
+import type { PublicDataItem } from "@finditem/core/api";
 import { usePublicDataDetailQuery } from "../usePublicDataDetailQuery/usePublicDataDetailQuery";
 
 /**

@@ -2,6 +2,8 @@
 import { NextRequest } from "next/server";
 import { GET } from "./route";
 
+jest.mock("server-only", () => ({}));
+
 const fetchMock = jest.fn();
 const call = (query = "") => GET(new NextRequest(`http://localhost/api/public/found${query}`));
 const portalUrl = () => new URL(fetchMock.mock.calls[0][0]);

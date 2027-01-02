@@ -5,7 +5,7 @@ import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { useTranslations } from "next-intl";
 import { InputSearch } from "@/components";
 import { highlightText } from "@finditem/core/utils";
-import { useVWorldAddressSearch } from "@/hooks";
+import { useVWorldAddressSearch } from "@finditem/core/api";
 
 interface LocationSearchSectionProps {
   searchParams: URLSearchParams;
