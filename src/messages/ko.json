@@ -933,7 +933,7 @@
     "foundLabel": "발견한 물건 등록하기"
   },
   "MainSearchEmpty": {
-    "emptyTitle": "검색한 위치에 등록된 분실물이 없어요",
+    "emptyTitle": "이 위치에 등록된 {type, select, lost {분실물} find {발견물} other {게시글}}이 없어요",
     "emptyDescription": "직접 글을 올려 찾길에 등록할 수 있어요"
   },
   "FilterItems": {

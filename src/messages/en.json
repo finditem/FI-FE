@@ -933,7 +933,7 @@
     "foundLabel": "Report a found item"
   },
   "MainSearchEmpty": {
-    "emptyTitle": "No lost items found in this area",
+    "emptyTitle": "No {type, select, lost {lost items} find {found items} other {posts}} in this area",
     "emptyDescription": "Post directly to list it on Finditem"
   },
   "FilterItems": {

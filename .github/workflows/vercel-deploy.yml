@@ -9,6 +9,10 @@ name: Vercel Deploy
 # - release 푸시: 미리보기로 배포하고 release.finditem.kr을 새 배포에 연결한다.
 # - 수동 실행(workflow_dispatch): 실행한 브랜치를 위 규칙대로 배포한다.
 #
+# Vercel 빌드 비용을 줄이기 위해 아래 PR은 배포하지 않는다. 필수 체크가 막히지 않도록 잡은 실행하고 단계만 건너뛴다.
+# - release에서 main으로 가는 PR: release 푸시 때 이미 배포한 커밋이라 바로 통과시킨다.
+# - 테스트, 스토리, 문서만 바뀐 PR: 앱 화면이 바뀌지 않으므로 빌드가 하던 타입 검사만 한다.
+#
 # VERCEL_TOKEN은 Actions 시크릿과 Dependabot 시크릿 양쪽에 있어야 한다.
 # Dependabot이 연 PR에는 Actions 시크릿이 전달되지 않아서, 한쪽에만 있으면 dependabot PR의 배포가 실패한다.
 #
@@ -49,13 +53,57 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: ${{ env.DEPLOY_SHA }}
+          # 아래 단계에서 PR의 base와 비교하려면 전체 기록이 필요하다.
+          fetch-depth: 0
+
+      # mode는 deploy(배포), typecheck(타입 검사만), skip(통과) 중 하나다. 판단할 수 없으면 deploy로 둔다.
+      # PR의 base와 비교하므로, 기능 PR 위에 쌓은 테스트 PR은 아래 기능 PR의 변경을 빼고 판단한다.
+      # develop에서 release로 가는 PR은 합쳐진 develop을 미리보기로 확인하는 용도라 항상 배포한다.
+      - name: Decide mode
+        id: plan
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          mode=deploy
+          reason="배포 대상입니다."
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            if [ "$BASE_REF" = "main" ] && [ "$HEAD_REF" = "release" ]; then
+              mode=skip
+              reason="release에 이미 배포한 커밋이라 배포하지 않습니다."
+            # 앱 파일을 테스트 파일로 이름만 바꾼 경우도 잡도록 --no-renames로 삭제와 추가를 나눠 본다.
+            elif [ "$HEAD_REF" != "develop" ] && files=$(git -c core.quotePath=false diff --name-only --no-renames "origin/$BASE_REF...HEAD") && [ -n "$files" ]; then
+              # grep의 종료 코드 1은 목록에 앱 파일이 하나도 없다는 뜻이다. 2 이상은 오류이므로 배포한다.
+              status=0
+              grep -qvE '(\.(test|stories)\.tsx?|\.md)$|^tests/' <<< "$files" || status=$?
+              if [ "$status" -eq 1 ]; then
+                mode=typecheck
+                reason="테스트, 스토리, 문서만 바뀌어 배포하지 않고 타입 검사만 합니다."
+              fi
+            fi
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "$reason" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Setup Node
+        if: steps.plan.outputs.mode != 'skip'
         uses: actions/setup-node@v7
         with:
           node-version: lts/*
+          cache: ${{ steps.plan.outputs.mode == 'typecheck' && 'npm' || '' }}
+
+      # next-env.d.ts는 저장소에 없으므로 next typegen으로 먼저 만든다.
+      - name: Type check
+        if: steps.plan.outputs.mode == 'typecheck'
+        run: |
+          npm ci
+          npx next typegen
+          npx tsc --noEmit
 
       - name: Install Vercel CLI
+        if: steps.plan.outputs.mode == 'deploy'
         run: npm install --global vercel@69
 
       # 빌드는 CI가 아니라 Vercel 서버에서 한다(vercel build, --prebuilt를 쓰지 않는다).
@@ -64,6 +112,7 @@ jobs:
       # 이 값이 있어야 release 브랜치 전용 환경 변수와 브랜치 도메인이 적용된다.
       - name: Deploy
         id: deploy
+        if: steps.plan.outputs.mode == 'deploy'
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           PROD_FLAG: ${{ env.IS_PRODUCTION == 'true' && '--prod' || '' }}
@@ -88,7 +137,7 @@ jobs:
       # Vercel Git 연동이 남기던 미리보기 코멘트를 대신한다. PR마다 코멘트 하나를 두고 푸시할 때마다 고쳐 쓴다.
       # 코멘트 실패로 배포 체크가 실패하지 않도록 continue-on-error를 둔다.
       - name: Comment preview URL
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && steps.plan.outputs.mode == 'deploy'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
