@@ -50,6 +50,13 @@ export const iconImports = {
   NoWithdrawalAdmin: () => import("@/assets/no-withdrawal-admin.svg"),
   Marker: () => import("@/assets/marker.svg"),
   NoPublicDataSearch: () => import("@/assets/no-public-data-search.svg"),
+  // Safari(WebKit)는 외부 스프라이트를 <use>로 참조할 때 내부의 그라디언트와 필터(url(#id))를 그리지 못하므로 스프라이트에서 제외합니다.
+  LogoNameChatgil: () => import("@/assets/logo-name-chatgil.svg"),
+  Good: () => import("@/assets/good.svg"),
+  MainSearchWarning: () => import("@/assets/main-search-warning.svg"),
+  ReceiveReview: () => import("@/assets/receive-review.svg"),
+  SendReview: () => import("@/assets/send-review.svg"),
+  HiddenReview: () => import("@/assets/hidden-review.svg"),
 } satisfies Record<string, IconImporter>;
 
 export type IconName = SpriteIconName | keyof typeof iconImports;

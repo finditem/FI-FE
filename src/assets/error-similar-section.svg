@@ -1,15 +1,13 @@
-<svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#clip0_6275_59045)">
+<svg width="38" height="38" viewBox="0 0 38 38" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg">
 <g filter="url(#filter0_dd_6275_59045)">
-<circle cx="19.0003" cy="19.2308" r="19.2308" fill="#1EB87B" fill-opacity="0.7" shape-rendering="crispEdges"/>
-<circle cx="19.0003" cy="19.2308" r="18.9103" stroke="url(#paint0_linear_6275_59045)" stroke-width="0.641026" shape-rendering="crispEdges"/>
+<circle cx="19.0003" cy="19.2308" r="19.2308" fill="#1EB87B" fill-opacity="0.7"/>
 </g>
+<circle cx="19.0003" cy="19.2308" r="18.9103" stroke="url(#paint0_linear_6275_59045)" stroke-width="0.641026"/>
 <g filter="url(#filter1_dd_6275_59045)">
 <path d="M18.692 9C19.937 9 20.9284 10.0422 20.8662 11.2856L20.4083 20.4443C20.3625 21.3589 19.6077 22.0769 18.692 22.0769C17.7763 22.0769 17.0215 21.3589 16.9758 20.4443L16.5178 11.2856C16.4557 10.0422 17.447 9 18.692 9Z" fill="#F6FFFC"/>
 </g>
 <g filter="url(#filter2_dd_6275_59045)">
 <circle cx="18.6928" cy="26.6923" r="1.53846" fill="#F6FFFC"/>
-</g>
 </g>
 <defs>
 <filter id="filter0_dd_6275_59045" x="-5.35867" y="-2.5641" width="48.7183" height="48.7178" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
@@ -63,8 +61,5 @@
 <stop offset="0.572116" stop-color="white" stop-opacity="0.3"/>
 <stop offset="1" stop-color="white"/>
 </linearGradient>
-<clipPath id="clip0_6275_59045">
-<rect width="38" height="38" fill="white"/>
-</clipPath>
 </defs>
 </svg>

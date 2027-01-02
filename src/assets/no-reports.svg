@@ -1,5 +1,5 @@
 <svg width="70" height="80" viewBox="0 0 70 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-<foreignObject x="-6.36" y="-6.36" width="82.554" height="82.554"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(5.18px);clip-path:url(#bgblur_0_5484_51874_clip_path);height:100%;width:100%"></div></foreignObject><g filter="url(#filter0_f_5484_51874)" data-figma-bg-blur-radius="10.36">
+<g filter="url(#filter0_f_5484_51874)">
 <path d="M65.8339 41.3071C65.8339 46.7839 61.3929 51.2249 55.9161 51.2249H35.2118L21.4573 64.9794C20.6231 65.8134 19.3684 66.0631 18.2786 65.6117C17.1889 65.1604 16.4787 64.0967 16.4784 62.9172V51.2249H13.9178C8.44098 51.2249 4 46.784 4 41.3071V13.9178C4 8.44099 8.44098 4 13.9178 4H55.9161C61.3929 4 65.8339 8.44098 65.8339 13.9178V41.3071Z" fill="#7AE7BB" fill-opacity="0.5"/>
 <path d="M13.918 5.29492H55.916C60.6776 5.29492 64.5391 9.15635 64.5391 13.918V41.3076C64.5388 46.069 60.6775 49.9297 55.916 49.9297H34.6758L20.542 64.0635C20.0781 64.5273 19.3801 64.6659 18.7744 64.415C18.169 64.1643 17.7736 63.5733 17.7734 62.917V49.9297H13.918C9.15652 49.9297 5.29519 46.069 5.29492 41.3076V13.918C5.29492 9.15636 9.15635 5.29492 13.918 5.29492Z" stroke="white" stroke-opacity="0.3" stroke-width="2.59"/>
 </g>
@@ -14,9 +14,7 @@
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
 <feGaussianBlur stdDeviation="0.518" result="effect1_foregroundBlur_5484_51874"/>
-</filter>
-<clipPath id="bgblur_0_5484_51874_clip_path" transform="translate(6.36 6.36)"><path d="M65.8339 41.3071C65.8339 46.7839 61.3929 51.2249 55.9161 51.2249H35.2118L21.4573 64.9794C20.6231 65.8134 19.3684 66.0631 18.2786 65.6117C17.1889 65.1604 16.4787 64.0967 16.4784 62.9172V51.2249H13.9178C8.44098 51.2249 4 46.784 4 41.3071V13.9178C4 8.44099 8.44098 4 13.9178 4H55.9161C61.3929 4 65.8339 8.44098 65.8339 13.9178V41.3071Z"/>
-</clipPath><filter id="filter1_dd_5484_51874" x="7.64746" y="7" width="53.7051" height="65" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+</filter><filter id="filter1_dd_5484_51874" x="7.64746" y="7" width="53.7051" height="65" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
 <feOffset dy="16"/>
