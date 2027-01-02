@@ -36,30 +36,17 @@ jest.mock("next/navigation", () => ({
 }));
 
 const mockMutate = jest.fn();
-let onSuccessCallback: (() => void) | undefined;
 
 jest.mock("@finditem/core/api", () => ({
   ...jest.requireActual("@finditem/core/api"),
-  useAppMutation: jest.fn((apiType: string, url: string, method: string, options?: any) => {
-    onSuccessCallback = options?.onSuccess;
-    return {
-      mutate: (variables?: any, mutationOptions?: any) => {
-        mockMutate(variables, mutationOptions);
-        // mutate 호출 시 onSuccess 실행
-        if (onSuccessCallback) {
-          onSuccessCallback();
-        }
-      },
-    };
+  useLeaveChatRoom: (_roomId: number, options?: { onSuccess?: () => void }) => ({
+    mutate: (variables?: unknown) => {
+      mockMutate(variables);
+      options?.onSuccess?.();
+    },
   }),
+  useGetDetailPost: (...args: any[]) => mockUseGetDetailPost(...args),
 }));
-
-jest.mock("@/api/fetch/report/api/useReport", () => {
-  return jest.fn(() => ({
-    mutate: jest.fn(),
-    isPending: false,
-  }));
-});
 
 jest.mock("@/components/common", () => ({
   Icon: ({ name, ...rest }: any) => <span data-testid={`icon-${name}`} {...rest} />,
@@ -141,14 +128,9 @@ const mockUseGetDetailPost = jest.fn((..._args: unknown[]) => ({
   data: { result: { isMine: false } },
 }));
 
-jest.mock("@/api/fetch/post", () => ({
-  useGetDetailPost: (...args: any[]) => mockUseGetDetailPost(...args),
-}));
-
 describe("ChatRoomHeaderInfoButton", () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    onSuccessCallback = undefined;
     mockUseGetDetailPost.mockReturnValue({ data: { result: { isMine: false } } } as any);
   });
 

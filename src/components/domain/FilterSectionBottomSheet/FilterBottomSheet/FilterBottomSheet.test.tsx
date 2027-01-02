@@ -14,7 +14,8 @@ jest.mock("next/navigation", () => ({
 
 let mockVWorldReturn: { data: any[]; isLoading: boolean } = { data: [], isLoading: false };
 
-jest.mock("@/hooks", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   useVWorldAddressSearch: () => mockVWorldReturn,
 }));
 

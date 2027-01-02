@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import type { PostDetailData } from "@/api/fetch/post/types/PostDetailType";
+import type { PostDetailData } from "@finditem/core/api";
 import PostDetailHeader from "../PostDetailHeader/PostDetailHeader";
 import { PostDetailBody, PostDetailPreviewNaverMap } from "../_internal";
 import { trackViewItemDetail, toItemTypeLabel } from "@/utils/analytics/analytics";

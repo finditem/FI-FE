@@ -169,6 +169,7 @@ test.describe("게시글 수정 페이지", () => {
     await expect(submitButton).not.toBeDisabled();
     await submitButton.click();
 
+    await expect(page.getByText("게시글이 수정되었어요")).toBeVisible();
     await page.waitForURL(`**/list/${POST_ID}`);
   });
 
@@ -261,6 +262,55 @@ test.describe("게시글 수정 페이지", () => {
     expect(requestData).not.toHaveProperty("postType");
     // 타임존 표기가 없는 로컬 날짜·시간이어야 한다.
     expect(requestData.date).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/);
+  });
+
+  test("수정에 실패하면 실패 토스트가 보이고 수정 화면에 머문다", async ({ page }) => {
+    await setupEditPageMocks(page);
+    await page.route(`**/api/posts/${POST_ID}`, (route) =>
+      route.request().method() === "PUT"
+        ? route.fulfill({
+            status: 500,
+            json: { isSuccess: false, code: "500", message: "ERROR", result: null },
+          })
+        : route.fallback()
+    );
+
+    await page.goto(`/write/post/${POST_ID}`);
+    await expect(page.locator("#title")).toHaveValue("원본 분실물 제목");
+    await page.locator("#title").fill("수정된 분실물 제목");
+    await page.getByRole("button", { name: "작성 완료" }).click();
+
+    await expect(page.getByText("게시글 수정에 실패했어요")).toBeVisible();
+    await expect(page).toHaveURL(new RegExp(`/write/post/${POST_ID}$`));
+    await expect(page.locator("#title")).toHaveValue("수정된 분실물 제목");
+  });
+
+  test("수정 횟수 제한에 걸리면 경고 토스트가 보이고 남은 시간 동안 저장할 수 없다", async ({
+    page,
+  }) => {
+    await setupEditPageMocks(page);
+    await page.route(`**/api/posts/${POST_ID}`, (route) =>
+      route.request().method() === "PUT"
+        ? route.fulfill({
+            status: 429,
+            json: {
+              isSuccess: false,
+              code: "POST429-UPDATE_RATE_LIMITED",
+              message: "ERROR",
+              result: { retryAfterSeconds: 30 },
+            },
+          })
+        : route.fallback()
+    );
+
+    await page.goto(`/write/post/${POST_ID}`);
+    await expect(page.locator("#title")).toHaveValue("원본 분실물 제목");
+    await page.getByRole("button", { name: "작성 완료" }).click();
+
+    await expect(page.getByText("1분 내 수정 가능 횟수(5회)를 초과했어요.")).toBeVisible();
+    await expect(page.getByText("게시글 수정에 실패했어요")).toBeHidden();
+    await expect(page.getByRole("button", { name: /\d+초 후 다시 시도/ })).toBeDisabled();
+    await expect(page).toHaveURL(new RegExp(`/write/post/${POST_ID}$`));
   });
 
   test("발견 게시글 수정 페이지는 올바른 타이틀을 표시한다", async ({ page }) => {

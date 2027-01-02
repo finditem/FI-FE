@@ -2,22 +2,22 @@
 
 import { CommentList } from "@/components";
 import { NoticeCommentForm, NoticeDetailContent, NoticeDetailSkeleton } from "./_internal";
-import { useGetNoticeDetail } from "@/api/fetch/notice";
-import { useEffect } from "react";
-import { useToast } from "@/context/ToastContext";
-import { useRouter } from "@/i18n/navigation";
-import { useGetUsersMe } from "@/api/fetch/user";
-import { useQueryClient } from "@tanstack/react-query";
 import {
   useDeleteNoticeComment,
   useGetNoticeComment,
+  useGetNoticeDetail,
   useGetRepliesNoticeComment,
-} from "@/api/fetch/noticeComment";
-import { DeleteCommentVariables } from "@/api/fetch/comment";
+  type DeleteCommentVariables,
+  type NoticeDetail,
+  useGetUsersMe,
+} from "@finditem/core/api";
+import { useEffect } from "react";
+import { useToast } from "@/context/ToastContext";
+import { useRouter } from "@/i18n/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 import { useHandleNoticeReplySubmit } from "../../_hooks/useHandleNoticeReplySubmit/useHandleNoticeReplySubmit";
 import { useToggleNoticeCommentLike } from "../../_hooks/useToggleNoticeCommentLike/useToggleNoticeCommentLike";
 import { useTranslations } from "next-intl";
-import type { NoticeDetail } from "@/api/fetch/notice/types/NoticeDetailType";
 
 interface NoticeDetailViewProps {
   id: number;
@@ -31,6 +31,7 @@ interface NoticeDetailViewProps {
 
 const NoticeDetailView = ({ id, initialNotice }: NoticeDetailViewProps) => {
   const t = useTranslations("NoticePage.detail");
+  const tDeleteComment = useTranslations("useDeleteNoticeComment");
   const { data: noticeDetail, isLoading, isError } = useGetNoticeDetail({ id });
   const { addToast } = useToast();
   const router = useRouter();
@@ -41,7 +42,9 @@ const NoticeDetailView = ({ id, initialNotice }: NoticeDetailViewProps) => {
 
   const { data: noticeComments, fetchNextPage } = useGetNoticeComment({ noticeId: id });
 
-  const { mutate: deleteNoticeComment } = useDeleteNoticeComment();
+  const { mutate: deleteNoticeComment } = useDeleteNoticeComment({
+    onSuccess: () => addToast(tDeleteComment("deleteSuccess"), "success"),
+  });
   const { handleToggleFavorite } = useToggleNoticeCommentLike(id);
   const { handleReplySubmit, isPending } = useHandleNoticeReplySubmit(id);
 

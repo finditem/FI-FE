@@ -1,6 +1,6 @@
 "use client";
 
-import { ReportItemType, useGetUserReports } from "@/api/fetch/report";
+import { ReportItemType, useGetUserReports } from "@finditem/core/api";
 import { Chip, MypageEmptyUI, LoadingState } from "@/components";
 import { useToast } from "@/context/ToastContext";
 import { useInfiniteScroll } from "@finditem/core/react";

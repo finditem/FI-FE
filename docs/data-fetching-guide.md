@@ -258,7 +258,7 @@ export default function PostList() {
 
 - 일반 도메인 API는 베이스 Query·Mutation 훅을 사용합니다. 인증 초기화의 명령형 요청은 아래 모듈에 한정합니다.
 - `authApi`는 `authSession`에 의존합니다. `authSession`의 `sessionTransport`에는 인증 인터셉터가 없으며, 이를 `authApi`로 바꾸면 재발급 재귀나 순환 의존이 생길 수 있습니다.
-- Bootstrap·401 복구·채팅 재연결은 `refreshSession()`의 진행 중인 Promise를 공유합니다. `useApiRefreshToken`도 `useAppMutation`의 `options.mutationFn`에 이 함수를 지정합니다. 일반 도메인 요청에서 직접 전송하는 용도로 이 예외를 확대하지 않습니다.
+- Bootstrap·401 복구·채팅 재연결은 `refreshSession()`의 진행 중인 Promise를 공유합니다. 일반 도메인 요청에서 직접 전송하는 용도로 이 예외를 확대하지 않습니다.
 - `completeLogin`은 이전 요청 취소와 캐시 삭제 후 사용자 조회를 기다려야 하므로 `queryClient.fetchQuery`와 `authApi`를 직접 사용합니다. `USERS_ME_QUERY_KEY`는 사용자 조회·프로필 수정과 같은 캐시 키이며, 화면용 훅으로 대체하면 초기화 순서를 보장할 수 없습니다.
 - 세션의 HTTP 401은 만료로 처리하고 refresh의 403·5xx·네트워크 오류는 일시 장애로 남깁니다. `useAppQuery`·`useAppInfiniteQuery`의 재시도 제외 정책과 인터셉터의 원요청 최대 1회 재전송은 서로 다른 계층의 정책입니다.
 - `sessionEpoch`는 이전 계정의 응답을 차단하고 `tokenVersion`은 같은 세션의 늦은 401을 구분하므로 하나의 값으로 합치지 않습니다.

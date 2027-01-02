@@ -6,8 +6,7 @@ import { clearMainGeoSessionConfirmed, markMainGeoSessionConfirmed } from "@/uti
 import { useState } from "react";
 import usePermissionConfig from "../../_hooks/usePermissionConfig/usePermissionConfig";
 import usePermissionItem from "../../_hooks/usePermissionItem/usePermissionItem";
-import { syncWebPushSubscription } from "@/utils";
-import { usePutNotificationSetting } from "@/api/fetch/notification";
+import { syncWebPushSubscription, usePutNotificationSetting } from "@finditem/core/api";
 
 interface DetailPermissionSheetProps {
   isOpen: boolean;
@@ -21,7 +20,10 @@ const DetailPermissionSheet = ({ isOpen, onClose, state }: DetailPermissionSheet
   const { iconName, title, description, agreeBtnText } = permissionConfig[state];
 
   const { addToast } = useToast();
-  const { mutate: updateNotification } = usePutNotificationSetting();
+  const tUpdate = useTranslations("usePutNotificationSetting");
+  const { mutate: updateNotification } = usePutNotificationSetting({
+    onError: () => addToast(tUpdate("updateError"), "warning"),
+  });
 
   const handleRequestPermission = async () => {
     if (state === "Location") {

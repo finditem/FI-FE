@@ -22,7 +22,8 @@ jest.mock("@/hooks", () => ({
   useErrorToast: () => ({ handlerApiError: mockHandlerApiError }),
 }));
 
-jest.mock("@/api/fetch/auth", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   useApiSignUp: () => mockUseApiSignUp(),
 }));
 

@@ -4,11 +4,16 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
 import { useRouter } from "@/i18n/navigation";
+import { useToast } from "@/context/ToastContext";
 import { DetailHeader } from "@/components/layout";
 import { Button, InputField, RequiredText } from "@/components/common";
-import useGetChatRoom from "@/api/fetch/chatRoom/api/useGetChatRoom";
-import { useGetUsersMe } from "@/api/fetch/user";
-import { usePostReview, type ReviewEmotionType, type ReviewHelpType } from "@/api/fetch/review";
+import {
+  useGetChatRoom,
+  usePostReview,
+  type ReviewEmotionType,
+  type ReviewHelpType,
+  useGetUsersMe,
+} from "@finditem/core/api";
 import ReviewFeelingSelect from "./_internal/ReviewFeelingSelect/ReviewFeelingSelect";
 import ReviewHelpChecklist from "./_internal/ReviewHelpChecklist/ReviewHelpChecklist";
 import ReviewCompleteModal from "./_internal/ReviewCompleteModal/ReviewCompleteModal";
@@ -47,6 +52,8 @@ const HELP_TYPE_REQUEST_MAP: Record<ReviewHelpItemValue, ReviewHelpType> = {
 
 const ReviewWritePage = ({ roomId }: ReviewWritePageProps) => {
   const t = useTranslations("ReviewWritePage");
+  const tPostReview = useTranslations("usePostReview");
+  const { addToast } = useToast();
   const router = useRouter();
   const { data: chatRoom } = useGetChatRoom({ roomId });
   const { data: userInfo } = useGetUsersMe();
@@ -59,6 +66,13 @@ const ReviewWritePage = ({ roomId }: ReviewWritePageProps) => {
   });
   const { mutate: postReview, isPending } = usePostReview(roomId, {
     onSuccess: () => setIsCompleteOpen(true),
+    onError: (error) => {
+      if (error.response?.data.code === "REVIEW409-ALREADY_WRITTEN") {
+        addToast(tPostReview("alreadyWritten"), "warning");
+        return;
+      }
+      addToast(tPostReview("submitError"), "error");
+    },
   });
 
   const myNickname = userInfo?.result?.nickname ?? "";

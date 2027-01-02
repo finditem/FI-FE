@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { useTranslations } from "next-intl";
-import { useGetSimilar } from "@/api/fetch/post";
+import { useGetSimilar } from "@finditem/core/api";
 import { SimilarItemsList } from "../_internal";
 
 interface SimilarItemsSectionProps {

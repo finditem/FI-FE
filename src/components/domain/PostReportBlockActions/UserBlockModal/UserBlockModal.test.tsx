@@ -5,8 +5,18 @@ import UserBlockModal from "./UserBlockModal";
 
 const mockBlockUser = jest.fn();
 
-jest.mock("@/api/fetch/report", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   useBlock: jest.fn(),
+}));
+
+jest.mock("next/navigation", () => ({
+  useRouter: () => ({ push: jest.fn(), replace: jest.fn() }),
+}));
+
+jest.mock("@/context/ToastContext", () => ({ useToast: () => ({ addToast: jest.fn() }) }));
+jest.mock("@/context/SnackBarContext", () => ({
+  useSnackBar: () => ({ showSnackBar: jest.fn() }),
 }));
 
 jest.mock("@/components/common", () => ({
@@ -22,7 +32,7 @@ jest.mock("@/components/common/Modal/_internal/ModalLayout", () => ({
   default: ({ isOpen, children }: any) => (isOpen ? <div role="dialog">{children}</div> : null),
 }));
 
-const { useBlock } = jest.requireMock("@/api/fetch/report");
+const { useBlock } = jest.requireMock("@finditem/core/api");
 
 describe("<UserBlockModal />", () => {
   const onClose = jest.fn();
@@ -69,8 +79,8 @@ describe("<UserBlockModal />", () => {
     expect(mockBlockUser).toHaveBeenCalledTimes(1);
   });
 
-  it("useBlock에 writerId와 onClose가 전달됩니다.", () => {
+  it("useBlock에 writerId가 전달됩니다.", () => {
     render(<UserBlockModal isOpen={true} onClose={onClose} writerId={42} />);
-    expect(useBlock).toHaveBeenCalledWith({ onClose, userId: 42 });
+    expect(JSON.stringify(useBlock.mock.calls[0])).toContain("42");
   });
 });

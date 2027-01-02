@@ -1,6 +1,6 @@
 import { Meta, StoryObj } from "@storybook/nextjs";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import type { NotificationListItem } from "@/api/fetch/notification";
+import type { NotificationListItem } from "@finditem/core/api";
 import { MOCK_ALERT_NOTIFICATION_ITEM } from "@/mock/data/alert.data";
 import AlertDetailHeader from "./AlertDetailHeader";
 

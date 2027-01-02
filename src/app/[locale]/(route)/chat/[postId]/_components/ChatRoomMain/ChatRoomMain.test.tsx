@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import ChatRoomMain from "./ChatRoomMain";
-import { ChatMessage } from "@/api/fetch/chatMessage/types/ChatMessageResponse";
+import { ChatMessage } from "@finditem/core/api";
 import {
   MOCK_CHAT_MESSAGES,
   MOCK_CHAT_MESSAGES_FOUR,
@@ -30,7 +30,8 @@ jest.mock("../../_hooks/useChatScrollOnSignal/useChatScrollOnSignal", () => ({
   default: jest.fn(),
 }));
 
-jest.mock("@/api/fetch/user", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   useGetUsersMe: jest.fn(() => ({
     data: { result: { userId: 1 } },
   })),

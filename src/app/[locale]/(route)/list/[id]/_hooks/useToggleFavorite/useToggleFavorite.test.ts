@@ -6,13 +6,15 @@ const mockDeleteFavorite = jest.fn();
 const mockOpenGuestModal = jest.fn();
 const mockUseGetUsersMe = jest.fn();
 
-jest.mock("@/api/fetch/post", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   usePostFavorites: () => ({ mutate: mockPostFavorite, isPending: false }),
   useDeletePostFavorites: () => ({ mutate: mockDeleteFavorite, isPending: false }),
+  useGetUsersMe: () => mockUseGetUsersMe(),
 }));
 
-jest.mock("@/api/fetch/user", () => ({
-  useGetUsersMe: () => mockUseGetUsersMe(),
+jest.mock("@/context/ToastContext", () => ({
+  useToast: () => ({ addToast: jest.fn() }),
 }));
 
 const renderToggleFavorite = () =>

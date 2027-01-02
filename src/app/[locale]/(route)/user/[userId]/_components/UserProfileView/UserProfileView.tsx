@@ -3,7 +3,7 @@
 import { useParams } from "next/navigation";
 import { notFound } from "next/navigation";
 import { Tab } from "@/components";
-import { useGetUserProfileById, UserUpperTabType } from "@/api/fetch/user";
+import { useGetUserProfileById, UserUpperTabType } from "@finditem/core/api";
 import UserHeader from "../UserHeader/UserHeader";
 import TabContents from "../TabContents/TabContents";
 import { useUserProfileTabQuery } from "../../_hooks/useUserProfileTabQuery/useUserProfileTabQuery";

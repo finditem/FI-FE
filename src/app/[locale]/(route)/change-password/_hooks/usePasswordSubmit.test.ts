@@ -12,7 +12,12 @@ jest.mock("next/navigation", () => ({
   useRouter: () => ({ push: mockRouterPush }),
 }));
 
-jest.mock("@/api/fetch/user", () => ({
+jest.mock("@/context/ToastContext", () => ({
+  useToast: () => ({ addToast: jest.fn() }),
+}));
+
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   useGetUsersMe: () => mockUseGetUsersMe(),
   usePostChangePassword: () => mockUsePostChangePassword(),
 }));

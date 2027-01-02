@@ -14,7 +14,7 @@ export type FilterTab = "date" | "region" | "category" | "sort" | "status" | "fi
 
 export type CategoryFilterValue = CategoryType | undefined;
 
-export type SortFilterValue = "LATEST" | "OLDEST" | "MOST_FAVORITED" | "MOST_VIEWED";
+export type { SortFilterValue } from "@finditem/core/api";
 
 export type StatusFilterValue = PostType | undefined;
 

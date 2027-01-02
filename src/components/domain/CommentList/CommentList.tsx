@@ -7,7 +7,7 @@ import {
   DeleteCommentVariables,
   GetPostsCommentsData,
   useGetRepliesPostsComments,
-} from "@/api/fetch/comment";
+} from "@finditem/core/api";
 import GuestLoginModal from "@/components/domain/GuestLoginModal/GuestLoginModal";
 import CommentItem from "./CommentItem";
 import { EmptyCommentUI } from "./_internal";

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs";
 import type { UseQueryResult } from "@tanstack/react-query";
 import CommentList from "./CommentList";
 import { MOCK_COMMENT_RESPONSE_DATA } from "@/mock/data";
-import { GetPostsCommentsResponse, useGetRepliesPostsComments } from "@/api/fetch/comment";
+import { GetPostsCommentsResponse, useGetRepliesPostsComments } from "@finditem/core/api";
 
 const meta = {
   title: "공통 컴포넌트/CommentList",

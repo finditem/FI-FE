@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { throttle } from "es-toolkit/compat";
-import { useDeleteNoticeCommentLike, usePostNoticeCommentLike } from "@/api/fetch/noticeComment";
+import { useDeleteNoticeCommentLike, usePostNoticeCommentLike } from "@finditem/core/api";
 import { useToggleNoticeCommentLike } from "./useToggleNoticeCommentLike";
 
 jest.mock("es-toolkit/compat", () => ({
@@ -12,7 +12,12 @@ jest.mock("es-toolkit/compat", () => ({
   ),
 }));
 
-jest.mock("@/api/fetch/noticeComment", () => ({
+jest.mock("@/context/ToastContext", () => ({
+  useToast: () => ({ addToast: jest.fn() }),
+}));
+
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   usePostNoticeCommentLike: jest.fn(),
   useDeleteNoticeCommentLike: jest.fn(),
 }));
@@ -36,8 +41,8 @@ describe("useToggleNoticeCommentLike", () => {
   it("noticeId로 좋아요 POST·DELETE 훅을 모두 구독합니다", () => {
     renderHook(() => useToggleNoticeCommentLike(77));
 
-    expect(usePostNoticeCommentLike).toHaveBeenCalledWith(77);
-    expect(useDeleteNoticeCommentLike).toHaveBeenCalledWith(77);
+    expect((usePostNoticeCommentLike as jest.Mock).mock.calls[0][0]).toBe(77);
+    expect((useDeleteNoticeCommentLike as jest.Mock).mock.calls[0][0]).toBe(77);
   });
 
   it("throttle 간격 300ms로 핸들러를 만듭니다", () => {

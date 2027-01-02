@@ -1,9 +1,12 @@
 import { render, screen } from "@testing-library/react";
-import { useGetMyReviews } from "@/api/fetch/review";
+import { useGetMyReviews } from "@finditem/core/api";
 import { MOCK_REVIEW_LIST_ITEM } from "@/mock/data";
 import ReviewsContent from "./ReviewsContent";
 
-jest.mock("@/api/fetch/review", () => ({ useGetMyReviews: jest.fn() }));
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
+  useGetMyReviews: jest.fn(),
+}));
 jest.mock("@/context/ToastContext", () => ({
   useToast: () => ({ addToast: jest.fn() }),
 }));

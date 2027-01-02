@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useSearchParams } from "next/navigation";
 import { Chip, ListItemImage } from "@/components";
-import { PublicDataItem } from "@/types";
+import type { PublicDataItem } from "@finditem/core/api";
 import { cn } from "@finditem/core/utils";
 import { formatDate } from "@finditem/core/utils";
 

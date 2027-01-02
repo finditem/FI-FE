@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { ImageList } from "@/types";
+import { ImageList } from "@finditem/core/api";
 import Image from "next/image";
 import { ImageViewerModal } from "@/components/domain";
 

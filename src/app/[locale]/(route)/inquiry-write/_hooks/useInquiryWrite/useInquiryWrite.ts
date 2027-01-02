@@ -1,7 +1,6 @@
 import { resizeImage } from "@finditem/core/utils";
 import { InquiryWriteFormValues } from "../../_types/InquiryWriteFormValues";
-import { useGetUsersMe } from "@/api/fetch/user";
-import { usePostInquiry } from "@finditem/core/api";
+import { useGetUsersMe, usePostInquiry } from "@finditem/core/api";
 import { useToast } from "@/context/ToastContext";
 import { useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";

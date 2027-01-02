@@ -1,13 +1,25 @@
 "use client";
 
 import NoticeList from "../NoticeList/NoticeList";
-import { useGetNotices } from "@/api/fetch/notice";
+import { useGetNotices } from "@finditem/core/api";
 import { useInfiniteScroll } from "@finditem/core/react";
 import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import NoticeListSkeleton from "./_internal/NoticeListSkeleton";
 
 const NoticeContent = () => {
-  const { data: notices, fetchNextPage, hasNextPage, isFetchingNextPage } = useGetNotices();
+  const searchParams = useSearchParams();
+  const {
+    data: notices,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  } = useGetNotices({
+    category: searchParams.get("category") ?? undefined,
+    keyword: searchParams.get("keyword") ?? undefined,
+    sortType: searchParams.get("sortType") ?? undefined,
+    size: Number(searchParams.get("size")) || undefined,
+  });
   const { ref: noticeListRef } = useInfiniteScroll({
     fetchNextPage,
     hasNextPage,

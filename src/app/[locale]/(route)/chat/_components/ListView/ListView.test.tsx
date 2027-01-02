@@ -18,7 +18,8 @@ jest.mock("@/hooks", () => ({
   useSearchUpdateQueryString: jest.fn(),
 }));
 
-jest.mock("@/api/fetch/chatRoom/api/useChatSocket", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   useChatSocket: jest.fn(),
 }));
 

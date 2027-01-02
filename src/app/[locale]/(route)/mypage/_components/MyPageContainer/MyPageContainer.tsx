@@ -6,7 +6,7 @@ import MyPageProfile from "../MyPageProfile/MyPageProfile";
 import MyPageIconNav from "../MyPageIconNav/MyPageIconNav";
 import MyPageMenuSection from "../MyPageMenuSection/MyPageMenuSection";
 import MyPageTemperatureCard from "../MyPageTemperatureCard/MyPageTemperatureCard";
-import { useGetUsersMe, useGetUsersMeTemperature } from "@/api/fetch/user";
+import { useGetUsersMe, useGetUsersMeTemperature } from "@finditem/core/api";
 import { useTranslations } from "next-intl";
 
 const MyPageContainer = ({ hasToken }: { hasToken: boolean }) => {

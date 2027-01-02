@@ -97,7 +97,7 @@ Next.js App Router에서는 `"use client"`가 필요하다. 지도 컴포넌트�
 | `GET /main/posts/{postId}/summary` | `useMapPostSummary`       |
 | `GET /main/places/search-location` | `useSearchLocationPlaces` |
 
-훅은 모두 `src/api/fetch/mapController/api/`에 있고 `getServerMapLevel`로 변환한 값을 보낸다. `placeId`를 받는 `GET /main/places/{placeId}/nearby-post-markers`, `nearby-posts`, `summary`는 서버가 반경을 고정해 두어 `level`을 쓰지 않는다.
+훅은 모두 `@finditem/core/api`(FI-FE-CORE 리포의 `src/api/mapController`)에 있고 `getServerMapLevel`로 변환한 값을 보낸다. `placeId`를 받는 `GET /main/places/{placeId}/nearby-post-markers`, `nearby-posts`, `summary`는 서버가 반경을 고정해 두어 `level`을 쓰지 않는다.
 
 파라미터를 반경(m)으로 바꾸는 것이 근본적으로 옳지만 백엔드 작업이 필요하다. 이 계약을 바꾸는 변경은 백엔드와 합의한 뒤 진행한다.
 

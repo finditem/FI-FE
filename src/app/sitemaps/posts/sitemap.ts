@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import type { PostItem } from "@/api/fetch/post/types/PostItemType";
+import type { PostItem } from "@finditem/core/api";
 import { buildLocalizedEntry } from "../_utils/buildLocalizedEntry/buildLocalizedEntry";
 import { collectAllPages } from "../_utils/collectAllPages/collectAllPages";
 

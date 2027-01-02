@@ -10,7 +10,8 @@ jest.mock("@/i18n/navigation", () => ({
   reloadWithLocale: (...args: unknown[]) => mockReloadWithLocale(...args),
 }));
 
-jest.mock("@/api/fetch/user", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   useGetPreferredLanguage: () => ({
     data: { result: { preferredLanguage: "KO" } },
     isLoading: false,

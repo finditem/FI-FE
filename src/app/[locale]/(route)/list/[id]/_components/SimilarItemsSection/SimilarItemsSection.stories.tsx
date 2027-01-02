@@ -3,7 +3,7 @@ import { Meta, StoryObj } from "@storybook/nextjs";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import SimilarItemsSection from "./SimilarItemsSection";
 import { MOCK_SIMILAR_POST_ITEMS } from "@/mock/data";
-import type { SimilarDataItem } from "@/api/fetch/post";
+import type { SimilarDataItem } from "@finditem/core/api";
 
 const createMockQueryClient = (postId: number, items: SimilarDataItem[]) => {
   const queryClient = new QueryClient({

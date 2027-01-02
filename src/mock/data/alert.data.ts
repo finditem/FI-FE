@@ -1,5 +1,8 @@
-import type { NotificationListItem, NotificationListResponse } from "@/api/fetch/notification";
-import { REFERENCE_TYPE } from "@/api/fetch/notification/types/notificationSSETypes";
+import {
+  type NotificationListItem,
+  type NotificationListResponse,
+  REFERENCE_TYPE,
+} from "@finditem/core/api";
 import { NOTIFICATION_TYPE } from "@finditem/core/store";
 
 export const MOCK_ALERT_NOTIFICATION_ITEM: NotificationListItem = {

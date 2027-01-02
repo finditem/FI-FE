@@ -1,12 +1,11 @@
 "use client";
 
-import { useGetUsersMe } from "@/api/fetch/user";
+import { useGetUsersMe, useGetNoticeDetail } from "@finditem/core/api";
 import { KebabMenu, DetailHeader, HeaderMenu, HeaderShare, ContentShareModal } from "@/components";
 import { useClickOutside } from "@finditem/core/react";
 import { useRouter } from "@/i18n/navigation";
 import { useState } from "react";
 import NoticeDeleteModal from "./_internal/NoticeDeleteModal";
-import { useGetNoticeDetail } from "@/api/fetch/notice";
 import { useTranslations } from "next-intl";
 import { getAdminUrl } from "@/utils/getAdminUrl/getAdminUrl";
 

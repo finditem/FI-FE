@@ -10,6 +10,10 @@ jest.mock("next/navigation", () => ({
   useSearchParams: jest.fn(),
 }));
 
+jest.mock("@/context/ToastContext", () => ({
+  useToast: () => ({ addToast: jest.fn() }),
+}));
+
 jest.mock("@/components/common", () => ({
   Filter: ({ children, onClick, ariaLabel, onSelected }: any) => (
     <button
@@ -48,10 +52,11 @@ jest.mock("../FilterDropdown/FilterDropdown", () => ({
   ),
 }));
 
-jest.mock("@/api/fetch/chatRoom", () => {
+jest.mock("@finditem/core/api", () => {
   const { MOCK_CHAT_ITEM } = require("@/mock/data/chat.data");
   const { MOCK_POST_ITEM } = require("@/mock/data/posts.data");
   return {
+    ...jest.requireActual("@finditem/core/api"),
     useChatList: jest.fn(() => ({
       data: Array.from({ length: 5 }, (_, i) => ({
         ...MOCK_CHAT_ITEM,
@@ -79,14 +84,6 @@ jest.mock("@/api/fetch/chatRoom", () => {
     })),
   };
 });
-
-jest.mock("@finditem/core/api", () => ({
-  ...jest.requireActual("@finditem/core/api"),
-  useAppMutation: jest.fn(() => ({
-    mutate: jest.fn(),
-    isSuccess: true,
-  })),
-}));
 
 import { useSearchParams } from "next/navigation";
 

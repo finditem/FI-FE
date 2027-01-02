@@ -1,6 +1,6 @@
 "use client";
 
-import { BlockUserItem, useDeleteBlockUser, useGetBlockUser } from "@/api/fetch/report";
+import { BlockUserItem, useDeleteBlockUser, useGetBlockUser } from "@finditem/core/api";
 import { Button, ProfileAvatar, EmptyState, LoadingState } from "@/components";
 import { useToast } from "@/context/ToastContext";
 import { useInfiniteScroll } from "@finditem/core/react";

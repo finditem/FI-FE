@@ -1,9 +1,6 @@
+import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import {
-  NotificationListItem,
-  useNotificationList,
-  useNotificationRead,
-} from "@/api/fetch/notification";
+import { NotificationListItem, useNotificationList, useNotificationRead } from "@finditem/core/api";
 import { ALERT_ROW_BG } from "@/app/[locale]/(route)/alert/_components/ALERT_CONST";
 import { alertRouteUrl } from "@/app/[locale]/(route)/alert/_utils/alertRouteUrl";
 import { getAlertTitleSegments } from "@/app/[locale]/(route)/alert/_utils/alertTitleSegments";
@@ -12,6 +9,7 @@ import { CheckBox, Icon, IconName, EmptyState } from "@/components";
 import { useInfiniteScroll } from "@finditem/core/react";
 import { useFormatDate } from "@/hooks";
 import { cn } from "@finditem/core/utils";
+import { useToast } from "@/context/ToastContext";
 import { useRouter } from "@/i18n/navigation";
 import type { Dispatch, SetStateAction } from "react";
 
@@ -29,6 +27,8 @@ const AlertItem = ({
   setSelectedNotifications,
 }: AlertItemProps) => {
   const t = useTranslations("AlertList");
+  const tRead = useTranslations("useNotificationRead");
+  const { addToast } = useToast();
   const formatDate = useFormatDate();
   const router = useRouter();
   const {
@@ -42,7 +42,9 @@ const AlertItem = ({
     createdAt,
     roomId,
   } = item;
-  const { mutate: readNotification } = useNotificationRead();
+  const { mutate: readNotification } = useNotificationRead({
+    onError: () => addToast(tRead("readError"), "error"),
+  });
   const { icon, bg } = getAlertIconBackgroundColor(type, referenceType);
   const titleSegments = getAlertTitleSegments(type, title);
   const IconSize = referenceType === "NOTICE" && type !== "COMMENT" ? 20 : 15;
@@ -134,12 +136,13 @@ const AlertList = ({
   setSelectedNotifications,
 }: AlertListProps) => {
   const t = useTranslations("AlertList");
+  const searchParams = useSearchParams();
   const {
     data: notifications,
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-  } = useNotificationList();
+  } = useNotificationList(searchParams.get("category"));
 
   const { ref: alertListRef } = useInfiniteScroll({
     fetchNextPage,

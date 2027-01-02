@@ -1,15 +1,20 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { MOCK_REVIEW_CARD } from "@/mock/data";
-import { useHideReview } from "@/api/fetch/review";
+import { useHideReview } from "@finditem/core/api";
 import ReviewCard from "./ReviewCard";
 
 const mockHideMutate = jest.fn();
 
-jest.mock("@/api/fetch/review", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   useHideReview: jest.fn(() => ({
     mutate: mockHideMutate,
     isPending: false,
   })),
+}));
+
+jest.mock("@/context/ToastContext", () => ({
+  useToast: () => ({ addToast: jest.fn() }),
 }));
 
 const mockUseHideReview = jest.mocked(useHideReview);
@@ -81,7 +86,7 @@ describe("ReviewCard", () => {
     render(<ReviewCard data={MOCK_REVIEW_CARD} onHidden={onHidden} />);
     openKebabMenu();
 
-    const { onSuccess } = mockUseHideReview.mock.calls[0][1] ?? {};
+    const onSuccess = mockUseHideReview.mock.calls[0][1]?.onSuccess as (() => void) | undefined;
     act(() => onSuccess?.());
 
     expect(onHidden).toHaveBeenCalledWith(MOCK_REVIEW_CARD.id);

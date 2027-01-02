@@ -1,11 +1,12 @@
-import type { ApiBaseResponseType } from "@finditem/core/api";
-import {
+import type {
+  ApiBaseResponseType,
+  ChatMessage,
+  ChatTranslationUsage,
   ChatListType,
   ChatRoom,
   ChatRoomResponse,
   WebSocketChatMessage,
-} from "@/api/fetch/chatRoom/types/ChatRoomResponse";
-import { ChatMessage } from "@/api/fetch/chatMessage/types/ChatMessageResponse";
+} from "@finditem/core/api";
 
 export const MOCK_CHAT_ITEM: ChatRoom = {
   roomId: 1,
@@ -376,3 +377,18 @@ export const MOCK_CHAT_MESSAGES_THREE_NEXT_SENDER_CHAIN: ChatMessage[] = [
     createdAt: "2026-01-15T14:02:00.000Z",
   },
 ];
+
+/** 채팅방 e2e에서 이전 대화로 이어지는 메시지 한 건 */
+export const MOCK_CHAT_MESSAGE_OLDER: ChatMessage = {
+  ...MOCK_CHAT_MESSAGES[1],
+  messageId: 0,
+  content: "어제 보낸 메시지예요",
+  createdAt: "2026-01-14T14:00:00.000Z",
+};
+
+/** 오늘 번역을 3번 쓴 상태 */
+export const MOCK_CHAT_TRANSLATION_USAGE: ChatTranslationUsage = {
+  usedCount: 3,
+  limit: 20,
+  nextAvailableAt: "2099-01-01T00:00:00+09:00",
+};

@@ -2,8 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
-import { usePutPostStatus } from "@/api/fetch/post";
-import usePostFindCompletion from "@/api/fetch/chatRoom/api/usePostFindCompletion";
+import { usePutPostStatus, usePostFindCompletion } from "@finditem/core/api";
+import { useToast } from "@/context/ToastContext";
 import { Button, Icon } from "@/components/common";
 import ModalLayout from "@/components/common/Modal/_internal/ModalLayout";
 
@@ -41,21 +41,39 @@ interface PostFoundConfirmModalProps {
 
 const PostFoundConfirmModal = ({ isOpen, onClose, postId, roomId }: PostFoundConfirmModalProps) => {
   const t = useTranslations("PostFoundConfirmModal");
+  const tStatus = useTranslations("usePutPostStatus");
+  const tComplete = useTranslations("usePostFindCompletion");
+  const { addToast } = useToast();
   const router = useRouter();
-  const { mutate: putPostStatus, isPending: isPutPending } = usePutPostStatus(postId, false);
+  const { mutate: putPostStatus, isPending: isPutPending } = usePutPostStatus(postId, {
+    onSuccess: () => addToast(tStatus("changeToFoundSuccess"), "success"),
+    onError: () => addToast(tStatus("changeToFoundError"), "error"),
+  });
   // roomId가 있을 때만 사용하는 찾기 완료 처리. roomId가 없으면 호출되지 않는다.
   const { mutate: completeFind, isPending: isCompletePending } = usePostFindCompletion(
     roomId ?? 0,
-    postId
+    postId,
+    {
+      onError: (error) => {
+        if (error.response?.data.code === "FIND_COMPLETION409-ALREADY_COMPLETED") {
+          addToast(tComplete("alreadyCompleted"), "warning");
+          return;
+        }
+        addToast(tComplete("completeError"), "error");
+      },
+    }
   );
-  const { mutate: completeFindSilently, isPending: isCompleteSilentPending } =
-    usePostFindCompletion(roomId ?? 0, postId, { silent: true });
   // 응답을 기다리는 동안 버튼을 비활성화해 같은 요청이 중복 전송되는 것을 막는다.
-  const isPending = isPutPending || isCompletePending || isCompleteSilentPending;
+  const isPending = isPutPending || isCompletePending;
 
   const handleLater = () => {
     if (roomId) {
-      completeFind(undefined, { onSuccess: onClose });
+      completeFind(undefined, {
+        onSuccess: () => {
+          addToast(tComplete("completeSuccess"), "success");
+          onClose();
+        },
+      });
       return;
     }
     putPostStatus({ postStatus: "FOUND" });
@@ -70,7 +88,7 @@ const PostFoundConfirmModal = ({ isOpen, onClose, postId, roomId }: PostFoundCon
       return;
     }
 
-    completeFindSilently(undefined, {
+    completeFind(undefined, {
       onSuccess: () => {
         onClose();
         router.push(`/write/review/${roomId}`);

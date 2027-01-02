@@ -60,6 +60,20 @@ async function setupCommonMocks(page: Page) {
   });
 }
 
+async function fillLostPostForm(page: Page) {
+  await page.goto("/write/post?type=lost");
+
+  await page.getByRole("button", { name: "카테고리 선택" }).click();
+  await page.getByText("전자기기").click();
+  await page.getByRole("button", { name: "적용하기" }).click();
+
+  await page.locator("#title").fill("테스트 분실물 제목");
+  await page.locator("#content").fill("테스트 내용입니다.");
+  await selectToday(page);
+  await fillLocation(page);
+  await page.waitForURL("**/write/post?type=lost");
+}
+
 async function fillLocation(page: Page) {
   await page.locator('a[href="/write/post/location"]').click();
   await page.waitForURL("**/write/post/location");
@@ -223,6 +237,47 @@ test.describe("게시글 생성 페이지", () => {
     const requestData = JSON.parse(jsonStringMatch![0]);
     // 타임존 표기가 없는 로컬 날짜·시간이어야 한다. 시·분·초는 제출 시각에서 온다.
     expect(requestData.date).toMatch(new RegExp(`^${todayYmd()}T\\d{2}:\\d{2}:\\d{2}$`));
+  });
+
+  test("등록에 성공하면 성공 토스트가 보이고 상세 화면에서 매뉴얼 팝업이 열린다", async ({
+    page,
+  }) => {
+    await setupCommonMocks(page);
+    await fillLostPostForm(page);
+
+    await page.getByRole("button", { name: "작성 완료" }).click();
+    await page.getByRole("button", { name: "이미지 없이 등록" }).click();
+
+    await expect(page.getByText("게시글이 등록되었습니다.")).toBeVisible();
+    await page.waitForURL("**/list/999");
+    await expect(page.getByRole("link", { name: "매뉴얼 보러가기" })).toBeVisible();
+
+    await page.getByRole("button", { name: "다음에 볼게요" }).click();
+    await expect(page.getByRole("link", { name: "매뉴얼 보러가기" })).toBeHidden();
+  });
+
+  test("등록에 실패하면 실패 토스트가 보이고 입력한 내용이 남은 작성 화면에 머문다", async ({
+    page,
+  }) => {
+    await setupCommonMocks(page);
+    await page.route("**/api/posts", (route) =>
+      route.request().method() === "POST"
+        ? route.fulfill({
+            status: 500,
+            json: { isSuccess: false, code: "500", message: "ERROR", result: null },
+          })
+        : route.fallback()
+    );
+    await fillLostPostForm(page);
+
+    await page.getByRole("button", { name: "작성 완료" }).click();
+    await page.getByRole("button", { name: "이미지 없이 등록" }).click();
+
+    await expect(page.getByText("게시글 등록에 실패했습니다.")).toBeVisible();
+    await expect(page).toHaveURL(/\/write\/post\?type=lost$/);
+    await expect(page.locator("#title")).toHaveValue("테스트 분실물 제목");
+    await expect(page.getByText("서울특별시 중구 명동길 14")).toBeVisible();
+    await expect(page.getByRole("button", { name: "작성 완료" })).toBeEnabled();
   });
 
   test("유효하지 않은 type 파라미터로 진입 시 404 페이지를 보여준다", async ({ page }) => {

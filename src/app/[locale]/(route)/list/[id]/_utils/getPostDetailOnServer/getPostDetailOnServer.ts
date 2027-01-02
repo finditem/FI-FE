@@ -1,5 +1,5 @@
 import "server-only";
-import type { GetDetailPostResponse, PostDetailData } from "@/api/fetch/post/types/PostDetailType";
+import type { GetDetailPostResponse, PostDetailData } from "@finditem/core/api";
 
 type PostDetailOnServerResult =
   { status: "found"; post: PostDetailData } | { status: "notFound" } | { status: "unavailable" };

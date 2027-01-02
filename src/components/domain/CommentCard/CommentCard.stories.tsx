@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import CommentCard from "./CommentCard";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { CommentItem } from "@/api/fetch/user";
+import { CommentItem } from "@finditem/core/api";
 
 const queryClient = new QueryClient();
 

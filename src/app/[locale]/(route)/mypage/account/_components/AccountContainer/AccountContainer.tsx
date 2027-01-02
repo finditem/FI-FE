@@ -1,6 +1,6 @@
 "use client";
 
-import { useGetUsersMe } from "@/api/fetch/user";
+import { useGetUsersMe } from "@finditem/core/api";
 import { Icon, ProfileAvatar } from "@/components";
 import { useToast } from "@/context/ToastContext";
 import { useLogout } from "@/hooks";

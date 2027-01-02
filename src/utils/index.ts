@@ -7,9 +7,5 @@ export {
   normalizedFilterValues,
   filterSelectionState,
 } from "./deriveFilterParams/deriveFilterParams";
-export { isWebPushSupported } from "./webPush/isWebPushSupported/isWebPushSupported";
-export { registerWebPushServiceWorker } from "./webPush/registerWebPushServiceWorker/registerWebPushServiceWorker";
-export { syncWebPushSubscription } from "./webPush/syncWebPushSubscription/syncWebPushSubscription";
-export { unsubscribeWebPushFromServer } from "./webPush/unsubscribeWebPushFromServer/unsubscribeWebPushFromServer";
 export { trackingEvent } from "./trackingEvent/trackingEvent";
 export { getAdminUrl } from "./getAdminUrl/getAdminUrl";

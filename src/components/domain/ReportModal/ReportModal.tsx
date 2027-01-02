@@ -7,8 +7,8 @@ import { useTranslations } from "next-intl";
 import { useForm, FormProvider } from "react-hook-form";
 import { QueryKey } from "@tanstack/react-query";
 import { ReportReasonModal, ReportPopupLayout, ReportReason, ReportSelectBox } from "./_internal";
-import { ReportTargetType } from "@/types";
-import { useReport } from "@/api/fetch/report";
+import { ReportTargetType, useReport } from "@finditem/core/api";
+import { useToast } from "@/context/ToastContext";
 
 type ReportFormValues = {
   reason: string;
@@ -21,7 +21,7 @@ type ReportFormValues = {
  * - `react-hook-form`(`mode: onChange`)으로 선택 사유 외 추가 설명(`reason`)을 다룹니다.
  * - 신고 사유는 필수이며, 내용 입력은 공백만 넘기면 API에는 빈 문자열로 보냅니다.
  * - 제출 시 `useReport` 뮤테이션을 호출하며, 진행 중에는 제출 버튼이 비활성화됩니다.
- * - 성공·실패 토스트 및 쿼리 무효화는 `useReport` 내부에서 처리합니다.
+ * - 쿼리 무효화는 `useReport`가, 성공·실패 토스트와 폼 초기화는 이 컴포넌트가 처리합니다.
  *
  * @author hyungjun
  */
@@ -62,18 +62,29 @@ const ReportModal = ({
   invalidateKeys,
 }: ReportModalProps) => {
   const t = useTranslations("ReportModal");
+  const tReport = useTranslations("useReport");
+  const { addToast } = useToast();
   const [openReportReasonModal, setOpenReportReasonModal] = useState(false);
   const [reportType, setReportType] = useState<ReportReason | null>(null);
   const methods = useForm<ReportFormValues>({
     mode: "onChange",
     reValidateMode: "onChange",
   });
-  const { mutate: report, isPending } = useReport({
-    reset: () => methods.reset(),
-    setReportType: (reportType: ReportReason | null) => setReportType(reportType),
-    invalidateKeys,
-    onClose: onClose,
-  });
+  const { mutate: report, isPending } = useReport(
+    { invalidateKeys },
+    {
+      onSuccess: () => {
+        methods.reset();
+        setReportType(null);
+        addToast(tReport("reportSuccess"), "success");
+        onClose();
+      },
+      onError: (error) => {
+        const messageKey = error.response?.status === 409 ? "alreadyReported" : "reportError";
+        addToast(tReport(messageKey), "error");
+      },
+    }
+  );
 
   const isDisabled = !reportType || isPending;
 

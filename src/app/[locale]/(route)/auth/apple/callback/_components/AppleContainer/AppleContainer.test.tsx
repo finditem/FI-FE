@@ -11,11 +11,13 @@ const mockRouterReplace = jest.fn();
 const mockRouterPush = jest.fn();
 const mockUseSearchParams = jest.fn();
 
-jest.mock("@/api/fetch/auth", () => ({
-  useApiAppleLogin: () => mockUseApiAppleLogin(),
+jest.mock("@/context/ToastContext", () => ({
+  useToast: () => ({ addToast: jest.fn() }),
 }));
 
-jest.mock("@/api/fetch/user", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
+  useApiAppleLogin: () => mockUseApiAppleLogin(),
   usePatchKakaoTerms: () => mockUsePatchKakaoTerms(),
 }));
 

@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { useSearchParams } from "next/navigation";
-import { PostItem, useGetSearchKeyword } from "@/api/fetch/post";
+import { PostItem, useGetSearchKeyword } from "@finditem/core/api";
 import { MOCK_POST_ITEMS } from "@/mock/data";
 import { trackSearchResults } from "@/utils/analytics/analytics";
 import DefaultListSearch from "./DefaultListSearch";
@@ -17,7 +17,8 @@ jest.mock("next-intl", () => ({
   useTranslations: () => (key: string) => key,
 }));
 
-jest.mock("@/api/fetch/post", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   useGetSearchKeyword: jest.fn(),
 }));
 

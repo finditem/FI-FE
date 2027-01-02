@@ -5,7 +5,12 @@ const mockPostLike = jest.fn();
 const mockDeleteLike = jest.fn();
 const mockOpenGuestModal = jest.fn();
 
-jest.mock("@/api/fetch/notice", () => ({
+jest.mock("@/context/ToastContext", () => ({
+  useToast: () => ({ addToast: jest.fn() }),
+}));
+
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   usePostNoticeLike: () => ({ mutate: mockPostLike, isPending: false }),
   useDeleteNoticeLike: () => ({ mutate: mockDeleteLike, isPending: false }),
 }));

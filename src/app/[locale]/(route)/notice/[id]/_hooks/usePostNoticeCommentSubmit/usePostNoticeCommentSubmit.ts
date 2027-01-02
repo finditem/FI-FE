@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import { UseFormReturn } from "react-hook-form";
-import { usePostNoticeComment } from "@/api/fetch/noticeComment";
+import { useTranslations } from "next-intl";
+import { useToast } from "@/context/ToastContext";
+import { usePostNoticeComment } from "@finditem/core/api";
 
 interface UsePostNoticeCommentSubmitProps {
   noticeId: number;
@@ -18,7 +20,12 @@ export const usePostNoticeCommentSubmit = ({
   openGuestModal,
 }: UsePostNoticeCommentSubmitProps) => {
   const [images, setImages] = useState<File[]>([]);
-  const { mutate, isPending } = usePostNoticeComment(noticeId);
+  const t = useTranslations("usePostNoticeComment");
+  const { addToast } = useToast();
+  const { mutate, isPending } = usePostNoticeComment(noticeId, {
+    onSuccess: () => addToast(t("commentSuccess"), "success"),
+    onError: () => addToast(t("commentError"), "error"),
+  });
 
   const handleCommentSubmit = (data: { content: string }) => {
     if (!isLoggedIn) {

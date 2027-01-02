@@ -13,8 +13,8 @@ import {
   BlockUserModal as UserBlockModal,
 } from "@/components";
 import GuestLoginModal from "@/components/domain/GuestLoginModal/GuestLoginModal";
-import { useDeleteDetailPost, usePutPostStatus } from "@/api/fetch/post";
-import { useGetUsersMe } from "@/api/fetch/user";
+import { useDeleteDetailPost, usePutPostStatus, useGetUsersMe } from "@finditem/core/api";
+import { useToast } from "@/context/ToastContext";
 import { PostActionData } from "../../_types/PostActionType";
 import { ACTION_MENU } from "../LIST_DETAIL_CONST";
 
@@ -27,6 +27,8 @@ interface PostOptionBoxProps {
 
 const PostActionMenu = ({ open, onClose, postId, postData }: PostOptionBoxProps) => {
   const t = useTranslations("PostActionMenu");
+  const tStatus = useTranslations("usePutPostStatus");
+  const { addToast } = useToast();
   const router = useRouter();
   const { isMine, writerId, postStatus } = postData;
   const { data: me } = useGetUsersMe();
@@ -36,7 +38,18 @@ const PostActionMenu = ({ open, onClose, postId, postData }: PostOptionBoxProps)
   const [isGuestModalOpen, setIsGuestModalOpen] = useState(false);
 
   const isFound = postStatus === "FOUND";
-  const { mutate: putPostStatus } = usePutPostStatus(postId, isFound);
+  const { mutate: putPostStatus } = usePutPostStatus(postId, {
+    onSuccess: () =>
+      addToast(
+        isFound ? tStatus("changeToSearchingSuccess") : tStatus("changeToFoundSuccess"),
+        "success"
+      ),
+    onError: () =>
+      addToast(
+        isFound ? tStatus("changeToSearchingError") : tStatus("changeToFoundError"),
+        "error"
+      ),
+  });
 
   const handleEditPost = () => {
     onClose();
@@ -147,7 +160,16 @@ interface PostDeleteModalProps {
 
 const PostDeleteModal = ({ isOpen, onClose, postId }: PostDeleteModalProps) => {
   const t = useTranslations("PostActionMenu");
-  const { mutate: deletePost } = useDeleteDetailPost(postId);
+  const tDelete = useTranslations("useDeleteDetailPost");
+  const { addToast } = useToast();
+  const router = useRouter();
+  const { mutate: deletePost } = useDeleteDetailPost(postId, {
+    onSuccess: () => {
+      addToast(tDelete("deleteSuccess"), "success");
+      router.replace("/list");
+    },
+    onError: () => addToast(tDelete("deleteError"), "error"),
+  });
 
   const handleDeletePost = (postId: number) => {
     deletePost({ postId });

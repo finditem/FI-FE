@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
-import type { NoticeItem } from "@/api/fetch/notice";
+import type { NoticeItem } from "@finditem/core/api";
 import NoticeView from "./NoticeView";
-import { useGetNotices } from "@/api/fetch/notice";
+import { useGetNotices } from "@finditem/core/api";
 import { useInfiniteScroll } from "@finditem/core/react";
 import { MOCK_NOTICE_ITEM } from "@/mock/data";
 
@@ -13,7 +13,12 @@ const mockNoticeList = jest.fn(({ notices }: { notices: NoticeItem[] }) => (
   </ul>
 ));
 
-jest.mock("@/api/fetch/notice", () => ({
+jest.mock("next/navigation", () => ({
+  useSearchParams: () => new URLSearchParams(),
+}));
+
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   useGetNotices: jest.fn(),
 }));
 

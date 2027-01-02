@@ -5,7 +5,7 @@ import { JsonLd } from "@/components";
 import { SITE_LOGO_URL, SITE_URL } from "@/constants/SITE_URL";
 import { getPathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import type { NoticeDetailResponse } from "@/api/fetch/notice/types/NoticeDetailType";
+import type { NoticeDetailResponse } from "@finditem/core/api";
 import { buildBreadcrumbJsonLd } from "@/utils/buildBreadcrumbJsonLd/buildBreadcrumbJsonLd";
 
 export const metadata: Metadata = {

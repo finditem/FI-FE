@@ -30,7 +30,8 @@ jobs:
     container:
       image: mcr.microsoft.com/playwright:v${{ needs.version.outputs.playwright }}-noble
     env:
-      NEXT_PUBLIC_API_URL: ${{ secrets.NEXT_PUBLIC_API_URL }}
+      # 실제 API 서버로 요청을 보내지 않도록 tests/e2e/apiStub.mjs의 주소를 쓴다.
+      NEXT_PUBLIC_API_URL: http://127.0.0.1:4599
 
     steps:
       - uses: actions/checkout@v7

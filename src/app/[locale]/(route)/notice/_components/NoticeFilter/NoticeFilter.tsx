@@ -5,7 +5,7 @@ import { useClickOutside } from "@finditem/core/react";
 import { cn } from "@finditem/core/utils";
 import { useSearchParams } from "next/navigation";
 import { useRef, useState } from "react";
-import { NoticeSortType } from "@/types";
+import { NoticeSortType } from "@finditem/core/api";
 import { FILTER_OPTIONS } from "../NOTICE_LIST_CONST";
 import { useTranslations } from "next-intl";
 

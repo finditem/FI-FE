@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { useReport } from "@/api/fetch/report/api/useReport";
+import { useReport } from "@finditem/core/api";
 import { REPORT_REASONS } from "./_internal/REPORT_REASONS";
 import ReportModal from "./ReportModal";
 
@@ -8,7 +8,12 @@ jest.mock("next/navigation", () => ({
   useRouter: () => ({ back: jest.fn(), push: jest.fn(), replace: jest.fn(), prefetch: jest.fn() }),
 }));
 
-jest.mock("@/api/fetch/report/api/useReport");
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
+  useReport: jest.fn(),
+}));
+
+jest.mock("@/context/ToastContext", () => ({ useToast: () => ({ addToast: jest.fn() }) }));
 
 describe("ReportModal", () => {
   const mutate = jest.fn();

@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import { useSearchParams } from "next/navigation";
 import NoticeList from "./NoticeList";
-import type { NoticeItem } from "@/api/fetch/notice";
+import type { NoticeItem } from "@finditem/core/api";
 import { MOCK_NOTICE_ITEM } from "@/mock/data";
 import { ReactNode } from "react";
 

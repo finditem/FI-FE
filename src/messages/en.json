@@ -1777,7 +1777,9 @@
       "title": "Delete this notice?",
       "description": "This action cannot be undone.",
       "cancel": "Cancel",
-      "confirm": "Delete"
+      "confirm": "Delete",
+      "deleteSuccess": "The notice has been deleted.",
+      "deleteError": "Couldn't delete the notice."
     }
   },
   "InquiryWrite": {

@@ -1,4 +1,4 @@
-import { useGetUserMeFavorites } from "@/api/fetch/user";
+import { useGetUserMeFavorites } from "@finditem/core/api";
 import { StatusFilterValue, LoadingState, MypageEmptyUI, PostListItem } from "@/components";
 import { useFilterParams } from "@/hooks";
 import { useToast } from "@/context/ToastContext";

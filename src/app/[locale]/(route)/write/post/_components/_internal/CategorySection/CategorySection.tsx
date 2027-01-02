@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
 import { useTranslations } from "next-intl";
-import { CategoryType, NoticeCategory } from "@/types";
+import { CategoryType } from "@/types";
+import { NoticeCategory } from "@finditem/core/api";
 import { Icon, RequiredText, CategoryPopup } from "@/components";
 import { CATEGORY_OPTIONS } from "@/constants";
 import { PostWriteFormValues } from "../../../_types/PostWriteType";

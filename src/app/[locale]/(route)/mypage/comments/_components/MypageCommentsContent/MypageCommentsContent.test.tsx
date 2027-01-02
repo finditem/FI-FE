@@ -1,12 +1,16 @@
 import { render, screen } from "@testing-library/react";
 import MypageCommentsContent from "./MypageCommentsContent";
-import { useGetUserComments } from "@/api/fetch/user/api/useGetUserComments";
+import { useGetUserComments } from "@finditem/core/api";
 import { useFilterParams } from "@/hooks";
 import { useInfiniteScroll } from "@finditem/core/react";
 import { useToast } from "@/context/ToastContext";
 import { useSearchParams } from "next/navigation";
 
-jest.mock("@/api/fetch/user/api/useGetUserComments");
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
+  useGetUserComments: jest.fn(),
+}));
+
 jest.mock("@/hooks");
 jest.mock("@finditem/core/react");
 jest.mock("@/context/ToastContext");

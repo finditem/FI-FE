@@ -1,4 +1,4 @@
-import { ReportFilterStatus } from "@/types";
+import { ReportFilterStatus } from "@finditem/core/api";
 
 export const REPORTS_LABEL_MAP: Record<ReportFilterStatus, string> = {
   ALL: "all",

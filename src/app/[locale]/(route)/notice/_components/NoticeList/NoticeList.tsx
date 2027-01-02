@@ -1,6 +1,6 @@
 import { Badge, Icon, ListItemImage, EmptyState } from "@/components";
 import { Link } from "@/i18n/navigation";
-import { NoticeItem } from "@/api/fetch/notice";
+import { NoticeItem } from "@finditem/core/api";
 import { highlightText } from "@finditem/core/utils";
 import { formatDate } from "@finditem/core/utils";
 import { useSearchParams } from "next/navigation";

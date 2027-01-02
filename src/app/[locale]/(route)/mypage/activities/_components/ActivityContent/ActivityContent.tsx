@@ -4,7 +4,11 @@ import { Icon, MypageEmptyUI, LoadingState } from "@/components";
 import { cn, highlightText } from "@finditem/core/utils";
 import { ACTIVITY_STYLE_CONFIG } from "../../_constants/ACTIVITY_STYLE_CONFIG";
 import formatHHMM from "../../_utils/formatHHMM";
-import { ActivityEachItemType, ActivityGroupItemType, useGetUserActivity } from "@/api/fetch/user";
+import {
+  ActivityEachItemType,
+  ActivityGroupItemType,
+  useGetUserActivity,
+} from "@finditem/core/api";
 import { useToast } from "@/context/ToastContext";
 import { useFilterParams } from "@/hooks";
 import { useInfiniteScroll } from "@finditem/core/react";

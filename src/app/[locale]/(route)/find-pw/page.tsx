@@ -1,7 +1,7 @@
 "use client";
 "use no memo";
 
-import { ApiFindPwType } from "@/api/fetch/auth";
+import { ApiFindPwType } from "@finditem/core/api";
 import { DetailHeader } from "@/components";
 import { FormProvider, useForm } from "react-hook-form";
 import { useTranslations } from "next-intl";

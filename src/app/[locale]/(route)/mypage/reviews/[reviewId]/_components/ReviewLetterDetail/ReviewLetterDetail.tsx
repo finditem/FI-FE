@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
-import type { ReviewDetailResponse } from "@/api/fetch/review";
+import type { ReviewDetailResponse } from "@finditem/core/api";
 import { Button, Icon, ProfileAvatar } from "@/components";
 import { cn } from "@finditem/core/utils";
 import { formatReviewDateLabel } from "../../_utils/formatReviewDateLabel/formatReviewDateLabel";

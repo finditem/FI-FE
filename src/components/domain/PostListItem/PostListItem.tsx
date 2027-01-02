@@ -1,6 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
-import { PostItem } from "@/api/fetch/post";
+import { PostItem } from "@finditem/core/api";
 import { Badge, Chip, Icon, ListItemImage } from "@/components/common";
 import { cn, highlightText } from "@finditem/core/utils";
 import useFormatDate from "@/hooks/useFormatDate/useFormatDate";

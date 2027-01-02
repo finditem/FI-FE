@@ -3,7 +3,8 @@ import DeleteAccountContainer from "./DeleteAccountContainer";
 
 const mockUseGetUsersMe = jest.fn();
 
-jest.mock("@/api/fetch/user", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   useGetUsersMe: () => mockUseGetUsersMe(),
 }));
 

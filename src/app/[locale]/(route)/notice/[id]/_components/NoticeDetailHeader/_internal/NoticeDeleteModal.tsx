@@ -1,5 +1,7 @@
-import { useDeleteNotice } from "@/api/fetch/notice";
+import { useDeleteNotice } from "@finditem/core/api";
 import { Button, ModalLayout } from "@/components";
+import { useToast } from "@/context/ToastContext";
+import { useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 
 interface NoticeDeleteModalProps {
@@ -12,10 +14,18 @@ const BUTTON_STYLE = "flex-1";
 
 const NoticeDeleteModal = ({ isOpen, onClose, postId }: NoticeDeleteModalProps) => {
   const t = useTranslations("NoticePage.deleteModal");
-  const { mutate: deleteNotice } = useDeleteNotice(postId);
+  const { addToast } = useToast();
+  const router = useRouter();
+  const { mutate: deleteNotice } = useDeleteNotice(postId, {
+    onSuccess: () => {
+      addToast(t("deleteSuccess"), "success");
+      router.replace("/notice");
+    },
+    onError: () => addToast(t("deleteError"), "error"),
+  });
 
   const handleDeleteNotice = () => {
-    deleteNotice({});
+    deleteNotice();
     onClose();
   };
 

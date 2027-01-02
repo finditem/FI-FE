@@ -1,12 +1,15 @@
 import { useEffect, useState, useMemo } from "react";
 import { UseFormReturn, useWatch } from "react-hook-form";
-import { useWriteStore } from "@/store";
+import { useTranslations } from "next-intl";
+import { useRouter } from "@/i18n/navigation";
+import { useToast } from "@/context/ToastContext";
+import { useWriteFlowStore, useWriteStore } from "@/store";
 import {
   PostWriteFormValues,
   PostWriteSubmitValues,
   postWriteSubmitSchema,
 } from "../../_types/PostWriteType";
-import { PostWriteRequest, usePostPosts } from "@/api/fetch/post";
+import { PostWriteRequest, usePostPosts } from "@finditem/core/api";
 import { buildPostDateTime } from "../../_utils/buildPostDateTime/buildPostDateTime";
 import {
   trackPostComplete,
@@ -27,6 +30,10 @@ const POST_TYPE_ANALYTICS_LABEL = {
 
 const usePostWriteSubmit = ({ methods }: UsePostWriteSubmitProps) => {
   const { lat, lng, fullAddress, radius, postType, clearLocation } = useWriteStore();
+  const { setShowManualPopup } = useWriteFlowStore();
+  const { addToast } = useToast();
+  const router = useRouter();
+  const t = useTranslations("usePostPosts");
 
   const getSubmitValues = (values: Partial<PostWriteFormValues>) =>
     postWriteSubmitSchema.safeParse({
@@ -72,7 +79,15 @@ const usePostWriteSubmit = ({ methods }: UsePostWriteSubmitProps) => {
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
   const [pendingValues, setPendingValues] = useState<PostWriteFormValues | null>(null);
 
-  const { mutateAsync: postPosts, isPending: isPosting } = usePostPosts();
+  const { mutateAsync: postPosts, isPending: isPosting } = usePostPosts({
+    onSuccess: ({ result }) => {
+      addToast(t("postSuccess"), "success");
+      sessionStorage.setItem("showManualPopup", "true");
+      setShowManualPopup(true);
+      router.replace(`/list/${result.id}`);
+    },
+    onError: () => addToast(t("postError"), "error"),
+  });
 
   const toPostWriteFormData = async (values: PostWriteSubmitValues): Promise<FormData> => {
     const request: PostWriteRequest = {

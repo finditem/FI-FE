@@ -5,7 +5,7 @@ import { useHorizontalDragScroll } from "@finditem/core/react";
 import { Filter } from "@/components";
 import { CATEGORY_OPTIONS } from "@/constants";
 import type { CategoryType, PostType } from "@/types";
-import type { NearbyPostFilter as NearbyPostFilterValue } from "@/api/fetch/mapController";
+import type { NearbyPostFilter as NearbyPostFilterValue } from "@finditem/core/api";
 import type { PostFilterChipValue } from "../../../../_types/PostFilterChipValue";
 import useFilterItems from "../../../../_hooks/useFilterItems/useFilterItems";
 import CategoryFilter from "../../../HomeFilterSection/_internal/CategoryFilter/CategoryFilter";

@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import type { MouseEvent } from "react";
-import { useGetUsersMe } from "@/api/fetch/user";
+import { useGetUsersMe } from "@finditem/core/api";
 import { useHiddenPath } from "@/hooks";
 import { getPathname, usePathname } from "@/i18n/navigation";
 import { FOOTER_LINK, type FooterLinkHref } from "../_constants/CONST_FOOTER";

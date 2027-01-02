@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components";
 import { cn } from "@finditem/core/utils";
-import useGetChatTranslationUsage from "@/api/fetch/chatMessage/api/useGetChatTranslationUsage";
+import { useGetChatTranslationUsage } from "@finditem/core/api";
 import useTranslationLimitToast from "../../../../_hooks/useTranslationLimitToast/useTranslationLimitToast";
 import getTranslationResetHours from "../../../../_utils/getTranslationResetHours/getTranslationResetHours";
 

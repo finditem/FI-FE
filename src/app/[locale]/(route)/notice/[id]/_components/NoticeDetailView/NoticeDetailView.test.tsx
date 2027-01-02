@@ -1,8 +1,11 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import NoticeDetailView from "./NoticeDetailView";
-import { useGetNoticeDetail } from "@/api/fetch/notice";
-import { useGetNoticeComment, useDeleteNoticeComment } from "@/api/fetch/noticeComment";
-import { useGetUsersMe } from "@/api/fetch/user";
+import {
+  useDeleteNoticeComment,
+  useGetNoticeComment,
+  useGetNoticeDetail,
+  useGetUsersMe,
+} from "@finditem/core/api";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/context/ToastContext";
 import { useRouter } from "next/navigation";
@@ -32,8 +35,13 @@ jest.mock("./_internal", () => ({
   NoticeDetailSkeleton: () => <div data-testid="notice-detail-skeleton" />,
 }));
 
-jest.mock("@/api/fetch/notice", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   useGetNoticeDetail: jest.fn(),
+  useGetNoticeComment: jest.fn(),
+  useDeleteNoticeComment: jest.fn(),
+  useGetRepliesNoticeComment: jest.fn(),
+  useGetUsersMe: jest.fn(),
 }));
 
 jest.mock("@/context/ToastContext", () => ({
@@ -42,16 +50,6 @@ jest.mock("@/context/ToastContext", () => ({
 
 jest.mock("next/navigation", () => ({
   useRouter: () => ({ replace: mockReplace }),
-}));
-
-jest.mock("@/api/fetch/user", () => ({
-  useGetUsersMe: jest.fn(),
-}));
-
-jest.mock("@/api/fetch/noticeComment", () => ({
-  useGetNoticeComment: jest.fn(),
-  useDeleteNoticeComment: jest.fn(),
-  useGetRepliesNoticeComment: jest.fn(),
 }));
 
 jest.mock("@tanstack/react-query", () => ({

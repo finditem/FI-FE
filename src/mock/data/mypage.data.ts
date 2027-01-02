@@ -1,6 +1,11 @@
-import { GetByIdInquiryResponseType } from "@finditem/core/api";
-import { BlockUserItem } from "@/api/fetch/report";
-import type { PreferredLanguageResponse } from "@/api/fetch/user/types/PreferredLanguageType";
+import {
+  GetByIdInquiryResponseType,
+  BlockUserItem,
+  type ActivityGroupItemType,
+  type CommentItem,
+  type PreferredLanguageResponse,
+  type UsersMeTemperatureType,
+} from "@finditem/core/api";
 
 export const MOCK_MYPAGE_COMMENTS_ITEM = [
   {
@@ -278,4 +283,41 @@ export const MOCK_PREFERRED_LANGUAGE_RESPONSE: PreferredLanguageResponse = {
   code: "200",
   message: "OK",
   result: { preferredLanguage: "KO" },
+};
+
+/** 내가 쓴 댓글 목록 API의 댓글입니다. */
+export const MOCK_USERS_ME_COMMENT: CommentItem = {
+  commentId: 11,
+  postId: 21,
+  postTitle: "아이폰 15 분실",
+  content: "어제 역무실에 맡겨 두었습니다.",
+  likeCount: 3,
+  createdAt: "2026-01-30T17:30:00",
+  like: false,
+};
+
+/** 내 활동 내역 API의 날짜별 활동 묶음입니다. */
+export const MOCK_USERS_ME_ACTIVITY_GROUP: ActivityGroupItemType = {
+  date: "2026.01.30",
+  activities: [
+    {
+      type: "POST",
+      id: 31,
+      title: "아이폰 15 분실",
+      content: "",
+      createdAt: "2026-01-30T18:05:00",
+    },
+    {
+      type: "INQUIRY_ANSWERED",
+      id: 32,
+      title: "계정 문의",
+      content: "",
+      createdAt: "2026-01-30T17:30:00",
+    },
+  ],
+};
+
+export const MOCK_USERS_ME_TEMPERATURE: UsersMeTemperatureType = {
+  temperature: 42.3,
+  calculatedAt: "2026-01-26T04:00:00",
 };

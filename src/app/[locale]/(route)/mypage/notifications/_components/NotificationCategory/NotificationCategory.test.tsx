@@ -6,8 +6,13 @@ import NotificationCategory from "./NotificationCategory";
 const mockMutate = jest.fn();
 const mockSetIsBottomSheetOpen = jest.fn();
 
-jest.mock("@/api/fetch/notification", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   usePutNotificationSetting: () => ({ mutate: mockMutate, isPending: false }),
+}));
+
+jest.mock("@/context/ToastContext", () => ({
+  useToast: () => ({ addToast: jest.fn() }),
 }));
 
 jest.mock("@/components/domain", () => ({

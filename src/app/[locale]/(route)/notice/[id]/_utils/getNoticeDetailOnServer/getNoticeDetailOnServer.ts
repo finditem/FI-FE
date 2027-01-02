@@ -1,5 +1,5 @@
 import "server-only";
-import type { NoticeDetail, NoticeDetailResponse } from "@/api/fetch/notice/types/NoticeDetailType";
+import type { NoticeDetail, NoticeDetailResponse } from "@finditem/core/api";
 
 type NoticeDetailOnServerResult =
   { status: "found"; notice: NoticeDetail } | { status: "notFound" } | { status: "unavailable" };

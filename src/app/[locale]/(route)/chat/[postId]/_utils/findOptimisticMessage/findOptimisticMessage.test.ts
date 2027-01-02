@@ -1,4 +1,4 @@
-import type { WebSocketChatMessage } from "@/api/fetch/chatRoom/types/ChatRoomResponse";
+import type { WebSocketChatMessage } from "@finditem/core/api";
 import {
   MOCK_CHAT_MESSAGE_CONFIRMED_MATCHING_WS_TEXT,
   MOCK_CHAT_MESSAGE_OPTIMISTIC,

@@ -1,7 +1,7 @@
 "use client";
 "use no memo";
 
-import { useApiKakaoLogin } from "@/api/fetch/auth";
+import { useApiKakaoLogin } from "@finditem/core/api";
 import { Terms, TermsAgreement, ErrorView } from "@/components";
 import { FormProvider } from "react-hook-form";
 import KakaoLoading from "../KakaoLoading/KakaoLoading";

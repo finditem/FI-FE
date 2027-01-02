@@ -1,6 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import { Icon } from "@/components";
-import { UserCommentsDataType } from "@/api/fetch/user";
+import { UserCommentsDataType } from "@finditem/core/api";
 import { useTranslations } from "next-intl";
 import useFormatDate from "@/hooks/useFormatDate/useFormatDate";
 

@@ -1,13 +1,20 @@
 import { NotificationSettingType } from "../_types/NotificationType";
-import { NotificationSetting, usePutNotificationSetting } from "@/api/fetch/notification";
+import {
+  NotificationSetting,
+  usePutNotificationSetting,
+  syncWebPushSubscription,
+  unsubscribeWebPushFromServer,
+} from "@finditem/core/api";
 import { useToast } from "@/context/ToastContext";
-import { syncWebPushSubscription, unsubscribeWebPushFromServer } from "@/utils";
 import { useTranslations } from "next-intl";
 
 export const useToggleClick = (notificationData?: NotificationSetting) => {
-  const { mutate: notificationMutate, isPending } = usePutNotificationSetting();
   const { addToast } = useToast();
   const t = useTranslations("NotificationToggle");
+  const tUpdate = useTranslations("usePutNotificationSetting");
+  const { mutate: notificationMutate, isPending } = usePutNotificationSetting({
+    onError: () => addToast(tUpdate("updateError"), "warning"),
+  });
 
   const handleToggle = async (settingName: NotificationSettingType) => {
     if (isPending || !notificationData) return;

@@ -2,9 +2,10 @@
 
 import { useTranslations } from "next-intl";
 import { PostListItem } from "@/components";
-import { useSearchLocation } from "@/api/fetch/mapController";
+import { useSearchLocation } from "@finditem/core/api";
 import { useInfiniteScroll } from "@finditem/core/react";
 import { useMainNaverMapStore } from "@/store";
+import useMapPostFilter from "../../_hooks/useMapPostFilter/useMapPostFilter";
 import HomeFilterSection from "../HomeFilterSection/HomeFilterSection";
 import PostFeedSkeleton from "./_internal/PostFeedSkeleton/PostFeedSkeleton";
 
@@ -21,6 +22,8 @@ const MESSAGE_STYLE = "py-10 text-center text-body2-medium text-layout-body-defa
 const PostTypeSheetContent = () => {
   const t = useTranslations("PostTypeSheet");
   const { lat, lng } = useMainNaverMapStore((s) => s.latLng);
+  const mapZoom = useMainNaverMapStore((s) => s.mapZoom);
+  const filter = useMapPostFilter();
 
   const {
     data: posts = [],
@@ -29,7 +32,12 @@ const PostTypeSheetContent = () => {
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-  } = useSearchLocation({ latitude: lat, longitude: lng });
+  } = useSearchLocation({
+    latitude: lat,
+    longitude: lng,
+    mapZoom,
+    ...filter,
+  });
 
   const { ref: loadMoreRef } = useInfiniteScroll({
     fetchNextPage,

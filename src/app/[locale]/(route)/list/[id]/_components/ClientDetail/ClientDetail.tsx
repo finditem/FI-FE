@@ -7,18 +7,19 @@ import { useAddToHomeScreen } from "@/hooks";
 import { useWriteFlowStore } from "@/store";
 import { CommentList, AddToHomeScreenPWA } from "@/components";
 import { ErrorBoundary } from "@/app/ErrorBoundary";
-import { useGetDetailPost, useGetPostTranslation } from "@/api/fetch/post";
-import { useGetPreferredLanguage } from "@/api/fetch/user";
 import {
+  useGetDetailPost,
+  useGetPostTranslation,
+  type PostDetailData,
   useDeleteComment,
   useGetPostsComments,
   useGetRepliesPostsComments,
-} from "@/api/fetch/comment";
+  useGetPreferredLanguage,
+} from "@finditem/core/api";
 import PostDetail from "../PostDetail/PostDetail";
 import PostDetailTopHeader from "../PostDetailTopHeader/PostDetailTopHeader";
 import SimilarItemsSection from "../SimilarItemsSection/SimilarItemsSection";
 import PostInputComment from "../PostInputComment/PostInputComment";
-import type { PostDetailData } from "@/api/fetch/post/types/PostDetailType";
 import { DetailHeaderPlaceholder, DetailSkeleton, ErrorSimilarSection } from "../_internal";
 import { useHandleReplySubmit } from "../../_hooks/useHandleReplySubmit/useHandleReplySubmit";
 import { useToggleCommentLike } from "../../_hooks/usePostCommentLike/usePostCommentLike";
@@ -37,6 +38,7 @@ interface ClientDetailProps {
 
 const ClientDetail = ({ id, isLoggedIn, initialPost }: ClientDetailProps) => {
   const t = useTranslations("ClientDetail");
+  const tDeleteComment = useTranslations("useDeleteComment");
   const locale = useLocale();
   const { addToast } = useToast();
   const { showPrompt, incrementViewCount, closePrompt } = useAddToHomeScreen();
@@ -53,7 +55,9 @@ const ClientDetail = ({ id, isLoggedIn, initialPost }: ClientDetailProps) => {
   });
   const { data: commentsData, fetchNextPage } = useGetPostsComments({ postId: id });
   const { handleReplySubmit, isPending } = useHandleReplySubmit(id);
-  const { mutate: deleteComment } = useDeleteComment();
+  const { mutate: deleteComment } = useDeleteComment({
+    onSuccess: () => addToast(tDeleteComment("deleteSuccess"), "success"),
+  });
   const { handleToggleFavorite } = useToggleCommentLike();
 
   useEffect(() => {

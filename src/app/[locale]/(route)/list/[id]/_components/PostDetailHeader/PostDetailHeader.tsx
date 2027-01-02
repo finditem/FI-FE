@@ -3,7 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { Button, ProfileAvatar } from "@/components";
 import { formatCappedNumber } from "@finditem/core/utils";
 import { cn } from "@finditem/core/utils";
-import { ImageResponse, userInformation } from "@/api/fetch/post";
+import { ImageResponse, userInformation } from "@finditem/core/api";
 import { ImageSection } from "../_internal";
 
 type HeaderData = {

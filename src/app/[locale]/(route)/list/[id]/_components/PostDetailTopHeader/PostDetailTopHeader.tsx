@@ -8,7 +8,7 @@ import PostActionMenu from "../PostActionMenu/PostActionMenu";
 import { PostActionData } from "../../_types/PostActionType";
 import { useToggleFavorite } from "../../_hooks/useToggleFavorite/useToggleFavorite";
 import { useClickOutside } from "@finditem/core/react";
-import { useGetMetaData } from "@/api/fetch/post";
+import { useGetMetaData } from "@finditem/core/api";
 
 interface PostDetailTopHeaderProps {
   postId: number;

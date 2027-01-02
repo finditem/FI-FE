@@ -1,7 +1,8 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useNotificationList } from "@/api/fetch/notification";
+import { useNotificationList } from "@finditem/core/api";
 import { DetailHeader, HeaderDelete, HeaderSetting } from "@/components";
 import { useRouter } from "@/i18n/navigation";
 
@@ -14,7 +15,8 @@ const AlertDetailHeader = ({
 }) => {
   const t = useTranslations("AlertDetailHeader");
   const router = useRouter();
-  const { data: notifications, isPending } = useNotificationList();
+  const searchParams = useSearchParams();
+  const { data: notifications, isPending } = useNotificationList(searchParams.get("category"));
   const isDeleteDisabled = isPending || (notifications?.length ?? 0) === 0;
 
   return (

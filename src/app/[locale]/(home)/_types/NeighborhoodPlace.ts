@@ -1,4 +1,4 @@
-import type { PlaceSummary, PlaceType } from "@/api/fetch/mapController";
+import type { PlaceSummary, PlaceType } from "@finditem/core/api";
 
 export type NeighborhoodPlaceCategory = PlaceType;
 

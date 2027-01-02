@@ -82,8 +82,6 @@ jest.mock("@/app/ErrorBoundary", () => {
   return { ErrorBoundary: MockErrorBoundary };
 });
 
-jest.mock("@/api/fetch/mapController", () => ({}));
-
 jest.mock("./_internal/MAP_MARKER_ICON", () => ({
   MAP_MARKER_ICON: { LOST: "/lost.svg", FOUND: "/found.svg" },
 }));

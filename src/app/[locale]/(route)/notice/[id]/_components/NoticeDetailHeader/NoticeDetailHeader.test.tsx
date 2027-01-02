@@ -1,8 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import NoticeDetailHeader from "./NoticeDetailHeader";
-import { useGetNoticeDetail } from "@/api/fetch/notice";
-import { useGetUsersMe } from "@/api/fetch/user";
+import { useGetNoticeDetail, useGetUsersMe } from "@finditem/core/api";
 import {
   MOCK_NOTICE_DETAIL_HEADER_TEST_HOOK_RESULT,
   MOCK_USERS_ME_TEST_ROLE_ADMIN,
@@ -24,11 +23,9 @@ jest.mock("@finditem/core/react", () => ({
   useClickOutside: jest.fn(() => ({ current: null })),
 }));
 
-jest.mock("@/api/fetch/user", () => ({
+jest.mock("@finditem/core/api", () => ({
+  ...jest.requireActual("@finditem/core/api"),
   useGetUsersMe: jest.fn(),
-}));
-
-jest.mock("@/api/fetch/notice", () => ({
   useGetNoticeDetail: jest.fn(),
 }));
 

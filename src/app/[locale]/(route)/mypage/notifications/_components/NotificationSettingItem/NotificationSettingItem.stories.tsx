@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
 import NotificationSettingItem from "./NotificationSettingItem";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { NotificationSetting } from "@/api/fetch/notification";
+import { NotificationSetting } from "@finditem/core/api";
 import { ToastProvider } from "@/providers/ToastProviders";
 
 const queryClient = new QueryClient({
