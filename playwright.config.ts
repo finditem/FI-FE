@@ -55,13 +55,16 @@ export default defineConfig({
     // },
   ],
 
-  /* 테스트를 시작하기 전에 로컬 개발 서버를 실행한다 */
-  webServer: {
-    command: process.env.CI ? "npm run start" : "npm run dev",
-    url: "http://localhost:3000",
-    reuseExistingServer: !process.env.CI,
-    env: {
-      NEXT_PUBLIC_IS_E2E: "true",
+  /* 테스트를 시작하기 전에 서버를 실행한다. CI에서는 실제 API 서버 대신 쓸 서버도 함께 띄운다 */
+  webServer: [
+    ...(process.env.CI ? [{ command: "node tests/e2e/apiStub.mjs", port: 4599 }] : []),
+    {
+      command: process.env.CI ? "npm run start" : "npm run dev",
+      url: "http://localhost:3000",
+      reuseExistingServer: !process.env.CI,
+      env: {
+        NEXT_PUBLIC_IS_E2E: "true",
+      },
     },
-  },
+  ],
 });
