@@ -2,9 +2,8 @@
 
 import { usePathname, useSearchParams, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useVWorldAddressSearch } from "@/hooks";
+import { useVWorldAddressSearch, type VWorldAddressItem } from "@finditem/core/api";
 import { highlightText } from "@finditem/core/utils";
-import { VWorldAddressItem } from "@/types";
 
 interface RegionSearchViewProps {
   searchQuery: string;

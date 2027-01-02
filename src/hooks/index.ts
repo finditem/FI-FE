@@ -1,7 +1,6 @@
 export { useHiddenPath } from "./useHiddenPath/useHiddenPath";
 export { default as useSearchUpdateQueryString } from "./useSearchUpdateQueryString/useSearchUpdateQueryString";
 export { default as useLogout } from "./useLogout/useLogout";
-export { default as useVWorldAddressSearch } from "./useVWorldAddressSearch/useVWorldAddressSearch";
 export { useAddToHomeScreen } from "./useAddToHomeScreen/useAddToHomeScreen";
 export { default as useFaviconNotification } from "./useFaviconNotification/useFaviconNotification";
 export * from "./useFilterParams/useFilterParams";

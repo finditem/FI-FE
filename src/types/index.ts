@@ -1,9 +1,7 @@
 export * from "./ToastTypes";
 export type * from "./ItemType";
 export type * from "./CommentCardType";
-export type * from "./PublicDataType";
 
 export type { PostMetaDataItemWithLink, ShareId } from "./MetaDataType";
 export type { Radius } from "./mapRadius";
-export type { VWorldAddressItem } from "./VWorldAddressItem";
 export type { ReviewCardData } from "./ReviewCardData";

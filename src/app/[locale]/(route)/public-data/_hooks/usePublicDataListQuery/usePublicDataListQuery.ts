@@ -2,9 +2,8 @@
 
 import { useParams, useSearchParams } from "next/navigation";
 import { InfiniteData } from "@tanstack/react-query";
-import { PublicDataResponse } from "@/types";
+import { type PublicDataResponse, useAppInfiniteQuery } from "@finditem/core/api";
 import { PUBLIC_CATEGORY_CODES } from "@/constants";
-import { useAppInfiniteQuery } from "@finditem/core/api";
 
 export const usePublicDataListQuery = () => {
   const searchParams = useSearchParams();
